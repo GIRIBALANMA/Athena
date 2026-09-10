@@ -1,4 +1,4 @@
-const { isInteractable, labelFor, domPath, stableId, semanticKey } = require('./capture');
+const { isInteractable, labelFor, domPath, stableId, semanticKey } = require('./element');
 
 /**
  * Builds a single UIElement record for one node (used for incremental patch,
