@@ -299,15 +299,48 @@ function clickAtCoords({ x, y }) {
  * Returns { ok, settled, elapsedMs } so the agent knows whether we hit the
  * timeout or the DOM genuinely went quiet.
  */
-function waitForIdle({ settleMs = 500, timeoutMs = 5000 }) {
+function waitForIdle({ settleMs = 500, timeoutMs = 5000, selector, present = true }) {
   return new Promise((resolve) => {
     const start = Date.now();
+
+    // ── Selector mode: resolve when selector appears or disappears ────────────
+    if (selector) {
+      const check = () => {
+        const found = !!document.querySelector(selector);
+        return present ? found : !found;
+      };
+
+      if (check()) {
+        // Already satisfied
+        resolve({ ok: true, settled: true, elapsedMs: 0, mode: 'selector', selector, present });
+        return;
+      }
+
+      let hardTimeout;
+      const observer = new MutationObserver(() => {
+        if (check()) {
+          clearTimeout(hardTimeout);
+          observer.disconnect();
+          resolve({ ok: true, settled: true, elapsedMs: Date.now() - start, mode: 'selector', selector, present });
+        }
+      });
+      observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+
+      hardTimeout = setTimeout(() => {
+        observer.disconnect();
+        resolve({ ok: true, settled: false, elapsedMs: Date.now() - start, mode: 'selector', selector, present });
+      }, timeoutMs);
+
+      return;
+    }
+
+    // ── Settle mode (original): resolve when DOM goes quiet for settleMs ──────
     let settleTimer = null;
 
     const finish = (settled) => {
       observer.disconnect();
       clearTimeout(settleTimer);
-      resolve({ ok: true, settled, elapsedMs: Date.now() - start });
+      resolve({ ok: true, settled, elapsedMs: Date.now() - start, mode: 'settle' });
     };
 
     const resetSettle = () => {

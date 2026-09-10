@@ -4,9 +4,12 @@
  * as pixels, not real elements. Crucially this is scoped to just the
  * canvas's bounding box, not a full-page screenshot, to keep it cheap.
  *
- * visionClassifier is injected so this stays swappable: in production it
- * would crop the canvas region and call a real vision model; here it's a
- * pluggable function so the module can be tested without one.
+ * visionClassifier is injected so this stays swappable:
+ *  - In production (GOOGLE_API_KEY set): createGeminiVisionClassifier()
+ *    returns a real Gemini-powered classifier.
+ *  - In tests/demos: pass your own mockVisionClassifier.
+ *  - createGeminiVisionClassifier() returns null if no key is set,
+ *    so callers can: const classify = await createGeminiVisionClassifier() ?? mockClassifier;
  */
 
 /**
@@ -63,4 +66,121 @@ async function resolveViaVision(surface, intent, visionClassifier) {
   };
 }
 
-module.exports = { findOpaqueSurfaces, resolveViaVision };
+// ─── Real Gemini Vision Classifier ──────────────────────────────────────────
+
+/**
+ * Factory that returns a real Gemini-powered visionClassifier, or null if no
+ * API key is configured (so the caller can fall back to a mock).
+ *
+ * Usage:
+ *   const classify = await createGeminiVisionClassifier() ?? myMockClassifier;
+ *   const element  = await resolveViaVision(surface, intent, classify);
+ *
+ * The classifier expects `crop.imageBase64` to contain a base64-encoded PNG/JPEG
+ * of the canvas region. In a real extension environment this comes from a CDP
+ * Page.captureScreenshot call cropped to `surface.box`. In jsdom/tests there
+ * is no pixel data, so the mock path is used automatically.
+ *
+ * Gemini model: gemini-2.0-flash (fast, vision-capable, cheap per-token).
+ *
+ * @returns {Function|null} async (crop, intent) => { label, x, y, w, h } | null
+ */
+async function createGeminiVisionClassifier() {
+  const apiKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
+  if (!apiKey) return null;
+
+  return async function geminiVisionClassifier(crop, intent) {
+    if (!crop.imageBase64) {
+      // No pixel data available (jsdom / test environment). Signal clearly
+      // so the caller knows to switch to the mock rather than silently failing.
+      return null;
+    }
+
+    const label = intent.labelContains || intent.label || 'interactive element';
+
+    const prompt =
+      `You are a precise UI element detector. ` +
+      `In this image (a cropped region of a browser canvas), find the UI element ` +
+      `whose label or visual text most closely matches: "${label}". ` +
+      `Reply ONLY with a JSON object in this exact format — no markdown, no explanation:\n` +
+      `{"label":"<text>","x":<number>,"y":<number>,"w":<number>,"h":<number>}\n` +
+      `All coordinates are pixels relative to the top-left of this image. ` +
+      `If you cannot find any matching element, reply with exactly: null`;
+
+    let response;
+    try {
+      response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                {
+                  inline_data: {
+                    mime_type: crop.imageMimeType || 'image/png',
+                    data: crop.imageBase64
+                  }
+                }
+              ]
+            }],
+            generationConfig: {
+              temperature: 0,
+              maxOutputTokens: 128,
+              responseMimeType: 'application/json'
+            }
+          })
+        }
+      );
+    } catch (networkErr) {
+      console.warn('[vision] Gemini API network error:', networkErr.message);
+      return null;
+    }
+
+    if (!response.ok) {
+      const errText = await response.text().catch(() => '(unreadable)');
+      console.warn(`[vision] Gemini API returned HTTP ${response.status}: ${errText}`);
+      return null;
+    }
+
+    let json;
+    try {
+      json = await response.json();
+    } catch {
+      console.warn('[vision] Gemini API returned non-JSON response');
+      return null;
+    }
+
+    // Extract the text from the first candidate
+    const text = json?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+    if (!text || text === 'null') return null;
+
+    try {
+      const parsed = JSON.parse(text);
+      // Validate required numeric fields
+      if (
+        typeof parsed.x === 'number' &&
+        typeof parsed.y === 'number' &&
+        typeof parsed.w === 'number' &&
+        typeof parsed.h === 'number'
+      ) {
+        return {
+          label: parsed.label || label,
+          x: parsed.x,
+          y: parsed.y,
+          w: parsed.w,
+          h: parsed.h
+        };
+      }
+      console.warn('[vision] Gemini returned malformed coordinates:', parsed);
+      return null;
+    } catch {
+      console.warn('[vision] Gemini returned non-parseable JSON:', text);
+      return null;
+    }
+  };
+}
+
+module.exports = { findOpaqueSurfaces, resolveViaVision, createGeminiVisionClassifier };

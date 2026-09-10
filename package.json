@@ -4,7 +4,7 @@
   "description": "Precomputed UI map engine for browser agents",
   "main": "index.js",
   "scripts": {
-    "test": "node demos/demo.js && node demos/demo-graph.js && node demos/demo-persistent.js && node demos/demo-recorder.js && node demos/demo-vision.js",
+    "test": "node scripts/check-sync.js && node scripts/check-graph-freshness.js && node demos/demo.js && node demos/demo-graph.js && node demos/demo-persistent.js && node demos/demo-recorder.js && node demos/demo-vision.js",
     "demo": "node demos/demo.js",
     "demo:graph": "node demos/demo-graph.js",
     "demo:persistent": "node demos/demo-persistent.js",

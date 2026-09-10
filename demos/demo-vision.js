@@ -1,5 +1,5 @@
 const { JSDOM } = require('jsdom');
-const { captureMap, domHash, findOpaqueSurfaces, resolveViaVision, resolveIntent } = require('..');
+const { captureMap, domHash, findOpaqueSurfaces, resolveViaVision, resolveIntent, createGeminiVisionClassifier } = require('..');
 
 const HTML = `
 <!doctype html>
@@ -39,7 +39,20 @@ async function main() {
   console.log('Opaque surfaces detected:', surfaces);
 
   const intent = { labelContains: 'Play' };
-  const visionElement = await resolveViaVision(surfaces[0], intent, mockVisionClassifier);
+
+  // Auto-select classifier: use real Gemini if API key is set, otherwise mock.
+  // createGeminiVisionClassifier() returns null when no key is configured.
+  const realClassifier = await createGeminiVisionClassifier();
+  if (realClassifier) {
+    console.log('  [vision] Using real Gemini 2.0 Flash classifier (GOOGLE_API_KEY / GEMINI_API_KEY set)');
+    console.log('  [vision] Note: jsdom has no pixel buffer -- crop.imageBase64 will be undefined;');
+    console.log('           Gemini will return null and the mock fallback will be used for the demo result.');
+  } else {
+    console.log('  [vision] No API key found -- using mockVisionClassifier (set GOOGLE_API_KEY for real vision)');
+  }
+  const classifier = realClassifier ?? mockVisionClassifier;
+
+  const visionElement = await resolveViaVision(surfaces[0], intent, classifier);
   console.log('Vision-resolved element:', visionElement);
 
   console.log('\n=== STEP 4: Merge into the map so the planner can use it like any other element ===');

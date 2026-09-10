@@ -15,8 +15,8 @@
     "semantic_hash": "2a18114b4ef299dabbc17b8c9228ca70"
   },
   "adapters/bridge/mock-extension.js": {
-    "mtime": 1789019440.6794086,
-    "ast_hash": "4c123d7604b81344bef47aa21edbe2f1",
+    "mtime": 1789020559.8006823,
+    "ast_hash": "c3fac6335c5c9e6e7989cc025c381efd",
     "semantic_hash": ""
   },
   "adapters/bridge/package.json": {
@@ -35,8 +35,8 @@
     "semantic_hash": "21bda452f9d2d5099dd9288e21fe19be"
   },
   "adapters/bridge/test-e2e.js": {
-    "mtime": 1789019466.794545,
-    "ast_hash": "f695814295f6d16c2b84e044630d3056",
+    "mtime": 1789020589.5785453,
+    "ast_hash": "a8302f2c1bb819ee7cf05fae14f84d35",
     "semantic_hash": ""
   },
   "adapters/bridge/test-real.js": {
@@ -85,8 +85,8 @@
     "semantic_hash": ""
   },
   "adapters/extension/content-script.js": {
-    "mtime": 1789019380.3516998,
-    "ast_hash": "261eb97d2345fef459e9d5efe39e2ff4",
+    "mtime": 1789020439.0300715,
+    "ast_hash": "06253999227dc23be8a5fe42484864e9",
     "semantic_hash": ""
   },
   "adapters/extension/manifest.json": {
@@ -115,9 +115,9 @@
     "semantic_hash": "3682ed1dbecf64dc734b9a2e9eedfb44"
   },
   "core/index.js": {
-    "mtime": 1789016447.2227018,
-    "ast_hash": "f16c41123637ec20234fb479bfe36d84",
-    "semantic_hash": "f16c41123637ec20234fb479bfe36d84"
+    "mtime": 1789020496.6324089,
+    "ast_hash": "28963a5701dedb8ef711e7d7f5e27883",
+    "semantic_hash": ""
   },
   "core/planner.js": {
     "mtime": 1783696403.0,
@@ -135,9 +135,9 @@
     "semantic_hash": "8fdeb8aeff48062472e1e09b86c32d30"
   },
   "core/vision.js": {
-    "mtime": 1783696403.0,
-    "ast_hash": "8d6c4d999b7f82c1c09605b4cb47874e",
-    "semantic_hash": "8d6c4d999b7f82c1c09605b4cb47874e"
+    "mtime": 1789020483.756557,
+    "ast_hash": "8f1ad1ab8796deeecb2b43f1278513dc",
+    "semantic_hash": ""
   },
   "core/watcher.js": {
     "mtime": 1789016269.5474782,
@@ -160,9 +160,9 @@
     "semantic_hash": "07af5ac9134d02c60f94f715aee313d7"
   },
   "demos/demo-vision.js": {
-    "mtime": 1789016589.6208808,
-    "ast_hash": "6fa95a07a8eb4f8d053296a8df32424f",
-    "semantic_hash": "6fa95a07a8eb4f8d053296a8df32424f"
+    "mtime": 1789020520.0941389,
+    "ast_hash": "2522508bfb094d2187aa0a457c9d0332",
+    "semantic_hash": ""
   },
   "demos/demo.js": {
     "mtime": 1789016530.7778068,
@@ -175,13 +175,13 @@
     "semantic_hash": "73ff3e78f6f2e15e024f3fd2af911c6c"
   },
   "package.json": {
-    "mtime": 1789016607.5859034,
-    "ast_hash": "08cb3b53fa8894819e7c49378998c037",
-    "semantic_hash": "08cb3b53fa8894819e7c49378998c037"
+    "mtime": 1789020406.9364405,
+    "ast_hash": "70cc406edfb46ed319d0c36a3da801e2",
+    "semantic_hash": ""
   },
   "adapters/bridge/tools/interact.js": {
-    "mtime": 1789019318.9333234,
-    "ast_hash": "5eead54f01b6123a4c7a561c8aed0dec",
+    "mtime": 1789020544.2028615,
+    "ast_hash": "d5075a57cb25a5d9bc1cce68343d051a",
     "semantic_hash": ""
   },
   ".agents/AGENTS.md": {
@@ -227,6 +227,16 @@
   "memory.md": {
     "mtime": 1783696403.0,
     "ast_hash": "737e064c926540b1e0459c35589e9cd8",
+    "semantic_hash": ""
+  },
+  "scripts/check-graph-freshness.js": {
+    "mtime": 1789020376.1507947,
+    "ast_hash": "33aeaa88c9b3972be08b68bb838b2deb",
+    "semantic_hash": ""
+  },
+  "scripts/check-sync.js": {
+    "mtime": 1789020673.9278302,
+    "ast_hash": "debfde505d853222b62f9a526c7ebfc0",
     "semantic_hash": ""
   }
 }

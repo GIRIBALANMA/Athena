@@ -130,15 +130,33 @@ async function main() {
   console.log(coord1);
   console.assert(coord1.ok === true && coord1.x === 100 && coord1.y === 200, 'click_at_coords should return ok:true with coordinates');
 
-  console.log('\n=== wait_for_idle (settleMs=100, timeoutMs=2000) ===');
+  console.log('\n=== wait_for_idle (SETTLE mode: settleMs=100) ===');
   const idle1 = text(await client.callTool({
     name: 'wait_for_idle',
     arguments: { tabId: testTabId, settleMs: 100, timeoutMs: 2000 }
   }));
   console.log(idle1);
-  console.assert(idle1.ok === true, 'wait_for_idle should return ok:true');
+  console.assert(idle1.ok === true && idle1.mode === 'settle', 'wait_for_idle settle mode should return ok:true with mode:settle');
 
-  console.log('\n=== ALL INTERACTION PRIMITIVE TESTS PASSED ===');
+  console.log('\n=== wait_for_idle (SELECTOR mode: wait for .spinner to disappear) ===');
+  const idle2 = text(await client.callTool({
+    name: 'wait_for_idle',
+    arguments: { tabId: testTabId, selector: '.spinner', present: false, timeoutMs: 3000 }
+  }));
+  console.log(idle2);
+  console.assert(idle2.ok === true && idle2.mode === 'selector' && idle2.selector === '.spinner' && idle2.present === false,
+    'wait_for_idle selector mode (disappear) should return ok:true with mode:selector');
+
+  console.log('\n=== wait_for_idle (SELECTOR mode: wait for .toast-success to appear) ===');
+  const idle3 = text(await client.callTool({
+    name: 'wait_for_idle',
+    arguments: { tabId: testTabId, selector: '.toast-success', present: true, timeoutMs: 3000 }
+  }));
+  console.log(idle3);
+  console.assert(idle3.ok === true && idle3.mode === 'selector' && idle3.present === true,
+    'wait_for_idle selector mode (appear) should return ok:true with mode:selector');
+
+  console.log('\n=== ALL TESTS PASSED (primitives + selector wait) ===');
 
   await client.close();
   process.exit(0);

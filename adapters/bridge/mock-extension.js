@@ -122,8 +122,12 @@ function handle(method, params) {
   }
 
   if (method === 'waitForIdle') {
-    const { settleMs = 500 } = params;
-    return { ok: true, settled: true, elapsedMs: settleMs };
+    const { settleMs = 500, selector, present = true } = params;
+    if (selector) {
+      // Mock: always report selector condition satisfied immediately
+      return { ok: true, settled: true, elapsedMs: 10, mode: 'selector', selector, present };
+    }
+    return { ok: true, settled: true, elapsedMs: settleMs, mode: 'settle' };
   }
 
   throw new Error(`mock: unknown method ${method}`);

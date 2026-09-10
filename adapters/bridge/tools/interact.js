@@ -207,20 +207,31 @@ export function registerInteractTools(server, { bridge, state }) {
     {
       title: 'Wait for the page to settle',
       description:
-        'Waits until the DOM stops mutating for the given settle period, then returns. ' +
-        'Use after navigation, form submission, or any action that triggers async UI updates ' +
-        'before doing a capture_ui_map or next interaction. ' +
-        'Prevents race conditions where the next tool call sees a stale/mid-update DOM.',
+        'Waits for the page to reach a stable state before the next interaction or capture. ' +
+        'Two modes:\n' +
+        '  SETTLE mode (default, no selector): waits until the DOM stops mutating for settleMs.\n' +
+        '    Use after normal navigation or form submissions.\n' +
+        '  SELECTOR mode (selector given): waits until a CSS selector appears (present=true)\n' +
+        '    or disappears (present=false). Use for real-time dashboards, spinners, loading\n' +
+        '    skeletons, or any page that never fully stops mutating.\n' +
+        'Examples:\n' +
+        '  Wait for a spinner to disappear: { selector: ".spinner", present: false }\n' +
+        '  Wait for a success toast to appear: { selector: ".toast-success", present: true }\n' +
+        '  Wait for DOM to quiet down: { settleMs: 300 }',
       inputSchema: {
         tabId: z.number(),
         settleMs: z.number().default(500)
-          .describe('How long (ms) the DOM must be mutation-free before resolving. Default: 500.'),
+          .describe('SETTLE mode only. How long (ms) the DOM must be mutation-free before resolving. Default: 500.'),
         timeoutMs: z.number().default(5000)
-          .describe('Maximum time to wait before giving up and returning anyway. Default: 5000.')
+          .describe('Maximum time to wait before giving up. Applies to both modes. Default: 5000.'),
+        selector: z.string().optional()
+          .describe('SELECTOR mode: CSS selector to watch. Activates selector mode when provided.'),
+        present: z.boolean().default(true)
+          .describe('SELECTOR mode: true = wait until selector appears in DOM. false = wait until it disappears.')
       }
     },
-    async ({ tabId, settleMs, timeoutMs }) => {
-      const result = await bridge.callExtension('waitForIdle', { tabId, settleMs, timeoutMs });
+    async ({ tabId, settleMs, timeoutMs, selector, present }) => {
+      const result = await bridge.callExtension('waitForIdle', { tabId, settleMs, timeoutMs, selector, present });
       return { content: [{ type: 'text', text: JSON.stringify(result) }] };
     }
   );

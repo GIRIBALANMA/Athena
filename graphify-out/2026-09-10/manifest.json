@@ -15,9 +15,9 @@
     "semantic_hash": "2a18114b4ef299dabbc17b8c9228ca70"
   },
   "adapters/bridge/mock-extension.js": {
-    "mtime": 1783696403.0,
-    "ast_hash": "56e2202b679e788f957a8b327c231ef2",
-    "semantic_hash": "56e2202b679e788f957a8b327c231ef2"
+    "mtime": 1789019440.6794086,
+    "ast_hash": "4c123d7604b81344bef47aa21edbe2f1",
+    "semantic_hash": ""
   },
   "adapters/bridge/package.json": {
     "mtime": 1789016694.1670122,
@@ -35,9 +35,9 @@
     "semantic_hash": "21bda452f9d2d5099dd9288e21fe19be"
   },
   "adapters/bridge/test-e2e.js": {
-    "mtime": 1784560032.8784897,
-    "ast_hash": "8b3aea4158137a4bfbd99f48e7125b69",
-    "semantic_hash": "8b3aea4158137a4bfbd99f48e7125b69"
+    "mtime": 1789019466.794545,
+    "ast_hash": "f695814295f6d16c2b84e044630d3056",
+    "semantic_hash": ""
   },
   "adapters/bridge/test-real.js": {
     "mtime": 1783698609.9763258,
@@ -65,9 +65,9 @@
     "semantic_hash": "cb56f81c39c55bbfe6b155b603a51643"
   },
   "adapters/bridge/tools/index.js": {
-    "mtime": 1789016675.4669888,
-    "ast_hash": "4e4c011b8da64e026482d4ff0ab53618",
-    "semantic_hash": "4e4c011b8da64e026482d4ff0ab53618"
+    "mtime": 1789019335.515695,
+    "ast_hash": "7b5c36b615476a10d11a84f6cf29582a",
+    "semantic_hash": ""
   },
   "adapters/bridge/tools/intent.js": {
     "mtime": 1789016653.7309613,
@@ -80,14 +80,14 @@
     "semantic_hash": "5fd0e184b04cb08387f302db6b80cd29"
   },
   "adapters/extension/background.js": {
-    "mtime": 1783698675.7424474,
-    "ast_hash": "1560236a07b13e29d7ad3b11ab051a22",
-    "semantic_hash": "1560236a07b13e29d7ad3b11ab051a22"
+    "mtime": 1789019399.2531235,
+    "ast_hash": "8ee089fd60ac5765a78d0a1d81c9cd4f",
+    "semantic_hash": ""
   },
   "adapters/extension/content-script.js": {
-    "mtime": 1785432622.58511,
-    "ast_hash": "f3bf214043efcf0fd422aee5d7fcaf32",
-    "semantic_hash": "f3bf214043efcf0fd422aee5d7fcaf32"
+    "mtime": 1789019380.3516998,
+    "ast_hash": "261eb97d2345fef459e9d5efe39e2ff4",
+    "semantic_hash": ""
   },
   "adapters/extension/manifest.json": {
     "mtime": 1783696403.0,
@@ -178,5 +178,55 @@
     "mtime": 1789016607.5859034,
     "ast_hash": "08cb3b53fa8894819e7c49378998c037",
     "semantic_hash": "08cb3b53fa8894819e7c49378998c037"
+  },
+  "adapters/bridge/tools/interact.js": {
+    "mtime": 1789019318.9333234,
+    "ast_hash": "5eead54f01b6123a4c7a561c8aed0dec",
+    "semantic_hash": ""
+  },
+  ".agents/AGENTS.md": {
+    "mtime": 1784560447.1581836,
+    "ast_hash": "14482eb812163286727c6c9e3b4ffc1b",
+    "semantic_hash": ""
+  },
+  ".agents/rules/graphify.md": {
+    "mtime": 1789018296.156078,
+    "ast_hash": "4e29606dcf4a78ea337f28e64b785a00",
+    "semantic_hash": ""
+  },
+  ".agents/workflows/graphify.md": {
+    "mtime": 1789018296.1561728,
+    "ast_hash": "6d73634a678cf1e1c71930adf80bd1f0",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1789018296.1564171,
+    "ast_hash": "9e3d609016722f4c3620d32a2dad7086",
+    "semantic_hash": ""
+  },
+  "CHECKLIST.md": {
+    "mtime": 1783696403.0,
+    "ast_hash": "3f2a77189754b0a5129351062b4153b5",
+    "semantic_hash": ""
+  },
+  "IMPLEMENTATION.md": {
+    "mtime": 1783696403.0,
+    "ast_hash": "a359249e4cdc8d4195c0210569ae6cd8",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1789016626.1809268,
+    "ast_hash": "ed799be943fea89971d2da58842a66cf",
+    "semantic_hash": ""
+  },
+  "SETUP.md": {
+    "mtime": 1784559759.5919406,
+    "ast_hash": "19531e36fe043c0d2894bdc5b44da80b",
+    "semantic_hash": ""
+  },
+  "memory.md": {
+    "mtime": 1783696403.0,
+    "ast_hash": "737e064c926540b1e0459c35589e9cd8",
+    "semantic_hash": ""
   }
 }

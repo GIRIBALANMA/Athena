@@ -14,7 +14,7 @@ const { patchMap } = require('./watcher');
 const { resolveIntent, execute } = require('./planner');
 const { StateGraph } = require('./graph');
 const { SessionRecorder } = require('./recorder');
-const { findOpaqueSurfaces, resolveViaVision } = require('./vision');
+const { findOpaqueSurfaces, resolveViaVision, createGeminiVisionClassifier } = require('./vision');
 
 module.exports = {
   // Capture & Element extraction
@@ -46,5 +46,6 @@ module.exports = {
   // Vision Fallback
   findOpaqueSurfaces,
   resolveViaVision,
-  visionFallback: resolveViaVision
+  visionFallback: resolveViaVision,
+  createGeminiVisionClassifier
 };
