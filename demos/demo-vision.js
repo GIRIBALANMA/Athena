@@ -44,12 +44,12 @@ async function main() {
   // createLocalVisionClassifier() returns null when local model is not running or not yet pulled.
   const localClassifier = await createLocalVisionClassifier();
   if (localClassifier) {
-    const model = process.env.LOCAL_VISION_MODEL || 'moondream';
+    const model = process.env.LOCAL_VISION_MODEL || 'qwen3-vl:2b';
     console.log(`  [vision] Using local vision model '${model}' (offline, sits safely on local system)`);
     console.log('  [vision] Note: jsdom has no pixel buffer -- crop.imageBase64 will be undefined;');
     console.log('           Local model safely returns null on empty crop, mock fallback provides demo result.');
   } else {
-    const model = process.env.LOCAL_VISION_MODEL || 'moondream';
+    const model = process.env.LOCAL_VISION_MODEL || 'qwen3-vl:2b';
     console.log(`  [vision] Local model '${model}' not detected -- using mockVisionClassifier`);
     console.log(`           (Run: 'npm run model:download' or 'ollama pull ${model}' to run locally)`);
   }

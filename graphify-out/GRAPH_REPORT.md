@@ -1,7 +1,7 @@
 # Graph Report - Web2Map  (2026-09-10)
 
 ## Corpus Check
-- 49 files · ~20,005 words
+- 49 files · ~20,000 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c34ea500`
+- Built from commit: `3d38808c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

@@ -202,12 +202,12 @@ async function createGeminiVisionClassifier() {
  *
  * @param {Object} [options]
  * @param {string} [options.host] - Local server URL (default: process.env.LOCAL_VISION_HOST || 'http://127.0.0.1:11434')
- * @param {string} [options.model] - Local model name (default: process.env.LOCAL_VISION_MODEL || 'moondream')
+ * @param {string} [options.model] - Local model name (default: process.env.LOCAL_VISION_MODEL || 'qwen3-vl:2b')
  * @returns {Promise<Function|null>} async (crop, intent) => { label, x, y, w, h } | null
  */
 async function createLocalVisionClassifier(options = {}) {
   const host = (options.host || process.env.LOCAL_VISION_HOST || 'http://127.0.0.1:11434').replace(/\/$/, '');
-  const model = options.model || process.env.LOCAL_VISION_MODEL || 'moondream';
+  const model = options.model || process.env.LOCAL_VISION_MODEL || 'qwen3-vl:2b';
 
   // Check if local daemon is reachable and the model exists locally
   try {

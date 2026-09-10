@@ -9,13 +9,12 @@
  *   node scripts/download-vision-model.js [model_name]
  *   npm run model:download
  *
- * Default model: moondream (~829 MB)
- * Alternative:  qwen2.5-vl:3b (~1.9 GB)
+ * Default model: qwen3-vl:2b (~1.9 GB)
  */
 
 const { spawnSync } = require('child_process');
 
-const model = process.argv[2] || process.env.LOCAL_VISION_MODEL || 'moondream';
+const model = process.argv[2] || process.env.LOCAL_VISION_MODEL || 'qwen3-vl:2b';
 
 console.log(`\n======================================================`);
 console.log(` Web2Map Local Vision Model Downloader`);
