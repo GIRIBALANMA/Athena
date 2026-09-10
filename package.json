@@ -9,7 +9,8 @@
     "demo:graph": "node demos/demo-graph.js",
     "demo:persistent": "node demos/demo-persistent.js",
     "demo:recorder": "node demos/demo-recorder.js",
-    "demo:vision": "node demos/demo-vision.js"
+    "demo:vision": "node demos/demo-vision.js",
+    "model:download": "node scripts/download-vision-model.js"
   },
   "keywords": [],
   "author": "",

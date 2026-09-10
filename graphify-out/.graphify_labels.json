@@ -7,7 +7,7 @@
   "5": "bridge/package.json",
   "6": "manifest.json",
   "7": "content-script.js",
-  "8": "recorder.js",
+  "8": "download-vision-model.js",
   "9": ".resolve",
   "10": "mock-extension.js",
   "11": "MapStore",

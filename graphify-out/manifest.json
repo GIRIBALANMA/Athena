@@ -115,8 +115,8 @@
     "semantic_hash": "3682ed1dbecf64dc734b9a2e9eedfb44"
   },
   "core/index.js": {
-    "mtime": 1789020496.6324089,
-    "ast_hash": "28963a5701dedb8ef711e7d7f5e27883",
+    "mtime": 1789021245.0872047,
+    "ast_hash": "7ba29db5df5f0e47b74c73527ce0757b",
     "semantic_hash": ""
   },
   "core/planner.js": {
@@ -135,8 +135,8 @@
     "semantic_hash": "8fdeb8aeff48062472e1e09b86c32d30"
   },
   "core/vision.js": {
-    "mtime": 1789020483.756557,
-    "ast_hash": "8f1ad1ab8796deeecb2b43f1278513dc",
+    "mtime": 1789021230.5354373,
+    "ast_hash": "3f87ffd9ae672169e3f6bf1dc1ed22a0",
     "semantic_hash": ""
   },
   "core/watcher.js": {
@@ -160,8 +160,8 @@
     "semantic_hash": "07af5ac9134d02c60f94f715aee313d7"
   },
   "demos/demo-vision.js": {
-    "mtime": 1789020520.0941389,
-    "ast_hash": "2522508bfb094d2187aa0a457c9d0332",
+    "mtime": 1789021267.7148428,
+    "ast_hash": "467810f5d6e3ce0d73bed48d39ec8d66",
     "semantic_hash": ""
   },
   "demos/demo.js": {
@@ -175,8 +175,8 @@
     "semantic_hash": "73ff3e78f6f2e15e024f3fd2af911c6c"
   },
   "package.json": {
-    "mtime": 1789020406.9364405,
-    "ast_hash": "70cc406edfb46ed319d0c36a3da801e2",
+    "mtime": 1789021303.2392747,
+    "ast_hash": "6a70d1fc688119447ee1e5dc55ac6573",
     "semantic_hash": ""
   },
   "adapters/bridge/tools/interact.js": {
@@ -237,6 +237,11 @@
   "scripts/check-sync.js": {
     "mtime": 1789020673.9278302,
     "ast_hash": "debfde505d853222b62f9a526c7ebfc0",
+    "semantic_hash": ""
+  },
+  "scripts/download-vision-model.js": {
+    "mtime": 1789021278.660668,
+    "ast_hash": "4e2d4433927b88cb0a24833b697c5858",
     "semantic_hash": ""
   }
 }

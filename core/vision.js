@@ -183,4 +183,114 @@ async function createGeminiVisionClassifier() {
   };
 }
 
-module.exports = { findOpaqueSurfaces, resolveViaVision, createGeminiVisionClassifier };
+// ─── Local Lightweight Vision Classifier (Offline / On-Device) ──────────────
+
+/**
+ * Factory that returns a 100% local, offline visionClassifier powered by a
+ * lightweight vision model that sits safely on the user's system.
+ *
+ * Runs locally against Ollama or any compatible local HTTP endpoint.
+ * Zero external cloud calls. Zero API keys.
+ *
+ * Recommended lightweight models:
+ *   - 'moondream' (~829 MB) - default, very fast on CPU or small GPU (~1.2GB VRAM)
+ *   - 'qwen2.5-vl:3b' (~1.9 GB) - compact high-precision spatial detection
+ *
+ * Usage:
+ *   const classify = await createLocalVisionClassifier() ?? mockClassifier;
+ *   const element  = await resolveViaVision(surface, intent, classify);
+ *
+ * @param {Object} [options]
+ * @param {string} [options.host] - Local server URL (default: process.env.LOCAL_VISION_HOST || 'http://127.0.0.1:11434')
+ * @param {string} [options.model] - Local model name (default: process.env.LOCAL_VISION_MODEL || 'moondream')
+ * @returns {Promise<Function|null>} async (crop, intent) => { label, x, y, w, h } | null
+ */
+async function createLocalVisionClassifier(options = {}) {
+  const host = (options.host || process.env.LOCAL_VISION_HOST || 'http://127.0.0.1:11434').replace(/\/$/, '');
+  const model = options.model || process.env.LOCAL_VISION_MODEL || 'moondream';
+
+  // Check if local daemon is reachable and the model exists locally
+  try {
+    const res = await fetch(`${host}/api/tags`, {
+      method: 'GET',
+      signal: AbortSignal.timeout(1500)
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const modelExists = data.models?.some(
+      (m) => m.name === model || m.name.startsWith(`${model}:`)
+    );
+    if (!modelExists) {
+      // Daemon running, but this specific model is not downloaded yet
+      return null;
+    }
+  } catch {
+    // Daemon not running or unreachable
+    return null;
+  }
+
+  return async function localVisionClassifier(crop, intent) {
+    if (!crop.imageBase64) {
+      // No pixel data in test/jsdom environment; signal to use mock
+      return null;
+    }
+
+    const label = intent.labelContains || intent.label || 'interactive element';
+
+    const prompt =
+      `You are a precise UI element detector. ` +
+      `In this image crop, locate the UI element or button labeled "${label}". ` +
+      `Reply ONLY with a JSON object in this format: ` +
+      `{"label":"${label}","x":<number>,"y":<number>,"w":<number>,"h":<number>}. ` +
+      `All coordinates are pixels relative to top-left of this image. If not found, reply: null`;
+
+    try {
+      const response = await fetch(`${host}/api/generate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model,
+          prompt,
+          images: [crop.imageBase64],
+          stream: false,
+          format: 'json',
+          options: {
+            temperature: 0.1
+          }
+        }),
+        signal: AbortSignal.timeout(15000)
+      });
+
+      if (!response.ok) return null;
+      const json = await response.json();
+      const rawText = json?.response?.trim();
+      if (!rawText || rawText === 'null') return null;
+
+      // Extract JSON if wrapped in markdown or extra text
+      const match = rawText.match(/\{[\s\S]*\}/);
+      if (!match) return null;
+
+      const parsed = JSON.parse(match[0]);
+      if (typeof parsed.x === 'number' && typeof parsed.y === 'number') {
+        return {
+          label: parsed.label || label,
+          x: Math.round(parsed.x),
+          y: Math.round(parsed.y),
+          w: Math.round(parsed.w || 20),
+          h: Math.round(parsed.h || 20)
+        };
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  };
+}
+
+module.exports = {
+  findOpaqueSurfaces,
+  resolveViaVision,
+  createLocalVisionClassifier,
+  createGeminiVisionClassifier
+};
+

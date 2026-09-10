@@ -1,16 +1,16 @@
 # Graph Report - Web2Map  (2026-09-10)
 
 ## Corpus Check
-- 48 files · ~19,228 words
+- 49 files · ~20,005 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 302 nodes · 402 edges · 26 communities (20 shown, 6 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 23 edges (avg confidence: 0.59)
+- 309 nodes · 409 edges · 26 communities (20 shown, 6 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.59)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `db6a366c`
+- Built from commit: `c34ea500`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,7 +23,7 @@
 - bridge/package.json
 - manifest.json
 - content-script.js
-- recorder.js
+- download-vision-model.js
 - .resolve
 - mock-extension.js
 - MapStore
@@ -50,8 +50,8 @@
 6. `domHash()` - 8 edges
 7. `MapStore` - 8 edges
 8. `elementFromNode()` - 8 edges
-9. `BridgeState` - 7 edges
-10. `labelFor()` - 7 edges
+9. `scripts` - 8 edges
+10. `BridgeState` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `main()` --indirect_call--> `domHash()`  [INFERRED]
@@ -75,8 +75,8 @@ Cohesion: 0.09
 Nodes (26): crypto, domHash(), structuralSignature(), { captureMap }, { domHash }, { MapStore }, { patchMap }, { SessionRecorder } (+18 more)
 
 ### Community 1 - "core/index.js"
-Cohesion: 0.20
-Nodes (20): {
+Cohesion: 0.12
+Nodes (27): captureMap(), {
   INTERACTABLE_TAGS,
   TEXT_BEARING_TAGS,
   isInteractable,
@@ -84,7 +84,7 @@ Nodes (20): {
   domPath,
   semanticKey,
   stableId
-}, crypto, domPath(), INTERACTABLE_TAGS, isInteractable(), labelFor(), semanticKey(), stableId() (+12 more)
+}, crypto, domPath(), INTERACTABLE_TAGS, isInteractable(), labelFor(), semanticKey() (+19 more)
 
 ### Community 2 - "tools/index.js"
 Cohesion: 0.16
@@ -92,7 +92,7 @@ Nodes (13): createExtensionBridge(), freePort(), bridge, server, state, transpor
 
 ### Community 3 - "package.json"
 Cohesion: 0.11
-Nodes (17): jsdom, author, dependencies, jsdom, description, keywords, license, main (+9 more)
+Nodes (18): jsdom, author, dependencies, jsdom, description, keywords, license, main (+10 more)
 
 ### Community 5 - "bridge/package.json"
 Cohesion: 0.12
@@ -106,9 +106,9 @@ Nodes (14): action, default_title, background, service_worker, content_scripts, 
 Cohesion: 0.17
 Nodes (10): captureUiMap(), executeAction(), findByDomPath(), INTERACTABLE_TAGS, isInteractable(), labelFor(), quickHash(), scrollPage() (+2 more)
 
-### Community 8 - "recorder.js"
-Cohesion: 0.26
-Nodes (6): captureMap(), execute(), findByDomPath(), { captureMap }, { execute }, SessionRecorder
+### Community 8 - "download-vision-model.js"
+Cohesion: 0.40
+Nodes (3): pullResult, { spawnSync }, whichResult
 
 ### Community 9 - ".resolve"
 Cohesion: 0.29
@@ -155,7 +155,7 @@ Cohesion: 0.20
 Nodes (9): builtFromMatch, { execSync }, fs, graphShort, headShort, minLen, path, REPORT (+1 more)
 
 ## Knowledge Gaps
-- **125 isolated node(s):** `server`, `PAGES`, `tabState`, `name`, `version` (+120 more)
+- **129 isolated node(s):** `server`, `PAGES`, `tabState`, `name`, `version` (+124 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -163,16 +163,16 @@ Nodes (9): builtFromMatch, { execSync }, fs, graphShort, headShort, minLen, path
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `StateGraph` connect `StateGraph` to `core/index.js`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
-- **Why does `resolveIntent()` connect `.resolve` to `recorder.js`, `core/index.js`?**
+  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+- **Why does `resolveIntent()` connect `.resolve` to `core/index.js`?**
   _High betweenness centrality (0.020) - this node is a cross-community bridge._
 - **Why does `MapStore` connect `MapStore` to `core/index.js`?**
   _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **What connects `server`, `PAGES`, `tabState` to the rest of the system?**
-  _125 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _129 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `demo-recorder.js` be split into smaller, more focused modules?**
   _Cohesion score 0.08912655971479501 - nodes in this community are weakly interconnected._
+- **Should `core/index.js` be split into smaller, more focused modules?**
+  _Cohesion score 0.12375533428165007 - nodes in this community are weakly interconnected._
 - **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
-- **Should `bridge/package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.125 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._

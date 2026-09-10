@@ -1223,8 +1223,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_capture_capturemap",
-      "community": 8,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "capturemap()"
     },
     {
@@ -1609,15 +1609,15 @@
       "norm_label": "{ sessionrecorder }"
     },
     {
-      "label": "{ findOpaqueSurfaces, resolveViaVision, createGeminiVisionClassifier }",
+      "label": "{ findOpaqueSurfaces, resolveViaVision, createLocalVisionClassifier, createGeminiVisionClassifier }",
       "file_type": "code",
       "source_file": "core/index.js",
       "source_location": "L17",
       "_origin": "ast",
-      "id": "core_index_findopaquesurfaces_resolveviavision_creategeminivisionclassifier",
+      "id": "core_index_findopaquesurfaces_resolveviavision_createlocalvisionclassifier_creategeminivisionclassifier",
       "community": 1,
       "community_name": "core/index.js",
-      "norm_label": "{ findopaquesurfaces, resolveviavision, creategeminivisionclassifier }"
+      "norm_label": "{ findopaquesurfaces, resolveviavision, createlocalvisionclassifier, creategeminivisionclassifier }"
     },
     {
       "label": "planner.js",
@@ -1626,8 +1626,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_planner",
-      "community": 8,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "planner.js"
     },
     {
@@ -1650,8 +1650,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_planner_execute",
-      "community": 8,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "execute()"
     },
     {
@@ -1662,8 +1662,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_planner_findbydompath",
-      "community": 8,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "findbydompath()"
     },
     {
@@ -1673,8 +1673,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_recorder",
-      "community": 8,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "recorder.js"
     },
     {
@@ -1684,8 +1684,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_recorder_capturemap",
-      "community": 8,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "{ capturemap }"
     },
     {
@@ -1695,8 +1695,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "core_recorder_execute",
-      "community": 8,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "{ execute }"
     },
     {
@@ -1708,8 +1708,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder",
-      "community": 8,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "sessionrecorder"
     },
     {
@@ -1720,8 +1720,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder_constructor",
-      "community": 8,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": ".constructor()"
     },
     {
@@ -1732,8 +1732,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder_capturecurrent",
-      "community": 8,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": ".capturecurrent()"
     },
     {
@@ -1744,8 +1744,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder_recordaction",
-      "community": 8,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": ".recordaction()"
     },
     {
@@ -1756,8 +1756,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder_trackforpromotion",
-      "community": 8,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "._trackforpromotion()"
     },
     {
@@ -1914,6 +1914,18 @@
       "community": 1,
       "community_name": "core/index.js",
       "norm_label": "creategeminivisionclassifier()"
+    },
+    {
+      "label": "createLocalVisionClassifier()",
+      "file_type": "code",
+      "source_file": "core/vision.js",
+      "source_location": "L208",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "core_vision_createlocalvisionclassifier",
+      "community": 1,
+      "community_name": "core/index.js",
+      "norm_label": "createlocalvisionclassifier()"
     },
     {
       "label": "watcher.js",
@@ -2155,15 +2167,15 @@
       "norm_label": "{ jsdom }"
     },
     {
-      "label": "{ captureMap, domHash, findOpaqueSurfaces, resolveViaVision, resolveIntent, createGeminiVisionClassifier }",
+      "label": "{ captureMap, domHash, findOpaqueSurfaces, resolveViaVision, resolveIntent, createLocalVisionClassifier, createGeminiVisionClassifier }",
       "file_type": "code",
       "source_file": "demos/demo-vision.js",
       "source_location": "L2",
       "_origin": "ast",
-      "id": "demos_demo_vision_capturemap_domhash_findopaquesurfaces_resolveviavision_resolveintent_creategeminivisionclassifier",
+      "id": "demos_demo_vision_capturemap_domhash_findopaquesurfaces_resolveviavision_resolveintent_createlocalvisionclassifier_creategeminivisionclassifier",
       "community": 0,
       "community_name": "demo-recorder.js",
-      "norm_label": "{ capturemap, domhash, findopaquesurfaces, resolveviavision, resolveintent, creategeminivisionclassifier }"
+      "norm_label": "{ capturemap, domhash, findopaquesurfaces, resolveviavision, resolveintent, createlocalvisionclassifier, creategeminivisionclassifier }"
     },
     {
       "label": "mockVisionClassifier()",
@@ -2378,10 +2390,21 @@
       "norm_label": "demo:vision"
     },
     {
+      "label": "model:download",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L13",
+      "_origin": "ast",
+      "id": "package_scripts_model_download",
+      "community": 3,
+      "community_name": "package.json",
+      "norm_label": "model:download"
+    },
+    {
       "label": "keywords",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L14",
+      "source_location": "L15",
       "_origin": "ast",
       "id": "package_keywords",
       "community": 3,
@@ -2392,7 +2415,7 @@
       "label": "author",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L15",
+      "source_location": "L16",
       "_origin": "ast",
       "id": "package_author",
       "community": 3,
@@ -2403,7 +2426,7 @@
       "label": "license",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L16",
+      "source_location": "L17",
       "_origin": "ast",
       "id": "package_license",
       "community": 3,
@@ -2414,7 +2437,7 @@
       "label": "dependencies",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L17",
+      "source_location": "L18",
       "_origin": "ast",
       "id": "package_dependencies",
       "community": 3,
@@ -2425,7 +2448,7 @@
       "label": "jsdom",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L18",
+      "source_location": "L19",
       "_origin": "ast",
       "id": "package_dependencies_jsdom",
       "community": 3,
@@ -2436,7 +2459,7 @@
       "label": "jsdom",
       "file_type": "concept",
       "source_file": "package.json",
-      "source_location": "L18",
+      "source_location": "L19",
       "_origin": "ast",
       "id": "jsdom",
       "community": 3,
@@ -2722,6 +2745,62 @@
       "community": 24,
       "community_name": "check-sync.js",
       "norm_label": "semantic_key_contract"
+    },
+    {
+      "label": "download-vision-model.js",
+      "file_type": "code",
+      "source_file": "scripts/download-vision-model.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "scripts_download_vision_model",
+      "community": 8,
+      "community_name": "download-vision-model.js",
+      "norm_label": "download-vision-model.js"
+    },
+    {
+      "label": "{ spawnSync }",
+      "file_type": "code",
+      "source_file": "scripts/download-vision-model.js",
+      "source_location": "L16",
+      "_origin": "ast",
+      "id": "scripts_download_vision_model_spawnsync",
+      "community": 8,
+      "community_name": "download-vision-model.js",
+      "norm_label": "{ spawnsync }"
+    },
+    {
+      "label": "whichResult",
+      "file_type": "code",
+      "source_file": "scripts/download-vision-model.js",
+      "source_location": "L27",
+      "_origin": "ast",
+      "id": "scripts_download_vision_model_whichresult",
+      "community": 8,
+      "community_name": "download-vision-model.js",
+      "norm_label": "whichresult"
+    },
+    {
+      "label": "pullResult",
+      "file_type": "code",
+      "source_file": "scripts/download-vision-model.js",
+      "source_location": "L37",
+      "_origin": "ast",
+      "id": "scripts_download_vision_model_pullresult",
+      "community": 8,
+      "community_name": "download-vision-model.js",
+      "norm_label": "pullresult"
+    },
+    {
+      "label": "verify()",
+      "file_type": "code",
+      "source_file": "scripts/download-vision-model.js",
+      "source_location": "L49",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "scripts_download_vision_model_verify",
+      "community": 8,
+      "community_name": "download-vision-model.js",
+      "norm_label": "verify()"
     },
     {
       "label": ".agents/AGENTS.md",
@@ -5850,7 +5929,7 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "core_index",
-      "target": "core_index_findopaquesurfaces_resolveviavision_creategeminivisionclassifier",
+      "target": "core_index_findopaquesurfaces_resolveviavision_createlocalvisionclassifier_creategeminivisionclassifier",
       "confidence_score": 1.0
     },
     {
@@ -6025,6 +6104,18 @@
       "_origin": "ast",
       "source": "core_index",
       "target": "core_vision_creategeminivisionclassifier",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "core/index.js",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "core_index",
+      "target": "core_vision_createlocalvisionclassifier",
       "confidence_score": 1.0
     },
     {
@@ -6556,7 +6647,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "core/vision.js",
-      "source_location": "L186",
+      "source_location": "L294",
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
@@ -6568,7 +6659,19 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "core/vision.js",
-      "source_location": "L186",
+      "source_location": "L293",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "core_vision",
+      "target": "core_vision_createlocalvisionclassifier",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "core/vision.js",
+      "source_location": "L291",
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
@@ -6591,7 +6694,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "core/vision.js",
-      "source_location": "L186",
+      "source_location": "L292",
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
@@ -6883,7 +6986,7 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "demos_demo_vision",
-      "target": "demos_demo_vision_capturemap_domhash_findopaquesurfaces_resolveviavision_resolveintent_creategeminivisionclassifier",
+      "target": "demos_demo_vision_capturemap_domhash_findopaquesurfaces_resolveviavision_resolveintent_createlocalvisionclassifier_creategeminivisionclassifier",
       "confidence_score": 1.0
     },
     {
@@ -6980,7 +7083,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "package.json",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast",
       "source": "package",
@@ -6991,7 +7094,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "package.json",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast",
       "source": "package",
@@ -7013,7 +7116,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "package.json",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
       "source": "package",
@@ -7024,7 +7127,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "package.json",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast",
       "source": "package",
@@ -7134,6 +7237,17 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "package.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "package_scripts",
+      "target": "package_scripts_model_download",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
       "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast",
@@ -7145,7 +7259,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "package.json",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast",
       "source": "package_dependencies",
@@ -7156,7 +7270,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "package.json",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
@@ -7415,6 +7529,50 @@
       "_origin": "ast",
       "source": "scripts_check_sync",
       "target": "scripts_check_sync_semantic_key_contract",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/download-vision-model.js",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_download_vision_model",
+      "target": "scripts_download_vision_model_pullresult",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/download-vision-model.js",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_download_vision_model",
+      "target": "scripts_download_vision_model_spawnsync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/download-vision-model.js",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_download_vision_model",
+      "target": "scripts_download_vision_model_verify",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/download-vision-model.js",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_download_vision_model",
+      "target": "scripts_download_vision_model_whichresult",
       "confidence_score": 1.0
     },
     {
@@ -8024,5 +8182,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "db6a366cc8c008ce73a66011cb146d9c30cd81fc"
+  "built_at_commit": "c34ea50093e41036123c1051be63c6e0a0de115b"
 }

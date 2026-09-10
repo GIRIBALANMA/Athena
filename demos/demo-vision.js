@@ -1,5 +1,5 @@
 const { JSDOM } = require('jsdom');
-const { captureMap, domHash, findOpaqueSurfaces, resolveViaVision, resolveIntent, createGeminiVisionClassifier } = require('..');
+const { captureMap, domHash, findOpaqueSurfaces, resolveViaVision, resolveIntent, createLocalVisionClassifier, createGeminiVisionClassifier } = require('..');
 
 const HTML = `
 <!doctype html>
@@ -40,17 +40,20 @@ async function main() {
 
   const intent = { labelContains: 'Play' };
 
-  // Auto-select classifier: use real Gemini if API key is set, otherwise mock.
-  // createGeminiVisionClassifier() returns null when no key is configured.
-  const realClassifier = await createGeminiVisionClassifier();
-  if (realClassifier) {
-    console.log('  [vision] Using real Gemini 2.0 Flash classifier (GOOGLE_API_KEY / GEMINI_API_KEY set)');
+  // Auto-select classifier: use local vision model if daemon + model are available, otherwise mock.
+  // createLocalVisionClassifier() returns null when local model is not running or not yet pulled.
+  const localClassifier = await createLocalVisionClassifier();
+  if (localClassifier) {
+    const model = process.env.LOCAL_VISION_MODEL || 'moondream';
+    console.log(`  [vision] Using local vision model '${model}' (offline, sits safely on local system)`);
     console.log('  [vision] Note: jsdom has no pixel buffer -- crop.imageBase64 will be undefined;');
-    console.log('           Gemini will return null and the mock fallback will be used for the demo result.');
+    console.log('           Local model safely returns null on empty crop, mock fallback provides demo result.');
   } else {
-    console.log('  [vision] No API key found -- using mockVisionClassifier (set GOOGLE_API_KEY for real vision)');
+    const model = process.env.LOCAL_VISION_MODEL || 'moondream';
+    console.log(`  [vision] Local model '${model}' not detected -- using mockVisionClassifier`);
+    console.log(`           (Run: 'npm run model:download' or 'ollama pull ${model}' to run locally)`);
   }
-  const classifier = realClassifier ?? mockVisionClassifier;
+  const classifier = localClassifier ?? mockVisionClassifier;
 
   const visionElement = await resolveViaVision(surfaces[0], intent, classifier);
   console.log('Vision-resolved element:', visionElement);
