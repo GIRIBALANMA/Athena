@@ -60,6 +60,86 @@ async function main() {
       : 'FAILED: no path found.'
   );
 
+  // ─── Interaction Primitive Tools ─────────────────────────────────────────────
+
+  // Use tab 3 (reports) which still has a captured UI map from cap3 above
+  const testTabId = 3;
+  const testElement = cap3.elements[0]; // first element (Home button) for hover/focus/select tests
+
+  console.log('\n=== scroll_page (tab 3: scroll down 500px) ===');
+  const scroll1 = text(await client.callTool({
+    name: 'scroll_page',
+    arguments: { tabId: testTabId, direction: 'down', amount: 500 }
+  }));
+  console.log(scroll1);
+  console.assert(scroll1.ok === true && scroll1.action === 'scroll', 'scroll_page should return ok:true');
+
+  console.log('\n=== scroll_page with elementId (scroll element into view) ===');
+  const scroll2 = text(await client.callTool({
+    name: 'scroll_page',
+    arguments: { tabId: testTabId, direction: 'down', amount: 0, elementId: testElement.id }
+  }));
+  console.log(scroll2);
+  console.assert(scroll2.ok === true && scroll2.action === 'scrollIntoView', 'scroll_page with elementId should use scrollIntoView');
+
+  console.log('\n=== hover_element (tab 3: hover Home button) ===');
+  const hover1 = text(await client.callTool({
+    name: 'hover_element',
+    arguments: { tabId: testTabId, elementId: testElement.id }
+  }));
+  console.log(hover1);
+  console.assert(hover1.ok === true, 'hover_element should return ok:true');
+
+  console.log('\n=== focus_element (tab 3: focus Home button) ===');
+  const focus1 = text(await client.callTool({
+    name: 'focus_element',
+    arguments: { tabId: testTabId, elementId: testElement.id }
+  }));
+  console.log(focus1);
+  console.assert(focus1.ok === true, 'focus_element should return ok:true');
+
+  console.log('\n=== type_text (without elementId: type at current focus) ===');
+  const type1 = text(await client.callTool({
+    name: 'type_text',
+    arguments: { tabId: testTabId, text: 'hello world' }
+  }));
+  console.log(type1);
+  console.assert(type1.ok === true && type1.typed === 'hello world', 'type_text should return ok:true with typed text');
+
+  console.log('\n=== press_key (Enter) ===');
+  const key1 = text(await client.callTool({
+    name: 'press_key',
+    arguments: { tabId: testTabId, key: 'Enter' }
+  }));
+  console.log(key1);
+  console.assert(key1.ok === true && key1.key === 'Enter', 'press_key should return ok:true with key name');
+
+  console.log('\n=== press_key (Shift+Tab) ===');
+  const key2 = text(await client.callTool({
+    name: 'press_key',
+    arguments: { tabId: testTabId, key: 'Tab', modifiers: ['shiftKey'] }
+  }));
+  console.log(key2);
+  console.assert(key2.ok === true && key2.modifiers.includes('shiftKey'), 'press_key should include modifiers');
+
+  console.log('\n=== click_at_coords (x=100, y=200) ===');
+  const coord1 = text(await client.callTool({
+    name: 'click_at_coords',
+    arguments: { tabId: testTabId, x: 100, y: 200 }
+  }));
+  console.log(coord1);
+  console.assert(coord1.ok === true && coord1.x === 100 && coord1.y === 200, 'click_at_coords should return ok:true with coordinates');
+
+  console.log('\n=== wait_for_idle (settleMs=100, timeoutMs=2000) ===');
+  const idle1 = text(await client.callTool({
+    name: 'wait_for_idle',
+    arguments: { tabId: testTabId, settleMs: 100, timeoutMs: 2000 }
+  }));
+  console.log(idle1);
+  console.assert(idle1.ok === true, 'wait_for_idle should return ok:true');
+
+  console.log('\n=== ALL INTERACTION PRIMITIVE TESTS PASSED ===');
+
   await client.close();
   process.exit(0);
 }

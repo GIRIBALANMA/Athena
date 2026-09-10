@@ -188,7 +188,142 @@ function executeAction(element, action) {
     node.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return { ok: true, elementId: element.id, action };
   }
+  if (action === 'hover') {
+    node.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true, cancelable: true }));
+    node.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, cancelable: true }));
+    return { ok: true, elementId: element.id, action };
+  }
+  if (action === 'focus') {
+    try { node.focus(); } catch (e) {}
+    return { ok: true, elementId: element.id, action };
+  }
+  if (action === 'select') {
+    const value = element.__selectValue;
+    const nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, 'value')?.set;
+    if (nativeSetter) {
+      nativeSetter.call(node, value);
+    } else {
+      node.value = value;
+    }
+    node.dispatchEvent(new Event('change', { bubbles: true }));
+    return { ok: true, elementId: element.id, action, selectedValue: value };
+  }
   return { ok: false, reason: 'unsupported_action' };
+}
+
+/**
+ * Scrolls the viewport or scrolls a specific element into view.
+ * direction: 'up'|'down'|'left'|'right', amount: pixels
+ */
+function scrollPage({ direction, amount, element }) {
+  if (element) {
+    const node = findByDomPath(element.domPath);
+    if (node) {
+      node.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+      return { ok: true, action: 'scrollIntoView', elementId: element.id };
+    }
+  }
+  const deltaX = direction === 'left' ? -amount : direction === 'right' ? amount : 0;
+  const deltaY = direction === 'up' ? -amount : direction === 'down' ? amount : 0;
+  window.scrollBy({ top: deltaY, left: deltaX, behavior: 'smooth' });
+  return { ok: true, action: 'scroll', direction, amount };
+}
+
+/**
+ * Types text at the currently focused element.
+ * If append=true, appends to the existing value; otherwise replaces it.
+ */
+function typeAtFocus({ text, append }) {
+  const node = document.activeElement;
+  if (!node || node === document.body) {
+    return { ok: false, reason: 'no_focused_element' };
+  }
+  const currentValue = append ? (node.value || '') : '';
+  const newValue = currentValue + text;
+  const nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set
+    || Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')?.set;
+  if (nativeSetter) {
+    nativeSetter.call(node, newValue);
+  } else {
+    node.value = newValue;
+  }
+  node.dispatchEvent(new Event('input', { bubbles: true }));
+  node.dispatchEvent(new Event('change', { bubbles: true }));
+  return { ok: true, action: 'typeAtFocus', typed: text, append: !!append };
+}
+
+/**
+ * Dispatches keydown + keyup for the given key name at the currently focused
+ * element (or document if no element is focused).
+ */
+function pressKey({ key, modifiers }) {
+  const target = (document.activeElement && document.activeElement !== document.body)
+    ? document.activeElement
+    : document;
+  const opts = {
+    key,
+    code: key,
+    bubbles: true,
+    cancelable: true,
+    ctrlKey: (modifiers || []).includes('ctrlKey'),
+    shiftKey: (modifiers || []).includes('shiftKey'),
+    altKey: (modifiers || []).includes('altKey'),
+    metaKey: (modifiers || []).includes('metaKey')
+  };
+  target.dispatchEvent(new KeyboardEvent('keydown', opts));
+  target.dispatchEvent(new KeyboardEvent('keyup', opts));
+  return { ok: true, action: 'pressKey', key, modifiers: modifiers || [] };
+}
+
+/**
+ * Clicks at a specific (x, y) viewport coordinate.
+ * Uses document.elementFromPoint for a real element click, with a synthetic
+ * MouseEvent fallback for custom-drawn surfaces.
+ */
+function clickAtCoords({ x, y }) {
+  const el = document.elementFromPoint(x, y);
+  if (el) {
+    el.click();
+    return { ok: true, action: 'clickAtCoords', x, y, tag: el.tagName.toLowerCase() };
+  }
+  // Fallback: dispatch synthetic mouse events at the coordinate
+  const opts = { clientX: x, clientY: y, bubbles: true, cancelable: true };
+  document.dispatchEvent(new MouseEvent('mousedown', opts));
+  document.dispatchEvent(new MouseEvent('mouseup', opts));
+  document.dispatchEvent(new MouseEvent('click', opts));
+  return { ok: true, action: 'clickAtCoords', x, y, tag: null, fallback: true };
+}
+
+/**
+ * Waits until the DOM stops mutating for settleMs, or timeoutMs elapses.
+ * Returns { ok, settled, elapsedMs } so the agent knows whether we hit the
+ * timeout or the DOM genuinely went quiet.
+ */
+function waitForIdle({ settleMs = 500, timeoutMs = 5000 }) {
+  return new Promise((resolve) => {
+    const start = Date.now();
+    let settleTimer = null;
+
+    const finish = (settled) => {
+      observer.disconnect();
+      clearTimeout(settleTimer);
+      resolve({ ok: true, settled, elapsedMs: Date.now() - start });
+    };
+
+    const resetSettle = () => {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => finish(true), settleMs);
+    };
+
+    const observer = new MutationObserver(resetSettle);
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true });
+
+    // Kick off the settle timer immediately (handles the no-mutation case)
+    resetSettle();
+
+    // Hard timeout in case the DOM never settles
+    setTimeout(() => finish(false), timeoutMs);
+  });
 }
 
 function findByDomPath(path) {
@@ -224,6 +359,27 @@ browserAPI.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.method === 'execute') {
     sendResponse(executeAction(msg.params.element, msg.params.action));
     return true;
+  }
+  if (msg.method === 'scrollPage') {
+    sendResponse(scrollPage(msg.params));
+    return true;
+  }
+  if (msg.method === 'typeAtFocus') {
+    sendResponse(typeAtFocus(msg.params));
+    return true;
+  }
+  if (msg.method === 'pressKey') {
+    sendResponse(pressKey(msg.params));
+    return true;
+  }
+  if (msg.method === 'clickAtCoords') {
+    sendResponse(clickAtCoords(msg.params));
+    return true;
+  }
+  if (msg.method === 'waitForIdle') {
+    // waitForIdle is async -- use the async sendResponse pattern
+    waitForIdle(msg.params).then(sendResponse);
+    return true; // keep message channel open for async response
   }
   return false;
 });

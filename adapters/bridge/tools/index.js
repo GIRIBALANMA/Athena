@@ -3,11 +3,13 @@ import { registerCaptureTools } from './capture.js';
 import { registerIntentTools } from './intent.js';
 import { registerActionTools } from './action.js';
 import { registerGraphTools } from './graph.js';
+import { registerInteractTools } from './interact.js';
 
-export function registerAllTools(server, { bridge, state }) {
-  registerTabsTools(server, { bridge });
-  registerCaptureTools(server, { bridge, state });
-  registerIntentTools(server, { bridge, state });
-  registerActionTools(server, { bridge, state });
-  registerGraphTools(server, { state });
+export function registerAllTools(server, deps) {
+  registerTabsTools(server, deps);
+  registerCaptureTools(server, deps);
+  registerIntentTools(server, deps);
+  registerActionTools(server, deps);
+  registerGraphTools(server, deps);
+  registerInteractTools(server, deps);
 }

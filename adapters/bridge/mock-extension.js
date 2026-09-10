@@ -98,6 +98,34 @@ function handle(method, params) {
     return { ok: true, elementId: element.id, coordsUsed: { x: element.box.x, y: element.box.y } };
   }
 
+  // ─── Interaction primitive passthrough mocks ─────────────────────────────
+
+  if (method === 'scrollPage') {
+    const { direction = 'down', amount = 300, element } = params;
+    if (element) return { ok: true, action: 'scrollIntoView', elementId: element.id };
+    return { ok: true, action: 'scroll', direction, amount };
+  }
+
+  if (method === 'typeAtFocus') {
+    const { text, append = false } = params;
+    return { ok: true, action: 'typeAtFocus', typed: text, append };
+  }
+
+  if (method === 'pressKey') {
+    const { key, modifiers = [] } = params;
+    return { ok: true, action: 'pressKey', key, modifiers };
+  }
+
+  if (method === 'clickAtCoords') {
+    const { x, y } = params;
+    return { ok: true, action: 'clickAtCoords', x, y, tag: 'div' };
+  }
+
+  if (method === 'waitForIdle') {
+    const { settleMs = 500 } = params;
+    return { ok: true, settled: true, elapsedMs: settleMs };
+  }
+
   throw new Error(`mock: unknown method ${method}`);
 }
 

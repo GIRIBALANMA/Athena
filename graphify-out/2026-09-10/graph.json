@@ -11,8 +11,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "extension-bridge.js",
-      "id": "adapters_bridge_extension_bridge",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_extension_bridge"
     },
     {
       "label": "freePort()",
@@ -23,8 +23,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "freeport()",
-      "id": "adapters_bridge_extension_bridge_freeport",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_extension_bridge_freeport"
     },
     {
       "label": "createExtensionBridge()",
@@ -35,8 +35,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "createextensionbridge()",
-      "id": "adapters_bridge_extension_bridge_createextensionbridge",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_extension_bridge_createextensionbridge"
     },
     {
       "label": "inspect_page.js",
@@ -46,8 +46,8 @@
       "_origin": "ast",
       "community": 13,
       "norm_label": "inspect_page.js",
-      "id": "adapters_bridge_inspect_page",
-      "community_name": "inspect_page.js"
+      "community_name": "inspect_page.js",
+      "id": "adapters_bridge_inspect_page"
     },
     {
       "label": "main()",
@@ -58,8 +58,8 @@
       "_origin": "ast",
       "community": 13,
       "norm_label": "main()",
-      "id": "adapters_bridge_inspect_page_main",
-      "community_name": "inspect_page.js"
+      "community_name": "inspect_page.js",
+      "id": "adapters_bridge_inspect_page_main"
     },
     {
       "label": "logger.js",
@@ -69,8 +69,8 @@
       "_origin": "ast",
       "community": 14,
       "norm_label": "logger.js",
-      "id": "adapters_bridge_logger",
-      "community_name": "logger.js"
+      "community_name": "logger.js",
+      "id": "adapters_bridge_logger"
     },
     {
       "label": "server",
@@ -80,8 +80,8 @@
       "_origin": "ast",
       "community": 14,
       "norm_label": "server",
-      "id": "adapters_bridge_logger_server",
-      "community_name": "logger.js"
+      "community_name": "logger.js",
+      "id": "adapters_bridge_logger_server"
     },
     {
       "label": "mock-extension.js",
@@ -91,8 +91,8 @@
       "_origin": "ast",
       "community": 10,
       "norm_label": "mock-extension.js",
-      "id": "adapters_bridge_mock_extension",
-      "community_name": "mock-extension.js"
+      "community_name": "mock-extension.js",
+      "id": "adapters_bridge_mock_extension"
     },
     {
       "label": "PAGES",
@@ -102,8 +102,8 @@
       "_origin": "ast",
       "community": 10,
       "norm_label": "pages",
-      "id": "adapters_bridge_mock_extension_pages",
-      "community_name": "mock-extension.js"
+      "community_name": "mock-extension.js",
+      "id": "adapters_bridge_mock_extension_pages"
     },
     {
       "label": "tabState",
@@ -113,8 +113,8 @@
       "_origin": "ast",
       "community": 10,
       "norm_label": "tabstate",
-      "id": "adapters_bridge_mock_extension_tabstate",
-      "community_name": "mock-extension.js"
+      "community_name": "mock-extension.js",
+      "id": "adapters_bridge_mock_extension_tabstate"
     },
     {
       "label": "connectMockExtension()",
@@ -125,8 +125,8 @@
       "_origin": "ast",
       "community": 10,
       "norm_label": "connectmockextension()",
-      "id": "adapters_bridge_mock_extension_connectmockextension",
-      "community_name": "mock-extension.js"
+      "community_name": "mock-extension.js",
+      "id": "adapters_bridge_mock_extension_connectmockextension"
     },
     {
       "label": "handle()",
@@ -137,8 +137,8 @@
       "_origin": "ast",
       "community": 10,
       "norm_label": "handle()",
-      "id": "adapters_bridge_mock_extension_handle",
-      "community_name": "mock-extension.js"
+      "community_name": "mock-extension.js",
+      "id": "adapters_bridge_mock_extension_handle"
     },
     {
       "label": "bridge/package.json",
@@ -148,8 +148,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "bridge/package.json",
-      "id": "adapters_bridge_package",
-      "community_name": "bridge/package.json"
+      "community_name": "bridge/package.json",
+      "id": "adapters_bridge_package"
     },
     {
       "label": "name",
@@ -159,8 +159,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "name",
-      "id": "adapters_bridge_package_name",
-      "community_name": "bridge/package.json"
+      "community_name": "bridge/package.json",
+      "id": "adapters_bridge_package_name"
     },
     {
       "label": "version",
@@ -170,8 +170,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "version",
-      "id": "adapters_bridge_package_version",
-      "community_name": "bridge/package.json"
+      "community_name": "bridge/package.json",
+      "id": "adapters_bridge_package_version"
     },
     {
       "label": "description",
@@ -181,8 +181,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "description",
-      "id": "adapters_bridge_package_description",
-      "community_name": "bridge/package.json"
+      "community_name": "bridge/package.json",
+      "id": "adapters_bridge_package_description"
     },
     {
       "label": "main",
@@ -192,8 +192,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "main",
-      "id": "adapters_bridge_package_main",
-      "community_name": "bridge/package.json"
+      "community_name": "bridge/package.json",
+      "id": "adapters_bridge_package_main"
     },
     {
       "label": "type",
@@ -203,8 +203,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "type",
-      "id": "adapters_bridge_package_type",
-      "community_name": "bridge/package.json"
+      "community_name": "bridge/package.json",
+      "id": "adapters_bridge_package_type"
     },
     {
       "label": "scripts",
@@ -214,8 +214,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "scripts",
-      "id": "adapters_bridge_package_scripts",
-      "community_name": "bridge/package.json"
+      "community_name": "bridge/package.json",
+      "id": "adapters_bridge_package_scripts"
     },
     {
       "label": "test",
@@ -225,8 +225,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "test",
-      "id": "adapters_bridge_package_scripts_test",
-      "community_name": "bridge/package.json"
+      "community_name": "bridge/package.json",
+      "id": "adapters_bridge_package_scripts_test"
     },
     {
       "label": "keywords",
@@ -236,8 +236,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "keywords",
-      "id": "adapters_bridge_package_keywords",
-      "community_name": "bridge/package.json"
+      "community_name": "bridge/package.json",
+      "id": "adapters_bridge_package_keywords"
     },
     {
       "label": "author",
@@ -247,8 +247,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "author",
-      "id": "adapters_bridge_package_author",
-      "community_name": "bridge/package.json"
+      "community_name": "bridge/package.json",
+      "id": "adapters_bridge_package_author"
     },
     {
       "label": "license",
@@ -258,8 +258,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "license",
-      "id": "adapters_bridge_package_license",
-      "community_name": "bridge/package.json"
+      "community_name": "bridge/package.json",
+      "id": "adapters_bridge_package_license"
     },
     {
       "label": "dependencies",
@@ -269,8 +269,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "dependencies",
-      "id": "adapters_bridge_package_dependencies",
-      "community_name": "bridge/package.json"
+      "community_name": "bridge/package.json",
+      "id": "adapters_bridge_package_dependencies"
     },
     {
       "label": "@modelcontextprotocol/sdk",
@@ -280,8 +280,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "@modelcontextprotocol/sdk",
-      "id": "adapters_bridge_package_dependencies_modelcontextprotocol_sdk",
-      "community_name": "bridge/package.json"
+      "community_name": "bridge/package.json",
+      "id": "adapters_bridge_package_dependencies_modelcontextprotocol_sdk"
     },
     {
       "label": "@modelcontextprotocol/sdk",
@@ -291,8 +291,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "@modelcontextprotocol/sdk",
-      "id": "modelcontextprotocol_sdk",
-      "community_name": "bridge/package.json"
+      "community_name": "bridge/package.json",
+      "id": "modelcontextprotocol_sdk"
     },
     {
       "label": "ws",
@@ -302,8 +302,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "ws",
-      "id": "adapters_bridge_package_dependencies_ws",
-      "community_name": "bridge/package.json"
+      "community_name": "bridge/package.json",
+      "id": "adapters_bridge_package_dependencies_ws"
     },
     {
       "label": "ws",
@@ -313,8 +313,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "ws",
-      "id": "ws",
-      "community_name": "bridge/package.json"
+      "community_name": "bridge/package.json",
+      "id": "ws"
     },
     {
       "label": "server.js",
@@ -324,8 +324,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "server.js",
-      "id": "adapters_bridge_server",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_server"
     },
     {
       "label": "bridge",
@@ -335,8 +335,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "bridge",
-      "id": "adapters_bridge_server_bridge",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_server_bridge"
     },
     {
       "label": "state",
@@ -346,8 +346,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "state",
-      "id": "adapters_bridge_server_state",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_server_state"
     },
     {
       "label": "server",
@@ -357,8 +357,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "server",
-      "id": "adapters_bridge_server_server",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_server_server"
     },
     {
       "label": "transport",
@@ -368,8 +368,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "transport",
-      "id": "adapters_bridge_server_transport",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_server_transport"
     },
     {
       "label": "state.js",
@@ -379,8 +379,8 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "state.js",
-      "id": "adapters_bridge_state",
-      "community_name": "StateGraph"
+      "community_name": "StateGraph",
+      "id": "adapters_bridge_state"
     },
     {
       "label": "BridgeState",
@@ -392,8 +392,8 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "bridgestate",
-      "id": "adapters_bridge_state_bridgestate",
-      "community_name": "StateGraph"
+      "community_name": "StateGraph",
+      "id": "adapters_bridge_state_bridgestate"
     },
     {
       "label": ".constructor()",
@@ -404,8 +404,8 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": ".constructor()",
-      "id": "adapters_bridge_state_bridgestate_constructor",
-      "community_name": "StateGraph"
+      "community_name": "StateGraph",
+      "id": "adapters_bridge_state_bridgestate_constructor"
     },
     {
       "label": ".recordCapture()",
@@ -416,8 +416,8 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": ".recordcapture()",
-      "id": "adapters_bridge_state_bridgestate_recordcapture",
-      "community_name": "StateGraph"
+      "community_name": "StateGraph",
+      "id": "adapters_bridge_state_bridgestate_recordcapture"
     },
     {
       "label": ".resolve()",
@@ -428,8 +428,8 @@
       "_origin": "ast",
       "community": 9,
       "norm_label": ".resolve()",
-      "id": "adapters_bridge_state_bridgestate_resolve",
-      "community_name": ".resolve"
+      "community_name": ".resolve",
+      "id": "adapters_bridge_state_bridgestate_resolve"
     },
     {
       "label": ".recordTransition()",
@@ -440,8 +440,8 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": ".recordtransition()",
-      "id": "adapters_bridge_state_bridgestate_recordtransition",
-      "community_name": "StateGraph"
+      "community_name": "StateGraph",
+      "id": "adapters_bridge_state_bridgestate_recordtransition"
     },
     {
       "label": "._trackForPromotion()",
@@ -452,8 +452,8 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "._trackforpromotion()",
-      "id": "adapters_bridge_state_bridgestate_trackforpromotion",
-      "community_name": "StateGraph"
+      "community_name": "StateGraph",
+      "id": "adapters_bridge_state_bridgestate_trackforpromotion"
     },
     {
       "label": "test-e2e.js",
@@ -463,8 +463,8 @@
       "_origin": "ast",
       "community": 10,
       "norm_label": "test-e2e.js",
-      "id": "adapters_bridge_test_e2e",
-      "community_name": "mock-extension.js"
+      "community_name": "mock-extension.js",
+      "id": "adapters_bridge_test_e2e"
     },
     {
       "label": "text()",
@@ -475,8 +475,8 @@
       "_origin": "ast",
       "community": 10,
       "norm_label": "text()",
-      "id": "adapters_bridge_test_e2e_text",
-      "community_name": "mock-extension.js"
+      "community_name": "mock-extension.js",
+      "id": "adapters_bridge_test_e2e_text"
     },
     {
       "label": "main()",
@@ -487,8 +487,8 @@
       "_origin": "ast",
       "community": 10,
       "norm_label": "main()",
-      "id": "adapters_bridge_test_e2e_main",
-      "community_name": "mock-extension.js"
+      "community_name": "mock-extension.js",
+      "id": "adapters_bridge_test_e2e_main"
     },
     {
       "label": "test-real.js",
@@ -498,8 +498,8 @@
       "_origin": "ast",
       "community": 9,
       "norm_label": "test-real.js",
-      "id": "adapters_bridge_test_real",
-      "community_name": ".resolve"
+      "community_name": ".resolve",
+      "id": "adapters_bridge_test_real"
     },
     {
       "label": "text()",
@@ -510,8 +510,8 @@
       "_origin": "ast",
       "community": 9,
       "norm_label": "text()",
-      "id": "adapters_bridge_test_real_text",
-      "community_name": ".resolve"
+      "community_name": ".resolve",
+      "id": "adapters_bridge_test_real_text"
     },
     {
       "label": "reloadTab()",
@@ -522,8 +522,8 @@
       "_origin": "ast",
       "community": 9,
       "norm_label": "reloadtab()",
-      "id": "adapters_bridge_test_real_reloadtab",
-      "community_name": ".resolve"
+      "community_name": ".resolve",
+      "id": "adapters_bridge_test_real_reloadtab"
     },
     {
       "label": "main()",
@@ -534,8 +534,8 @@
       "_origin": "ast",
       "community": 9,
       "norm_label": "main()",
-      "id": "adapters_bridge_test_real_main",
-      "community_name": ".resolve"
+      "community_name": ".resolve",
+      "id": "adapters_bridge_test_real_main"
     },
     {
       "label": "test-stress.js",
@@ -545,8 +545,8 @@
       "_origin": "ast",
       "community": 9,
       "norm_label": "test-stress.js",
-      "id": "adapters_bridge_test_stress",
-      "community_name": ".resolve"
+      "community_name": ".resolve",
+      "id": "adapters_bridge_test_stress"
     },
     {
       "label": "text()",
@@ -557,8 +557,8 @@
       "_origin": "ast",
       "community": 9,
       "norm_label": "text()",
-      "id": "adapters_bridge_test_stress_text",
-      "community_name": ".resolve"
+      "community_name": ".resolve",
+      "id": "adapters_bridge_test_stress_text"
     },
     {
       "label": "reloadTab()",
@@ -569,8 +569,8 @@
       "_origin": "ast",
       "community": 9,
       "norm_label": "reloadtab()",
-      "id": "adapters_bridge_test_stress_reloadtab",
-      "community_name": ".resolve"
+      "community_name": ".resolve",
+      "id": "adapters_bridge_test_stress_reloadtab"
     },
     {
       "label": "main()",
@@ -581,8 +581,8 @@
       "_origin": "ast",
       "community": 9,
       "norm_label": "main()",
-      "id": "adapters_bridge_test_stress_main",
-      "community_name": ".resolve"
+      "community_name": ".resolve",
+      "id": "adapters_bridge_test_stress_main"
     },
     {
       "label": "action.js",
@@ -592,8 +592,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "action.js",
-      "id": "adapters_bridge_tools_action",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_tools_action"
     },
     {
       "label": "registerActionTools()",
@@ -604,8 +604,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "registeractiontools()",
-      "id": "adapters_bridge_tools_action_registeractiontools",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_tools_action_registeractiontools"
     },
     {
       "label": "tools/capture.js",
@@ -615,8 +615,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "tools/capture.js",
-      "id": "adapters_bridge_tools_capture",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_tools_capture"
     },
     {
       "label": "registerCaptureTools()",
@@ -627,8 +627,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "registercapturetools()",
-      "id": "adapters_bridge_tools_capture_registercapturetools",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_tools_capture_registercapturetools"
     },
     {
       "label": "tools/graph.js",
@@ -638,8 +638,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "tools/graph.js",
-      "id": "adapters_bridge_tools_graph",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_tools_graph"
     },
     {
       "label": "registerGraphTools()",
@@ -650,8 +650,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "registergraphtools()",
-      "id": "adapters_bridge_tools_graph_registergraphtools",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_tools_graph_registergraphtools"
     },
     {
       "label": "tools/index.js",
@@ -661,8 +661,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "tools/index.js",
-      "id": "adapters_bridge_tools_index",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_tools_index"
     },
     {
       "label": "registerAllTools()",
@@ -673,8 +673,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "registeralltools()",
-      "id": "adapters_bridge_tools_index_registeralltools",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_tools_index_registeralltools"
     },
     {
       "label": "intent.js",
@@ -684,8 +684,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "intent.js",
-      "id": "adapters_bridge_tools_intent",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_tools_intent"
     },
     {
       "label": "registerIntentTools()",
@@ -696,8 +696,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "registerintenttools()",
-      "id": "adapters_bridge_tools_intent_registerintenttools",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_tools_intent_registerintenttools"
     },
     {
       "label": "tabs.js",
@@ -707,8 +707,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "tabs.js",
-      "id": "adapters_bridge_tools_tabs",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_tools_tabs"
     },
     {
       "label": "registerTabsTools()",
@@ -719,8 +719,8 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "registertabstools()",
-      "id": "adapters_bridge_tools_tabs_registertabstools",
-      "community_name": "tools/index.js"
+      "community_name": "tools/index.js",
+      "id": "adapters_bridge_tools_tabs_registertabstools"
     },
     {
       "label": "background.js",
@@ -730,8 +730,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "background.js",
-      "id": "adapters_extension_background",
-      "community_name": "background.js"
+      "community_name": "background.js",
+      "id": "adapters_extension_background"
     },
     {
       "label": "logToServer()",
@@ -742,8 +742,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "logtoserver()",
-      "id": "adapters_extension_background_logtoserver",
-      "community_name": "background.js"
+      "community_name": "background.js",
+      "id": "adapters_extension_background_logtoserver"
     },
     {
       "label": "connect()",
@@ -754,8 +754,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "connect()",
-      "id": "adapters_extension_background_connect",
-      "community_name": "background.js"
+      "community_name": "background.js",
+      "id": "adapters_extension_background_connect"
     },
     {
       "label": "handle()",
@@ -766,8 +766,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "handle()",
-      "id": "adapters_extension_background_handle",
-      "community_name": "background.js"
+      "community_name": "background.js",
+      "id": "adapters_extension_background_handle"
     },
     {
       "label": "ensureContentScript()",
@@ -778,8 +778,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "ensurecontentscript()",
-      "id": "adapters_extension_background_ensurecontentscript",
-      "community_name": "background.js"
+      "community_name": "background.js",
+      "id": "adapters_extension_background_ensurecontentscript"
     },
     {
       "label": "sendToTab()",
@@ -790,8 +790,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "sendtotab()",
-      "id": "adapters_extension_background_sendtotab",
-      "community_name": "background.js"
+      "community_name": "background.js",
+      "id": "adapters_extension_background_sendtotab"
     },
     {
       "label": "content-script.js",
@@ -801,8 +801,8 @@
       "_origin": "ast",
       "community": 7,
       "norm_label": "content-script.js",
-      "id": "adapters_extension_content_script",
-      "community_name": "content-script.js"
+      "community_name": "content-script.js",
+      "id": "adapters_extension_content_script"
     },
     {
       "label": "INTERACTABLE_TAGS",
@@ -812,8 +812,8 @@
       "_origin": "ast",
       "community": 7,
       "norm_label": "interactable_tags",
-      "id": "adapters_extension_content_script_interactable_tags",
-      "community_name": "content-script.js"
+      "community_name": "content-script.js",
+      "id": "adapters_extension_content_script_interactable_tags"
     },
     {
       "label": "TEXT_BEARING_TAGS",
@@ -823,8 +823,8 @@
       "_origin": "ast",
       "community": 7,
       "norm_label": "text_bearing_tags",
-      "id": "adapters_extension_content_script_text_bearing_tags",
-      "community_name": "content-script.js"
+      "community_name": "content-script.js",
+      "id": "adapters_extension_content_script_text_bearing_tags"
     },
     {
       "label": "isInteractable()",
@@ -835,8 +835,8 @@
       "_origin": "ast",
       "community": 7,
       "norm_label": "isinteractable()",
-      "id": "adapters_extension_content_script_isinteractable",
-      "community_name": "content-script.js"
+      "community_name": "content-script.js",
+      "id": "adapters_extension_content_script_isinteractable"
     },
     {
       "label": "labelFor()",
@@ -847,8 +847,8 @@
       "_origin": "ast",
       "community": 7,
       "norm_label": "labelfor()",
-      "id": "adapters_extension_content_script_labelfor",
-      "community_name": "content-script.js"
+      "community_name": "content-script.js",
+      "id": "adapters_extension_content_script_labelfor"
     },
     {
       "label": "quickHash()",
@@ -859,8 +859,8 @@
       "_origin": "ast",
       "community": 7,
       "norm_label": "quickhash()",
-      "id": "adapters_extension_content_script_quickhash",
-      "community_name": "content-script.js"
+      "community_name": "content-script.js",
+      "id": "adapters_extension_content_script_quickhash"
     },
     {
       "label": "domPath()",
@@ -871,8 +871,8 @@
       "_origin": "ast",
       "community": 7,
       "norm_label": "dompath()",
-      "id": "adapters_extension_content_script_dompath",
-      "community_name": "content-script.js"
+      "community_name": "content-script.js",
+      "id": "adapters_extension_content_script_dompath"
     },
     {
       "label": "semanticKey()",
@@ -883,8 +883,8 @@
       "_origin": "ast",
       "community": 7,
       "norm_label": "semantickey()",
-      "id": "adapters_extension_content_script_semantickey",
-      "community_name": "content-script.js"
+      "community_name": "content-script.js",
+      "id": "adapters_extension_content_script_semantickey"
     },
     {
       "label": "boxFor()",
@@ -895,8 +895,8 @@
       "_origin": "ast",
       "community": 7,
       "norm_label": "boxfor()",
-      "id": "adapters_extension_content_script_boxfor",
-      "community_name": "content-script.js"
+      "community_name": "content-script.js",
+      "id": "adapters_extension_content_script_boxfor"
     },
     {
       "label": "captureUiMap()",
@@ -907,8 +907,8 @@
       "_origin": "ast",
       "community": 7,
       "norm_label": "captureuimap()",
-      "id": "adapters_extension_content_script_captureuimap",
-      "community_name": "content-script.js"
+      "community_name": "content-script.js",
+      "id": "adapters_extension_content_script_captureuimap"
     },
     {
       "label": "executeAction()",
@@ -919,8 +919,8 @@
       "_origin": "ast",
       "community": 7,
       "norm_label": "executeaction()",
-      "id": "adapters_extension_content_script_executeaction",
-      "community_name": "content-script.js"
+      "community_name": "content-script.js",
+      "id": "adapters_extension_content_script_executeaction"
     },
     {
       "label": "findByDomPath()",
@@ -931,8 +931,8 @@
       "_origin": "ast",
       "community": 7,
       "norm_label": "findbydompath()",
-      "id": "adapters_extension_content_script_findbydompath",
-      "community_name": "content-script.js"
+      "community_name": "content-script.js",
+      "id": "adapters_extension_content_script_findbydompath"
     },
     {
       "label": "manifest.json",
@@ -942,8 +942,8 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "manifest.json",
-      "id": "adapters_extension_manifest",
-      "community_name": "manifest.json"
+      "community_name": "manifest.json",
+      "id": "adapters_extension_manifest"
     },
     {
       "label": "manifest_version",
@@ -953,8 +953,8 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "manifest_version",
-      "id": "adapters_extension_manifest_manifest_version",
-      "community_name": "manifest.json"
+      "community_name": "manifest.json",
+      "id": "adapters_extension_manifest_manifest_version"
     },
     {
       "label": "name",
@@ -964,8 +964,8 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "name",
-      "id": "adapters_extension_manifest_name",
-      "community_name": "manifest.json"
+      "community_name": "manifest.json",
+      "id": "adapters_extension_manifest_name"
     },
     {
       "label": "version",
@@ -975,8 +975,8 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "version",
-      "id": "adapters_extension_manifest_version",
-      "community_name": "manifest.json"
+      "community_name": "manifest.json",
+      "id": "adapters_extension_manifest_version"
     },
     {
       "label": "description",
@@ -986,8 +986,8 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "description",
-      "id": "adapters_extension_manifest_description",
-      "community_name": "manifest.json"
+      "community_name": "manifest.json",
+      "id": "adapters_extension_manifest_description"
     },
     {
       "label": "permissions",
@@ -997,8 +997,8 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "permissions",
-      "id": "adapters_extension_manifest_permissions",
-      "community_name": "manifest.json"
+      "community_name": "manifest.json",
+      "id": "adapters_extension_manifest_permissions"
     },
     {
       "label": "tabs",
@@ -1008,8 +1008,8 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "tabs",
-      "id": "ref_tabs",
-      "community_name": "manifest.json"
+      "community_name": "manifest.json",
+      "id": "ref_tabs"
     },
     {
       "label": "scripting",
@@ -1019,8 +1019,8 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "scripting",
-      "id": "ref_scripting",
-      "community_name": "manifest.json"
+      "community_name": "manifest.json",
+      "id": "ref_scripting"
     },
     {
       "label": "host_permissions",
@@ -1030,8 +1030,8 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "host_permissions",
-      "id": "adapters_extension_manifest_host_permissions",
-      "community_name": "manifest.json"
+      "community_name": "manifest.json",
+      "id": "adapters_extension_manifest_host_permissions"
     },
     {
       "label": "<all_urls>",
@@ -1041,8 +1041,8 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "<all_urls>",
-      "id": "ref_all_urls",
-      "community_name": "manifest.json"
+      "community_name": "manifest.json",
+      "id": "ref_all_urls"
     },
     {
       "label": "background",
@@ -1052,8 +1052,8 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "background",
-      "id": "adapters_extension_manifest_background",
-      "community_name": "manifest.json"
+      "community_name": "manifest.json",
+      "id": "adapters_extension_manifest_background"
     },
     {
       "label": "service_worker",
@@ -1063,8 +1063,8 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "service_worker",
-      "id": "adapters_extension_manifest_background_service_worker",
-      "community_name": "manifest.json"
+      "community_name": "manifest.json",
+      "id": "adapters_extension_manifest_background_service_worker"
     },
     {
       "label": "content_scripts",
@@ -1074,8 +1074,8 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "content_scripts",
-      "id": "adapters_extension_manifest_content_scripts",
-      "community_name": "manifest.json"
+      "community_name": "manifest.json",
+      "id": "adapters_extension_manifest_content_scripts"
     },
     {
       "label": "action",
@@ -1085,8 +1085,8 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "action",
-      "id": "adapters_extension_manifest_action",
-      "community_name": "manifest.json"
+      "community_name": "manifest.json",
+      "id": "adapters_extension_manifest_action"
     },
     {
       "label": "default_title",
@@ -1096,8 +1096,8 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "default_title",
-      "id": "adapters_extension_manifest_action_default_title",
-      "community_name": "manifest.json"
+      "community_name": "manifest.json",
+      "id": "adapters_extension_manifest_action_default_title"
     },
     {
       "label": "core/capture.js",
@@ -1107,8 +1107,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "core/capture.js",
-      "id": "core_capture",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_capture"
     },
     {
       "label": "{\n  INTERACTABLE_TAGS,\n  TEXT_BEARING_TAGS,\n  isInteractable,\n  labelFor,\n  domPath,\n  semanticKey,\n  stableId\n}",
@@ -1118,8 +1118,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "{\n  interactable_tags,\n  text_bearing_tags,\n  isinteractable,\n  labelfor,\n  dompath,\n  semantickey,\n  stableid\n}",
-      "id": "core_capture_interactable_tags_text_bearing_tags_isinteractable_labelfor_dompath_semantickey_stableid",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_capture_interactable_tags_text_bearing_tags_isinteractable_labelfor_dompath_semantickey_stableid"
     },
     {
       "label": "captureMap()",
@@ -1130,8 +1130,8 @@
       "_origin": "ast",
       "community": 8,
       "norm_label": "capturemap()",
-      "id": "core_capture_capturemap",
-      "community_name": "recorder.js"
+      "community_name": "recorder.js",
+      "id": "core_capture_capturemap"
     },
     {
       "label": "element.js",
@@ -1141,8 +1141,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "element.js",
-      "id": "core_element",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_element"
     },
     {
       "label": "crypto",
@@ -1152,8 +1152,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "crypto",
-      "id": "core_element_crypto",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_element_crypto"
     },
     {
       "label": "INTERACTABLE_TAGS",
@@ -1163,8 +1163,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "interactable_tags",
-      "id": "core_element_interactable_tags",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_element_interactable_tags"
     },
     {
       "label": "TEXT_BEARING_TAGS",
@@ -1174,8 +1174,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "text_bearing_tags",
-      "id": "core_element_text_bearing_tags",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_element_text_bearing_tags"
     },
     {
       "label": "isInteractable()",
@@ -1186,8 +1186,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "isinteractable()",
-      "id": "core_element_isinteractable",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_element_isinteractable"
     },
     {
       "label": "labelFor()",
@@ -1198,8 +1198,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "labelfor()",
-      "id": "core_element_labelfor",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_element_labelfor"
     },
     {
       "label": "domPath()",
@@ -1210,8 +1210,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "dompath()",
-      "id": "core_element_dompath",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_element_dompath"
     },
     {
       "label": "semanticKey()",
@@ -1222,8 +1222,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "semantickey()",
-      "id": "core_element_semantickey",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_element_semantickey"
     },
     {
       "label": "stableId()",
@@ -1234,8 +1234,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "stableid()",
-      "id": "core_element_stableid",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_element_stableid"
     },
     {
       "label": "core/graph.js",
@@ -1245,8 +1245,8 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "core/graph.js",
-      "id": "core_graph",
-      "community_name": "StateGraph"
+      "community_name": "StateGraph",
+      "id": "core_graph"
     },
     {
       "label": "StateGraph",
@@ -1258,8 +1258,8 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "stategraph",
-      "id": "core_graph_stategraph",
-      "community_name": "StateGraph"
+      "community_name": "StateGraph",
+      "id": "core_graph_stategraph"
     },
     {
       "label": ".constructor()",
@@ -1270,8 +1270,8 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": ".constructor()",
-      "id": "core_graph_stategraph_constructor",
-      "community_name": "StateGraph"
+      "community_name": "StateGraph",
+      "id": "core_graph_stategraph_constructor"
     },
     {
       "label": ".stateId()",
@@ -1282,8 +1282,8 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": ".stateid()",
-      "id": "core_graph_stategraph_stateid",
-      "community_name": "StateGraph"
+      "community_name": "StateGraph",
+      "id": "core_graph_stategraph_stateid"
     },
     {
       "label": ".addState()",
@@ -1294,8 +1294,8 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": ".addstate()",
-      "id": "core_graph_stategraph_addstate",
-      "community_name": "StateGraph"
+      "community_name": "StateGraph",
+      "id": "core_graph_stategraph_addstate"
     },
     {
       "label": ".addTransition()",
@@ -1306,8 +1306,8 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": ".addtransition()",
-      "id": "core_graph_stategraph_addtransition",
-      "community_name": "StateGraph"
+      "community_name": "StateGraph",
+      "id": "core_graph_stategraph_addtransition"
     },
     {
       "label": ".addGlobalTransition()",
@@ -1318,8 +1318,8 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": ".addglobaltransition()",
-      "id": "core_graph_stategraph_addglobaltransition",
-      "community_name": "StateGraph"
+      "community_name": "StateGraph",
+      "id": "core_graph_stategraph_addglobaltransition"
     },
     {
       "label": ".getState()",
@@ -1330,8 +1330,8 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": ".getstate()",
-      "id": "core_graph_stategraph_getstate",
-      "community_name": "StateGraph"
+      "community_name": "StateGraph",
+      "id": "core_graph_stategraph_getstate"
     },
     {
       "label": ".outgoingEdges()",
@@ -1342,8 +1342,8 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": ".outgoingedges()",
-      "id": "core_graph_stategraph_outgoingedges",
-      "community_name": "StateGraph"
+      "community_name": "StateGraph",
+      "id": "core_graph_stategraph_outgoingedges"
     },
     {
       "label": ".findPath()",
@@ -1354,8 +1354,8 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": ".findpath()",
-      "id": "core_graph_stategraph_findpath",
-      "community_name": "StateGraph"
+      "community_name": "StateGraph",
+      "id": "core_graph_stategraph_findpath"
     },
     {
       "label": ".size()",
@@ -1366,8 +1366,8 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": ".size()",
-      "id": "core_graph_stategraph_size",
-      "community_name": "StateGraph"
+      "community_name": "StateGraph",
+      "id": "core_graph_stategraph_size"
     },
     {
       "label": "hash.js",
@@ -1377,8 +1377,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "hash.js",
-      "id": "core_hash",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "core_hash"
     },
     {
       "label": "crypto",
@@ -1388,8 +1388,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "crypto",
-      "id": "core_hash_crypto",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "core_hash_crypto"
     },
     {
       "label": "structuralSignature()",
@@ -1400,8 +1400,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "structuralsignature()",
-      "id": "core_hash_structuralsignature",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "core_hash_structuralsignature"
     },
     {
       "label": "domHash()",
@@ -1412,8 +1412,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "domhash()",
-      "id": "core_hash_domhash",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "core_hash_domhash"
     },
     {
       "label": "core/index.js",
@@ -1423,8 +1423,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "core/index.js",
-      "id": "core_index",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_index"
     },
     {
       "label": "{ captureMap }",
@@ -1434,8 +1434,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "{ capturemap }",
-      "id": "core_index_capturemap",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "core_index_capturemap"
     },
     {
       "label": "{\n  isInteractable,\n  labelFor,\n  domPath,\n  semanticKey,\n  stableId,\n  INTERACTABLE_TAGS,\n  TEXT_BEARING_TAGS\n}",
@@ -1445,8 +1445,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "{\n  isinteractable,\n  labelfor,\n  dompath,\n  semantickey,\n  stableid,\n  interactable_tags,\n  text_bearing_tags\n}",
-      "id": "core_index_isinteractable_labelfor_dompath_semantickey_stableid_interactable_tags_text_bearing_tags",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_index_isinteractable_labelfor_dompath_semantickey_stableid_interactable_tags_text_bearing_tags"
     },
     {
       "label": "{ domHash }",
@@ -1456,8 +1456,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "{ domhash }",
-      "id": "core_index_domhash",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "core_index_domhash"
     },
     {
       "label": "{ MapStore }",
@@ -1467,8 +1467,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "{ mapstore }",
-      "id": "core_index_mapstore",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "core_index_mapstore"
     },
     {
       "label": "{ patchMap }",
@@ -1478,8 +1478,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "{ patchmap }",
-      "id": "core_index_patchmap",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "core_index_patchmap"
     },
     {
       "label": "{ resolveIntent, execute }",
@@ -1489,8 +1489,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "{ resolveintent, execute }",
-      "id": "core_index_resolveintent_execute",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_index_resolveintent_execute"
     },
     {
       "label": "{ StateGraph }",
@@ -1500,8 +1500,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "{ stategraph }",
-      "id": "core_index_stategraph",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "core_index_stategraph"
     },
     {
       "label": "{ SessionRecorder }",
@@ -1511,8 +1511,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "{ sessionrecorder }",
-      "id": "core_index_sessionrecorder",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "core_index_sessionrecorder"
     },
     {
       "label": "{ findOpaqueSurfaces, resolveViaVision }",
@@ -1522,8 +1522,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "{ findopaquesurfaces, resolveviavision }",
-      "id": "core_index_findopaquesurfaces_resolveviavision",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_index_findopaquesurfaces_resolveviavision"
     },
     {
       "label": "planner.js",
@@ -1533,8 +1533,8 @@
       "_origin": "ast",
       "community": 8,
       "norm_label": "planner.js",
-      "id": "core_planner",
-      "community_name": "recorder.js"
+      "community_name": "recorder.js",
+      "id": "core_planner"
     },
     {
       "label": "resolveIntent()",
@@ -1545,8 +1545,8 @@
       "_origin": "ast",
       "community": 9,
       "norm_label": "resolveintent()",
-      "id": "core_planner_resolveintent",
-      "community_name": ".resolve"
+      "community_name": ".resolve",
+      "id": "core_planner_resolveintent"
     },
     {
       "label": "execute()",
@@ -1557,8 +1557,8 @@
       "_origin": "ast",
       "community": 8,
       "norm_label": "execute()",
-      "id": "core_planner_execute",
-      "community_name": "recorder.js"
+      "community_name": "recorder.js",
+      "id": "core_planner_execute"
     },
     {
       "label": "findByDomPath()",
@@ -1569,8 +1569,8 @@
       "_origin": "ast",
       "community": 8,
       "norm_label": "findbydompath()",
-      "id": "core_planner_findbydompath",
-      "community_name": "recorder.js"
+      "community_name": "recorder.js",
+      "id": "core_planner_findbydompath"
     },
     {
       "label": "recorder.js",
@@ -1580,8 +1580,8 @@
       "_origin": "ast",
       "community": 8,
       "norm_label": "recorder.js",
-      "id": "core_recorder",
-      "community_name": "recorder.js"
+      "community_name": "recorder.js",
+      "id": "core_recorder"
     },
     {
       "label": "{ captureMap }",
@@ -1591,8 +1591,8 @@
       "_origin": "ast",
       "community": 8,
       "norm_label": "{ capturemap }",
-      "id": "core_recorder_capturemap",
-      "community_name": "recorder.js"
+      "community_name": "recorder.js",
+      "id": "core_recorder_capturemap"
     },
     {
       "label": "{ execute }",
@@ -1602,8 +1602,8 @@
       "_origin": "ast",
       "community": 8,
       "norm_label": "{ execute }",
-      "id": "core_recorder_execute",
-      "community_name": "recorder.js"
+      "community_name": "recorder.js",
+      "id": "core_recorder_execute"
     },
     {
       "label": "SessionRecorder",
@@ -1615,8 +1615,8 @@
       "_origin": "ast",
       "community": 8,
       "norm_label": "sessionrecorder",
-      "id": "core_recorder_sessionrecorder",
-      "community_name": "recorder.js"
+      "community_name": "recorder.js",
+      "id": "core_recorder_sessionrecorder"
     },
     {
       "label": ".constructor()",
@@ -1627,8 +1627,8 @@
       "_origin": "ast",
       "community": 8,
       "norm_label": ".constructor()",
-      "id": "core_recorder_sessionrecorder_constructor",
-      "community_name": "recorder.js"
+      "community_name": "recorder.js",
+      "id": "core_recorder_sessionrecorder_constructor"
     },
     {
       "label": ".captureCurrent()",
@@ -1639,8 +1639,8 @@
       "_origin": "ast",
       "community": 8,
       "norm_label": ".capturecurrent()",
-      "id": "core_recorder_sessionrecorder_capturecurrent",
-      "community_name": "recorder.js"
+      "community_name": "recorder.js",
+      "id": "core_recorder_sessionrecorder_capturecurrent"
     },
     {
       "label": ".recordAction()",
@@ -1651,8 +1651,8 @@
       "_origin": "ast",
       "community": 8,
       "norm_label": ".recordaction()",
-      "id": "core_recorder_sessionrecorder_recordaction",
-      "community_name": "recorder.js"
+      "community_name": "recorder.js",
+      "id": "core_recorder_sessionrecorder_recordaction"
     },
     {
       "label": "._trackForPromotion()",
@@ -1663,8 +1663,8 @@
       "_origin": "ast",
       "community": 8,
       "norm_label": "._trackforpromotion()",
-      "id": "core_recorder_sessionrecorder_trackforpromotion",
-      "community_name": "recorder.js"
+      "community_name": "recorder.js",
+      "id": "core_recorder_sessionrecorder_trackforpromotion"
     },
     {
       "label": "store.js",
@@ -1674,8 +1674,8 @@
       "_origin": "ast",
       "community": 11,
       "norm_label": "store.js",
-      "id": "core_store",
-      "community_name": "MapStore"
+      "community_name": "MapStore",
+      "id": "core_store"
     },
     {
       "label": "MapStore",
@@ -1687,8 +1687,8 @@
       "_origin": "ast",
       "community": 11,
       "norm_label": "mapstore",
-      "id": "core_store_mapstore",
-      "community_name": "MapStore"
+      "community_name": "MapStore",
+      "id": "core_store_mapstore"
     },
     {
       "label": ".constructor()",
@@ -1699,8 +1699,8 @@
       "_origin": "ast",
       "community": 11,
       "norm_label": ".constructor()",
-      "id": "core_store_mapstore_constructor",
-      "community_name": "MapStore"
+      "community_name": "MapStore",
+      "id": "core_store_mapstore_constructor"
     },
     {
       "label": ".key()",
@@ -1711,8 +1711,8 @@
       "_origin": "ast",
       "community": 11,
       "norm_label": ".key()",
-      "id": "core_store_mapstore_key",
-      "community_name": "MapStore"
+      "community_name": "MapStore",
+      "id": "core_store_mapstore_key"
     },
     {
       "label": ".get()",
@@ -1723,8 +1723,8 @@
       "_origin": "ast",
       "community": 11,
       "norm_label": ".get()",
-      "id": "core_store_mapstore_get",
-      "community_name": "MapStore"
+      "community_name": "MapStore",
+      "id": "core_store_mapstore_get"
     },
     {
       "label": ".set()",
@@ -1735,8 +1735,8 @@
       "_origin": "ast",
       "community": 11,
       "norm_label": ".set()",
-      "id": "core_store_mapstore_set",
-      "community_name": "MapStore"
+      "community_name": "MapStore",
+      "id": "core_store_mapstore_set"
     },
     {
       "label": ".has()",
@@ -1747,8 +1747,8 @@
       "_origin": "ast",
       "community": 11,
       "norm_label": ".has()",
-      "id": "core_store_mapstore_has",
-      "community_name": "MapStore"
+      "community_name": "MapStore",
+      "id": "core_store_mapstore_has"
     },
     {
       "label": ".size()",
@@ -1759,8 +1759,8 @@
       "_origin": "ast",
       "community": 11,
       "norm_label": ".size()",
-      "id": "core_store_mapstore_size",
-      "community_name": "MapStore"
+      "community_name": "MapStore",
+      "id": "core_store_mapstore_size"
     },
     {
       "label": "vision.js",
@@ -1770,8 +1770,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "vision.js",
-      "id": "core_vision",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_vision"
     },
     {
       "label": "findOpaqueSurfaces()",
@@ -1782,8 +1782,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "findopaquesurfaces()",
-      "id": "core_vision_findopaquesurfaces",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_vision_findopaquesurfaces"
     },
     {
       "label": "pathOf()",
@@ -1794,8 +1794,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "pathof()",
-      "id": "core_vision_pathof",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_vision_pathof"
     },
     {
       "label": "resolveViaVision()",
@@ -1806,8 +1806,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "resolveviavision()",
-      "id": "core_vision_resolveviavision",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_vision_resolveviavision"
     },
     {
       "label": "watcher.js",
@@ -1817,8 +1817,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "watcher.js",
-      "id": "core_watcher",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_watcher"
     },
     {
       "label": "{ isInteractable, labelFor, domPath, stableId, semanticKey }",
@@ -1828,8 +1828,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "{ isinteractable, labelfor, dompath, stableid, semantickey }",
-      "id": "core_watcher_isinteractable_labelfor_dompath_stableid_semantickey",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_watcher_isinteractable_labelfor_dompath_stableid_semantickey"
     },
     {
       "label": "elementFromNode()",
@@ -1840,8 +1840,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "elementfromnode()",
-      "id": "core_watcher_elementfromnode",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_watcher_elementfromnode"
     },
     {
       "label": "collectElements()",
@@ -1852,8 +1852,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "collectelements()",
-      "id": "core_watcher_collectelements",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_watcher_collectelements"
     },
     {
       "label": "patchMap()",
@@ -1864,8 +1864,8 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "patchmap()",
-      "id": "core_watcher_patchmap",
-      "community_name": "core/index.js"
+      "community_name": "core/index.js",
+      "id": "core_watcher_patchmap"
     },
     {
       "label": "demo-graph.js",
@@ -1875,8 +1875,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "demo-graph.js",
-      "id": "demos_demo_graph",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_graph"
     },
     {
       "label": "{ JSDOM }",
@@ -1886,8 +1886,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "{ jsdom }",
-      "id": "demos_demo_graph_jsdom",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_graph_jsdom"
     },
     {
       "label": "{ captureMap, domHash, StateGraph, execute }",
@@ -1897,8 +1897,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "{ capturemap, domhash, stategraph, execute }",
-      "id": "demos_demo_graph_capturemap_domhash_stategraph_execute",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_graph_capturemap_domhash_stategraph_execute"
     },
     {
       "label": "main()",
@@ -1909,8 +1909,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "main()",
-      "id": "demos_demo_graph_main",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_graph_main"
     },
     {
       "label": "demo-persistent.js",
@@ -1920,8 +1920,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "demo-persistent.js",
-      "id": "demos_demo_persistent",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_persistent"
     },
     {
       "label": "{ JSDOM }",
@@ -1931,8 +1931,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "{ jsdom }",
-      "id": "demos_demo_persistent_jsdom",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_persistent_jsdom"
     },
     {
       "label": "{ captureMap, semanticKey, domHash, StateGraph, resolveIntent }",
@@ -1942,8 +1942,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "{ capturemap, semantickey, domhash, stategraph, resolveintent }",
-      "id": "demos_demo_persistent_capturemap_semantickey_domhash_stategraph_resolveintent",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_persistent_capturemap_semantickey_domhash_stategraph_resolveintent"
     },
     {
       "label": "capture()",
@@ -1954,8 +1954,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "capture()",
-      "id": "demos_demo_persistent_capture",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_persistent_capture"
     },
     {
       "label": "main()",
@@ -1966,8 +1966,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "main()",
-      "id": "demos_demo_persistent_main",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_persistent_main"
     },
     {
       "label": "demo-recorder.js",
@@ -1977,8 +1977,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "demo-recorder.js",
-      "id": "demos_demo_recorder",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_recorder"
     },
     {
       "label": "{ JSDOM }",
@@ -1988,8 +1988,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "{ jsdom }",
-      "id": "demos_demo_recorder_jsdom",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_recorder_jsdom"
     },
     {
       "label": "{\n  captureMap,\n  domHash,\n  StateGraph,\n  resolveIntent,\n  SessionRecorder\n}",
@@ -1999,8 +1999,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "{\n  capturemap,\n  domhash,\n  stategraph,\n  resolveintent,\n  sessionrecorder\n}",
-      "id": "demos_demo_recorder_capturemap_domhash_stategraph_resolveintent_sessionrecorder",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_recorder_capturemap_domhash_stategraph_resolveintent_sessionrecorder"
     },
     {
       "label": "makePage()",
@@ -2011,8 +2011,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "makepage()",
-      "id": "demos_demo_recorder_makepage",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_recorder_makepage"
     },
     {
       "label": "main()",
@@ -2023,8 +2023,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "main()",
-      "id": "demos_demo_recorder_main",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_recorder_main"
     },
     {
       "label": "demo-vision.js",
@@ -2034,8 +2034,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "demo-vision.js",
-      "id": "demos_demo_vision",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_vision"
     },
     {
       "label": "{ JSDOM }",
@@ -2045,8 +2045,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "{ jsdom }",
-      "id": "demos_demo_vision_jsdom",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_vision_jsdom"
     },
     {
       "label": "{ captureMap, domHash, findOpaqueSurfaces, resolveViaVision, resolveIntent }",
@@ -2056,8 +2056,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "{ capturemap, domhash, findopaquesurfaces, resolveviavision, resolveintent }",
-      "id": "demos_demo_vision_capturemap_domhash_findopaquesurfaces_resolveviavision_resolveintent",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_vision_capturemap_domhash_findopaquesurfaces_resolveviavision_resolveintent"
     },
     {
       "label": "mockVisionClassifier()",
@@ -2068,8 +2068,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "mockvisionclassifier()",
-      "id": "demos_demo_vision_mockvisionclassifier",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_vision_mockvisionclassifier"
     },
     {
       "label": "main()",
@@ -2080,8 +2080,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "main()",
-      "id": "demos_demo_vision_main",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_vision_main"
     },
     {
       "label": "demo.js",
@@ -2091,8 +2091,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "demo.js",
-      "id": "demos_demo",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo"
     },
     {
       "label": "{ JSDOM }",
@@ -2102,8 +2102,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "{ jsdom }",
-      "id": "demos_demo_jsdom",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_jsdom"
     },
     {
       "label": "{\n  captureMap,\n  domHash,\n  MapStore,\n  patchMap,\n  resolveIntent,\n  execute\n}",
@@ -2113,8 +2113,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "{\n  capturemap,\n  domhash,\n  mapstore,\n  patchmap,\n  resolveintent,\n  execute\n}",
-      "id": "demos_demo_capturemap_domhash_mapstore_patchmap_resolveintent_execute",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_capturemap_domhash_mapstore_patchmap_resolveintent_execute"
     },
     {
       "label": "main()",
@@ -2125,8 +2125,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "main()",
-      "id": "demos_demo_main",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "demos_demo_main"
     },
     {
       "label": "index.js",
@@ -2136,8 +2136,8 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "index.js",
-      "id": "index",
-      "community_name": "demo-recorder.js"
+      "community_name": "demo-recorder.js",
+      "id": "index"
     },
     {
       "label": "package.json",
@@ -2147,8 +2147,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "package.json",
-      "id": "package",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "package"
     },
     {
       "label": "name",
@@ -2158,8 +2158,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "name",
-      "id": "package_name",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "package_name"
     },
     {
       "label": "version",
@@ -2169,8 +2169,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "version",
-      "id": "package_version",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "package_version"
     },
     {
       "label": "description",
@@ -2180,8 +2180,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "description",
-      "id": "package_description",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "package_description"
     },
     {
       "label": "main",
@@ -2191,8 +2191,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "main",
-      "id": "package_main",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "package_main"
     },
     {
       "label": "scripts",
@@ -2202,8 +2202,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "scripts",
-      "id": "package_scripts",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "package_scripts"
     },
     {
       "label": "test",
@@ -2213,8 +2213,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "test",
-      "id": "package_scripts_test",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "package_scripts_test"
     },
     {
       "label": "demo",
@@ -2224,8 +2224,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "demo",
-      "id": "package_scripts_demo",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "package_scripts_demo"
     },
     {
       "label": "demo:graph",
@@ -2235,8 +2235,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "demo:graph",
-      "id": "package_scripts_demo_graph",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "package_scripts_demo_graph"
     },
     {
       "label": "demo:persistent",
@@ -2246,8 +2246,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "demo:persistent",
-      "id": "package_scripts_demo_persistent",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "package_scripts_demo_persistent"
     },
     {
       "label": "demo:recorder",
@@ -2257,8 +2257,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "demo:recorder",
-      "id": "package_scripts_demo_recorder",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "package_scripts_demo_recorder"
     },
     {
       "label": "demo:vision",
@@ -2268,8 +2268,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "demo:vision",
-      "id": "package_scripts_demo_vision",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "package_scripts_demo_vision"
     },
     {
       "label": "keywords",
@@ -2279,8 +2279,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "keywords",
-      "id": "package_keywords",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "package_keywords"
     },
     {
       "label": "author",
@@ -2290,8 +2290,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "author",
-      "id": "package_author",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "package_author"
     },
     {
       "label": "license",
@@ -2301,8 +2301,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "license",
-      "id": "package_license",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "package_license"
     },
     {
       "label": "dependencies",
@@ -2312,8 +2312,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "dependencies",
-      "id": "package_dependencies",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "package_dependencies"
     },
     {
       "label": "jsdom",
@@ -2323,8 +2323,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "jsdom",
-      "id": "package_dependencies_jsdom",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "package_dependencies_jsdom"
     },
     {
       "label": "jsdom",
@@ -2334,8 +2334,8 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "jsdom",
-      "id": "jsdom",
-      "community_name": "package.json"
+      "community_name": "package.json",
+      "id": "jsdom"
     }
   ],
   "links": [

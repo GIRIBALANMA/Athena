@@ -49,13 +49,25 @@ function connect() {
   }
 }
 
+// Methods that should be forwarded to the content script in the target tab.
+// Capture and execute were here first; interaction primitives are added below.
+const CONTENT_SCRIPT_METHODS = new Set([
+  'capture',
+  'execute',
+  'scrollPage',
+  'typeAtFocus',
+  'pressKey',
+  'clickAtCoords',
+  'waitForIdle',
+]);
+
 async function handle(method, params) {
   if (method === 'listTabs') {
     const tabs = await browserAPI.tabs.query({});
     return tabs.map((t) => ({ tabId: t.id, url: t.url, title: t.title }));
   }
 
-  if (method === 'capture' || method === 'execute') {
+  if (CONTENT_SCRIPT_METHODS.has(method)) {
     const { tabId } = params;
     await ensureContentScript(tabId);
     return await sendToTab(tabId, { method, params });
