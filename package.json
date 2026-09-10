@@ -1,10 +1,15 @@
 {
   "name": "ui-map-agent",
   "version": "1.0.0",
-  "description": "",
+  "description": "Precomputed UI map engine for browser agents",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node demos/demo.js && node demos/demo-graph.js && node demos/demo-persistent.js && node demos/demo-recorder.js && node demos/demo-vision.js",
+    "demo": "node demos/demo.js",
+    "demo:graph": "node demos/demo-graph.js",
+    "demo:persistent": "node demos/demo-persistent.js",
+    "demo:recorder": "node demos/demo-recorder.js",
+    "demo:vision": "node demos/demo-vision.js"
   },
   "keywords": [],
   "author": "",

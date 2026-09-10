@@ -1,8 +1,5 @@
 const { JSDOM } = require('jsdom');
-const { captureMap, semanticKey } = require('./core/capture');
-const { domHash } = require('./core/hash');
-const { StateGraph } = require('./core/graph');
-const { resolveIntent } = require('./core/planner');
+const { captureMap, semanticKey, domHash, StateGraph, resolveIntent } = require('..');
 
 // Same "Home" nav button on three pages, but nested at DIFFERENT depths/
 // positions each time -- simulating how a real site's shared nav often
@@ -62,11 +59,17 @@ function main() {
       homeOnDashboard.semanticKey === homeOnSettings.semanticKey
   );
 
+  // -------------------------------------------------------------------------
+  // STEP 2: planner resolves by semanticKey, using THIS page's coordinates
+  // -------------------------------------------------------------------------
   console.log('\n=== STEP 2: planner resolves by semanticKey, using THIS page\'s coordinates ===');
   const resolvedOnSettings = resolveIntent(settings.uiMap, { semanticKey: homeOnLogin.semanticKey });
   console.log('Resolved on settings page:', resolvedOnSettings);
   console.log('Box comes from the settings page capture, not a stale position from login.');
 
+  // -------------------------------------------------------------------------
+  // STEP 3: register ONE global transition instead of one per page
+  // -------------------------------------------------------------------------
   console.log('\n=== STEP 3: register ONE global transition instead of one per page ===');
   const graph = new StateGraph();
   graph.addState(login.uiMap);
@@ -75,12 +78,15 @@ function main() {
   const { toId: homeStateId } = graph.addGlobalTransition(homeOnLogin.semanticKey, 'click', home.uiMap);
   console.log('Graph size:', graph.size());
 
-  console.log('\n=== STEP 4: find path FROM SETTINGS to home -- no settings-specific edge was ever added ===');
+  // -------------------------------------------------------------------------
+  // STEP 4: find path FROM SETTINGS to home -- no settings-specific edge was ever added ===
+  // -------------------------------------------------------------------------
   const settingsId = graph.stateId(settings.uiMap.urlPattern, settings.uiMap.domHash);
   const path = graph.findPath(settingsId, homeStateId);
   console.log('Path from settings to home:', JSON.stringify(path));
   console.log('(this worked purely because settings page contains an element matching the global semanticKey)');
 
+  // -------------------------------------------------------------------------
   console.log('\n=== SUMMARY ===');
   console.log('- Position-based id/domPath correctly differ per page (they should -- position IS different).');
   console.log('- semanticKey correctly stays constant, so the planner recognizes "same button" across pages.');

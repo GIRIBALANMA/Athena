@@ -1,8 +1,5 @@
 const { JSDOM } = require('jsdom');
-const { captureMap } = require('./core/capture');
-const { domHash } = require('./core/hash');
-const { findOpaqueSurfaces, resolveViaVision } = require('./core/vision');
-const { resolveIntent } = require('./core/planner');
+const { captureMap, domHash, findOpaqueSurfaces, resolveViaVision, resolveIntent } = require('..');
 
 const HTML = `
 <!doctype html>

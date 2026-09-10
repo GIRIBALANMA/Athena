@@ -1,9 +1,12 @@
 const { JSDOM } = require('jsdom');
-const { captureMap } = require('./core/capture');
-const { domHash } = require('./core/hash');
-const { MapStore } = require('./core/store');
-const { patchMap } = require('./core/watcher');
-const { resolveIntent, execute } = require('./core/planner');
+const {
+  captureMap,
+  domHash,
+  MapStore,
+  patchMap,
+  resolveIntent,
+  execute
+} = require('..');
 
 const HTML = `
 <!doctype html>

@@ -1,9 +1,11 @@
 const { JSDOM } = require('jsdom');
-const { captureMap } = require('./core/capture');
-const { domHash } = require('./core/hash');
-const { StateGraph } = require('./core/graph');
-const { resolveIntent } = require('./core/planner');
-const { SessionRecorder } = require('./core/recorder');
+const {
+  captureMap,
+  domHash,
+  StateGraph,
+  resolveIntent,
+  SessionRecorder
+} = require('..');
 
 const HOME_BODY = `<nav><button id="nav-home">Home</button></nav><div class="welcome"><h1>Welcome</h1></div>`;
 

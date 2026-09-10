@@ -40,13 +40,14 @@ One core, two adapters. The extension captures, the bridge exposes.
 ## Quickstart
 
 ### 1. Run the core demos (no browser needed)
-```
-cd core-demos   # wherever demo*.js live alongside core/
-node demo.js
-node demo-graph.js
-node demo-vision.js
-node demo-persistent.js
-node demo-recorder.js
+```bash
+npm test            # runs all 5 core demos
+# or run individually:
+node demos/demo.js
+node demos/demo-graph.js
+node demos/demo-vision.js
+node demos/demo-persistent.js
+node demos/demo-recorder.js
 ```
 
 ### 2. Run the bridge (MCP server + WebSocket)

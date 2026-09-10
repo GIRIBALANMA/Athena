@@ -1,8 +1,5 @@
 const { JSDOM } = require('jsdom');
-const { captureMap } = require('./core/capture');
-const { domHash } = require('./core/hash');
-const { StateGraph } = require('./core/graph');
-const { execute } = require('./core/planner');
+const { captureMap, domHash, StateGraph, execute } = require('..');
 
 const LOGIN_HTML = `
 <!doctype html>
