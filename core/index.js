@@ -13,8 +13,8 @@ const { MapStore } = require('./store');
 const { patchMap } = require('./watcher');
 const { resolveIntent, execute } = require('./planner');
 const { StateGraph } = require('./graph');
-const { ActionRecorder } = require('./recorder');
-const { findOpaqueSurfaces, visionFallback } = require('./vision');
+const { SessionRecorder } = require('./recorder');
+const { findOpaqueSurfaces, resolveViaVision } = require('./vision');
 
 module.exports = {
   // Capture & Element extraction
@@ -40,9 +40,11 @@ module.exports = {
 
   // State Graph & Action Recording
   StateGraph,
-  ActionRecorder,
+  SessionRecorder,
+  ActionRecorder: SessionRecorder,
 
   // Vision Fallback
   findOpaqueSurfaces,
-  visionFallback
+  resolveViaVision,
+  visionFallback: resolveViaVision
 };
