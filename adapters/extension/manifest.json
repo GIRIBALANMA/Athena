@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "UI Map Agent - Capture Adapter",
+  "version": "0.2.0",
+  "description": "Captures a UI map via a content script (standard DOM APIs, no chrome.debugger) and bridges it to a local MCP server. Works on Chrome, Brave, Edge, Opera, Vivaldi, and Firefox 109+.",
+  "permissions": ["tabs", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "UI Map Agent"
+  }
+}
