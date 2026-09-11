@@ -1,18 +1,9 @@
 /**
  * core/vision/index.js
  *
- * Unified entry point for Athena's vision subsystem.
+ * Re-exports the decoupled Vision Plugin from plugins/vision.
+ * Maintained for full backward compatibility with core imports.
  */
 
-const { findOpaqueSurfaces, pathOf } = require('./surfaces');
-const { resolveViaVision } = require('./resolver');
-const { createLocalVisionClassifier } = require('./local-classifier');
-const { createGeminiVisionClassifier } = require('./gemini-classifier');
+module.exports = require('../../plugins/vision');
 
-module.exports = {
-  findOpaqueSurfaces,
-  pathOf,
-  resolveViaVision,
-  createLocalVisionClassifier,
-  createGeminiVisionClassifier
-};

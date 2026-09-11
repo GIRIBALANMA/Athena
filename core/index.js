@@ -14,7 +14,15 @@ const { patchMap } = require('./watcher');
 const { resolveIntent, execute } = require('./planner');
 const { StateGraph } = require('./graph');
 const { SessionRecorder } = require('./recorder');
-const { findOpaqueSurfaces, resolveViaVision, createLocalVisionClassifier, createGeminiVisionClassifier } = require('./vision');
+const {
+  findOpaqueSurfaces,
+  resolveViaVision,
+  createLocalVisionClassifier,
+  createGeminiVisionClassifier,
+  createVisionPlugin,
+  NullVisionProvider,
+  VisionProvider
+} = require('./vision');
 
 module.exports = {
   // Capture & Element extraction
@@ -43,10 +51,13 @@ module.exports = {
   SessionRecorder,
   ActionRecorder: SessionRecorder,
 
-  // Vision Fallback
+  // Pluggable Vision System (Decoupled, Zero-GPU Default)
   findOpaqueSurfaces,
   resolveViaVision,
   visionFallback: resolveViaVision,
+  createVisionPlugin,
+  NullVisionProvider,
+  VisionProvider,
   createLocalVisionClassifier,
   createGeminiVisionClassifier
 };

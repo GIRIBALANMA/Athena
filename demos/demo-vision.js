@@ -1,5 +1,5 @@
 const { JSDOM } = require('jsdom');
-const { captureMap, domHash, findOpaqueSurfaces, resolveViaVision, resolveIntent, createLocalVisionClassifier, createGeminiVisionClassifier } = require('..');
+const { captureMap, domHash, findOpaqueSurfaces, resolveViaVision, resolveIntent, createLocalVisionClassifier, createGeminiVisionClassifier, NullVisionProvider } = require('..');
 
 const HTML = `
 <!doctype html>
@@ -34,14 +34,18 @@ async function main() {
   const normalAttempt = resolveIntent(uiMap, { labelContains: 'Play' });
   console.log('Normal map lookup result:', normalAttempt);
 
-  console.log('\n=== STEP 3: Fall back to vision, scoped only to the canvas region ===');
+  console.log('\n=== STEP 3A: Zero-GPU Mode (NullVisionProvider default) ===');
   const surfaces = findOpaqueSurfaces(document);
   console.log('Opaque surfaces detected:', surfaces);
 
   const intent = { labelContains: 'Play' };
+  const nullProvider = new NullVisionProvider();
+  console.log('NullProvider status:', nullProvider.getStatus());
+  const nullResult = await resolveViaVision(surfaces[0], intent, nullProvider);
+  console.log('Zero-GPU resolution result (expected null, no crash):', nullResult);
 
+  console.log('\n=== STEP 3B: Plug in Vision Provider when available ===');
   // Auto-select classifier: use local vision model if daemon + model are available, otherwise mock.
-  // createLocalVisionClassifier() returns null when local model is not running or not yet pulled.
   const localClassifier = await createLocalVisionClassifier();
   if (localClassifier) {
     const model = process.env.LOCAL_VISION_MODEL || 'qwen3-vl:2b';

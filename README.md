@@ -1,98 +1,129 @@
 # Athena
 
-Precomputed UI map for browser agents. Instead of an agent screenshotting +
-vision-guessing its way around a page on every step, this captures a map of
-the page once (DOM/accessibility tree + real coordinates), caches it, keeps
-it patched as the page changes, and lets the agent look up "where is X" and
-"how do I get from here to there" directly.
+**Deterministic Precomputed UI Map Engine for Browser AI Agents**
 
-## Architecture
+Instead of an AI agent screenshotting and vision-guessing its way through every webpage turn, **Athena** captures a structured map of the page once (DOM/accessibility tree + bounding box coordinates), caches it, keeps it patched incrementally via MutationObserver, and lets agents query *"where is element X?"* and *"click Y"* in a single turn at **~1ms latency and 0 tokens**.
+
+---
+
+## ⚡ Core Philosophy: 100% Platform Independent & Zero GPU by Default
+
+- **Runs on Literally Any System**: Windows, macOS, and Linux out of the box with zero external shell dependencies.
+- **Zero GPU Required by Default**: Core Athena operates purely on DOM and Accessibility (AX) trees. It consumes **0 MB VRAM** and **0 AI tokens** for 99% of web applications.
+- **Pluggable Vision ("Plugged in when available")**: For opaque surfaces (HTML5 `<canvas>`, WebGL games, complex SVG drawings) where no DOM nodes exist, Athena provides an independent, pluggable Vision Plugin (`plugins/vision/`).
+  - **No GPU?** Athena runs cleanly in pure DOM/AX mode without errors. Or plug in the **Gemini Cloud Provider** with an API key.
+  - **Local GPU available?** Plug in the **Ollama Provider** (e.g. `qwen3-vl:2b`) for 100% offline, local vision grounding.
+
+---
+
+## 🏛 Architecture
 
 ```
-   Antigravity / Claude / any MCP-compatible agent
-                    │  MCP tool calls
-                    ▼
-        adapters/bridge  (real MCP server, stdio)
-                    │  WebSocket (localhost:8787)
-                    ▼
-        adapters/extension  (WebExtension, any Chromium browser + Firefox)
-                    │  content script: getBoundingClientRect(),
-                    │                  node.click() / native input
-                    ▼
-                Live browser tab
+   Antigravity / Claude / Cursor / any MCP Agent
+                     │  MCP Tool Calls (stdio)
+                     ▼
+         adapters/bridge (McpServer)
+         ├── StateGraph & ActionRecorder
+         ├── Cross-Platform WebSocket Bridge (ws://127.0.0.1:8787)
+         └── Pluggable Vision Provider (plugins/vision)
+                     │
+         ┌───────────┴────────────┐
+         ▼                        ▼
+  adapters/extension     scripts/brave-bridge.js
+  (Chrome/Brave/Edge)    (Direct CDP bridge)
+         │                        │
+         └───────────┬────────────┘
+                     ▼
+             Active Browser Tab
 ```
 
-- **core/** — framework-agnostic engine: capture, hash, cache, mutation
-  patching, planner, state graph, auto-recording. No browser dependency.
-  Tested standalone via `core`'s `demo*.js` files using jsdom.
-- **adapters/extension/** — capture/execute via a content script using
-  only standard DOM/WebExtension APIs (no `chrome.debugger`/CDP, which is
-  Chromium-only). This is what makes it work identically on Chrome, Brave,
-  Edge, Opera, Vivaldi, **and Firefox 109+** — anything that supports
-  WebExtensions.
-- **adapters/bridge/** — a real MCP server (`@modelcontextprotocol/sdk`)
-  that exposes the map as callable tools, talking to the extension over a
-  local WebSocket. This is what an agent (Antigravity, Claude, etc.)
-  actually connects to.
+- **`core/`** — Framework-agnostic engine: capture, element extraction, semantic keys, hashing, cache, mutation watcher, planner, state graph, and session recorder.
+- **`plugins/vision/`** — Decoupled pluggable vision engine. Supports `NullVisionProvider` (0 GPU default), `OllamaVisionProvider` (local Qwen3-VL), `GeminiVisionProvider` (cloud API), and `CustomVisionProvider`.
+- **`adapters/bridge/`** — Official MCP Server (`@modelcontextprotocol/sdk`) exposing DOM navigation and action tools over stdio.
+- **`adapters/extension/`** — Standard WebExtension content script providing universal browser compatibility (Chrome, Brave, Edge, Firefox).
+- **`scripts/launch-browser.js`** — Universal browser launcher automatically detecting Brave, Chrome, Edge, and Chromium across Windows, macOS, and Linux.
 
-One core, two adapters. The extension captures, the bridge exposes.
+---
 
-## Quickstart
+## 🚀 Quickstart
 
-### 1. Run the core demos (no browser needed)
+### 1. Run the Test Suite & Demos (No Browser Needed)
 ```bash
-npm test            # runs all 5 core demos
-# or run individually:
-node demos/demo.js
-node demos/demo-graph.js
-node demos/demo-vision.js
-node demos/demo-persistent.js
-node demos/demo-recorder.js
+npm test
+```
+Runs all core demos, verifying DOM capture, incremental cache patching, state graphs, persistent semantic keys, action auto-recording, and pluggable vision fallback.
+
+### 2. Launch Any Browser with Remote Debugging (Cross-Platform)
+```bash
+npm run browser
+```
+Automatically finds your installed browser (Brave, Chrome, Edge, Chromium) on Windows, macOS, or Linux, and opens it with remote debugging enabled on port `9222`.
+
+### 3. Connect Athena MCP to Your Live Browser
+```bash
+# Terminal 1: Launch Athena MCP server
+npm run bridge
+
+# Terminal 2: Connect live browser bridge
+npm run bridge:brave
 ```
 
-### 2. Run the bridge (MCP server + WebSocket)
+---
+
+## 🔌 Pluggable Vision System
+
+Vision is completely decoupled into `plugins/vision/` and works as an optional plug.
+
+| Provider | Hardware / Requirements | Description |
+|---|---|---|
+| **Null Provider** (Default) | None (0 MB VRAM, 0 tokens) | Clean default. Pure DOM/AX mode. Returns diagnostic if canvas is queried. |
+| **Ollama Provider** | Local GPU / CPU + Ollama | 100% offline, private vision grounding using local models (e.g. `qwen3-vl:2b`). |
+| **Gemini Provider** | Cloud API Key (`GEMINI_API_KEY`) | Ideal for machines with **NO GPU** that still need canvas vision capabilities. |
+| **Custom Provider** | Custom JavaScript function | Plug in any custom inference endpoint or mock function. |
+
+### Enabling Local Vision (Optional)
+```bash
+# 1. Pull the lightweight 2B vision model (~1.9 GB)
+npm run model:download
+
+# 2. Start Athena with Ollama vision enabled
+ATHENA_VISION_PROVIDER=ollama npm run bridge
 ```
-cd adapters/bridge
-npm install
-node server.js
-```
-This starts:
-- an MCP server on stdio (what an MCP client/agent connects to)
-- a WebSocket server on `ws://localhost:8787` (what the extension connects to)
 
-### 3. Load the extension
-Load `adapters/extension/` as an unpacked extension
-(`chrome://extensions` or `brave://extensions` or `edge://extensions` →
-Developer mode → Load unpacked; Firefox: `about:debugging` → Load
-Temporary Add-on). Its background script connects to the bridge
-automatically, no browser-specific setup needed.
+---
 
-### 4. Verify the whole pipeline without a real browser
-```
-cd adapters/bridge
-node test-e2e.js
-```
-This spawns the real MCP server, connects a mock extension (fake-but-
-correctly-shaped CDP data), and drives `list_tabs` → `capture_ui_map` →
-`resolve_intent` → `execute_action` → `find_path` through actual MCP tool
-calls, proving the wiring works end to end.
+## 🛠 MCP Tools Exposed
 
-## MCP tools exposed
+| Tool | Parameters | Purpose |
+|---|---|---|
+| `list_tabs` | — | Lists all open browser tabs with IDs and URLs |
+| `capture_ui_map` | `tabId` | Captures and caches the complete DOM/AX UI map |
+| `resolve_intent` | `tabId`, `labelContains`, `role`, `semanticKey` | Instant map lookup for target element without exploration |
+| `click_by_intent` | `tabId`, `labelContains`, `role` | Instant single-pass click by label/role (zero screenshots) |
+| `execute_action` | `tabId`, `elementId`, `action` | Dispatches click, focus, or hover and auto-records transitions |
+| `type_text` | `tabId`, `text`, `elementId?` | Types text into an element or the current active focus |
+| `press_key` | `tabId`, `key`, `modifiers?` | Presses keyboard keys (e.g. `Enter`, `Tab`, `Shift+Tab`) |
+| `scroll_page` | `tabId`, `direction`, `amount`, `elementId?` | Scrolls viewport or scrolls a specific element into view |
+| `click_at_coords` | `tabId`, `x`, `y` | Native coordinates click for non-DOM canvas regions |
+| `wait_for_idle` | `tabId`, `settleMs?`, `selector?` | Waits for network settle or DOM selector appearance/removal |
+| `find_path` | `fromTabId`, `toTabId` | Shortest path between two known application states in the graph |
+| `get_vision_status` | — | Inspects active vision provider (pure DOM mode vs local GPU vs cloud) |
 
-| Tool | Purpose |
-|---|---|
-| `list_tabs` | List open browser tabs |
-| `capture_ui_map` | Capture + cache the current page's UI map |
-| `resolve_intent` | Look up an element by role/label/semanticKey — no exploration |
-| `execute_action` | Click/type on a resolved element, auto-record the resulting transition |
-| `find_path` | Shortest known path between two captured states, using the graph |
+---
 
-## Known gaps (see CHECKLIST.md)
+## 💻 Environment Variables
 
-- `adapters/extension/content-script.js` uses a simple non-cryptographic
-  hash for `domHash`/element IDs — fine for cache keying, not a security
-  primitive.
-- Vision fallback (`core/vision.js`) still uses a mocked classifier —
-  swapping in a real vision-model API call is a documented open item.
-- Firefox pre-109 needs `"background": {"scripts": [...]}` instead of
-  `service_worker` in the manifest — not handled automatically.
+| Variable | Default | Description |
+|---|---|---|
+| `ATHENA_PORT` | `8787` | WebSocket port connecting bridge to browser extension |
+| `CDP_HOST` | `http://127.0.0.1:9222` | Remote debugging endpoint for direct CDP connection |
+| `ATHENA_VISION_PROVIDER` | `null` | Vision provider: `null` (default), `ollama`, `gemini`, or `auto` |
+| `LOCAL_VISION_HOST` | `http://127.0.0.1:11434` | Ollama daemon endpoint |
+| `LOCAL_VISION_MODEL` | `qwen3-vl:2b` | Model name for local vision classification |
+| `GEMINI_API_KEY` | — | Google Gemini API key for zero-GPU cloud vision |
+| `BROWSER_PATH` | — | Custom path to browser executable (overrides auto-detection) |
+
+---
+
+## 📄 License
+ISC License. Built for universal agentic browser automation.

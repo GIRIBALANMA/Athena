@@ -9,6 +9,14 @@
 const fs = require('fs');
 const path = require('path');
 
+const WebSocketClient = globalThis.WebSocket || (() => {
+  try {
+    return require('ws');
+  } catch {
+    throw new Error('WebSocket is not available. Please use Node.js 22+ or install ws via npm install ws');
+  }
+})();
+
 const BRIDGE_URL = process.env.ATHENA_BRIDGE_URL || 'ws://127.0.0.1:8787';
 const CDP_HOST = process.env.CDP_HOST || 'http://127.0.0.1:9222';
 const contentScriptSource = fs.readFileSync(
@@ -36,10 +44,10 @@ async function getTabs() {
 async function getTabConnection(targetWsUrl, targetId) {
   if (tabWsCache.has(targetId)) {
     const conn = tabWsCache.get(targetId);
-    if (conn.ws.readyState === WebSocket.OPEN) return conn;
+    if (conn.ws.readyState === 1 /* OPEN */) return conn;
   }
 
-  const ws = new WebSocket(targetWsUrl);
+  const ws = new WebSocketClient(targetWsUrl);
   await new Promise((resolve, reject) => {
     ws.onopen = resolve;
     ws.onerror = reject;
@@ -163,7 +171,7 @@ async function handle(method, params = {}) {
 
 function connect() {
   console.log(`[BraveBridge] Connecting to Athena bridge at ${BRIDGE_URL}...`);
-  bridgeWs = new WebSocket(BRIDGE_URL);
+  bridgeWs = new WebSocketClient(BRIDGE_URL);
 
   bridgeWs.onopen = () => {
     console.log(`[BraveBridge] Connected to Athena bridge! Live browser ready.`);

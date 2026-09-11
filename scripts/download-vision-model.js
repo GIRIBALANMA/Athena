@@ -22,9 +22,9 @@ console.log(`======================================================`);
 console.log(`Target model: ${model}`);
 console.log(`Destination:  Local filesystem (Ollama model storage)\n`);
 
-// 1. Check if ollama CLI is present
-const whichResult = spawnSync('which', ['ollama'], { encoding: 'utf8' });
-if (whichResult.status !== 0) {
+// 1. Check if ollama CLI is present (cross-platform check for Windows, macOS, Linux)
+const checkResult = spawnSync('ollama', ['--version'], { shell: true, encoding: 'utf8' });
+if (checkResult.status !== 0 && !checkResult.stdout) {
   console.error(`[ERROR] 'ollama' CLI was not found in PATH.`);
   console.error(`Please install Ollama from https://ollama.com and ensure the daemon is running.`);
   process.exit(1);

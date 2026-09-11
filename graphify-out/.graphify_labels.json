@@ -2,7 +2,7 @@
   "0": "demo-recorder.js",
   "1": "core/index.js",
   "2": "tools/index.js",
-  "3": "package.json",
+  "3": "scripts",
   "4": "StateGraph",
   "5": "bridge/package.json",
   "6": "manifest.json",
@@ -27,6 +27,13 @@
   "25": "check-graph-freshness.js",
   "26": "brave-bridge.js",
   "27": "4. Engineering Bottlenecks Solved During Development",
-  "28": "vision/index.js",
-  "29": "server.js"
+  "28": "plugins/vision/index.js",
+  "29": "server.js",
+  "30": "Vision Providers",
+  "31": "launch-browser.js",
+  "32": "core/vision/surfaces.js",
+  "33": "gemini-classifier.js",
+  "34": "local-classifier.js",
+  "35": "core/vision/resolver.js",
+  "36": "core/vision/index.js"
 }

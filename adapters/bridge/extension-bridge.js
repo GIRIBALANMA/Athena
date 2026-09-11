@@ -3,28 +3,62 @@ import { execSync } from 'child_process';
 
 /**
  * Frees the specified port by killing any process currently listening on it.
- * This prevents EADDRINUSE errors when restarting the server.
+ * Cross-platform: works on Windows, macOS, and Linux without crashing on missing shell commands.
  */
 function freePort(port) {
   try {
-    const stdout = execSync(`lsof -t -i:${port}`).toString().trim();
-    if (stdout) {
-      const pids = stdout.split('\n').map(p => parseInt(p.trim(), 10)).filter(p => !isNaN(p) && p !== process.pid);
-      if (pids.length > 0) {
-        console.warn(`[Athena bridge] Port ${port} is in use by PID(s): ${pids.join(', ')}. Terminating old process...`);
-        for (const pid of pids) {
-          try {
-            process.kill(pid, 'SIGKILL');
-          } catch (err) {
-            // Ignore if we fail to kill a specific process
+    const isWin = process.platform === 'win32';
+    const pids = [];
+
+    if (isWin) {
+      try {
+        const stdout = execSync(`netstat -ano | findstr :${port}`).toString();
+        for (const line of stdout.split('\n')) {
+          const parts = line.trim().split(/\s+/);
+          if (parts.length >= 5 && parts[1].includes(`:${port}`) && parts[parts.length - 2] === 'LISTENING') {
+            const pid = parseInt(parts[parts.length - 1], 10);
+            if (!isNaN(pid) && pid > 0 && pid !== process.pid && !pids.includes(pid)) {
+              pids.push(pid);
+            }
           }
         }
-        // Small delay to let the port release
-        execSync('sleep 0.5');
+      } catch {}
+    } else {
+      try {
+        const stdout = execSync(`lsof -t -i:${port}`).toString().trim();
+        if (stdout) {
+          for (const raw of stdout.split('\n')) {
+            const pid = parseInt(raw.trim(), 10);
+            if (!isNaN(pid) && pid !== process.pid && !pids.includes(pid)) {
+              pids.push(pid);
+            }
+          }
+        }
+      } catch {}
+    }
+
+    if (pids.length > 0) {
+      console.warn(`[Athena bridge] Port ${port} is in use by PID(s): ${pids.join(', ')}. Terminating old process...`);
+      for (const pid of pids) {
+        try {
+          if (isWin) {
+            execSync(`taskkill /F /PID ${pid}`, { stdio: 'ignore' });
+          } else {
+            process.kill(pid, 'SIGKILL');
+          }
+        } catch {}
+      }
+
+      // Cross-platform synchronous delay to let the OS socket release
+      try {
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500);
+      } catch {
+        const start = Date.now();
+        while (Date.now() - start < 500) {}
       }
     }
   } catch (e) {
-    // lsof exits with code 1 if no process is found, which throws in execSync. We safely ignore it.
+    // Non-fatal: if port freeing fails, WebSocketServer will throw standard EADDRINUSE if occupied
   }
 }
 

@@ -156,7 +156,12 @@ async function main() {
   console.assert(idle3.ok === true && idle3.mode === 'selector' && idle3.present === true,
     'wait_for_idle selector mode (appear) should return ok:true with mode:selector');
 
-  console.log('\n=== ALL TESTS PASSED (primitives + selector wait) ===');
+  console.log('\n=== get_vision_status ===');
+  const vStatus = text(await client.callTool({ name: 'get_vision_status', arguments: {} }));
+  console.log(vStatus);
+  console.assert(vStatus.ready === true, 'get_vision_status should return ready:true');
+
+  console.log('\n=== ALL TESTS PASSED (primitives + selector wait + vision status) ===');
 
   await client.close();
   process.exit(0);

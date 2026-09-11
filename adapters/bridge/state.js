@@ -1,7 +1,9 @@
 import graphModule from '../../core/graph.js';
 import plannerModule from '../../core/planner.js';
+import visionModule from '../../plugins/vision/index.js';
 const { StateGraph } = graphModule;
 const { resolveIntent } = plannerModule;
+const { NullVisionProvider } = visionModule;
 
 /**
  * Same auto-promotion idea as core/recorder.js's SessionRecorder, but the
@@ -12,13 +14,22 @@ const { resolveIntent } = plannerModule;
  * forcing a shared base class would add more indirection than it saves.
  */
 class BridgeState {
-  constructor({ promotionThreshold = 2 } = {}) {
+  constructor({ promotionThreshold = 2, visionProvider = null } = {}) {
     this.graph = new StateGraph();
     this.lastUiMapByTab = new Map(); // tabId -> uiMap
     this.lastStateIdByTab = new Map(); // tabId -> stateId
     this.promotionThreshold = promotionThreshold;
     this.observations = new Map(); // semanticKey -> targetId -> Set(sourceIds)
     this.promoted = new Set();
+    this.visionProvider = visionProvider || new NullVisionProvider();
+  }
+
+  setVisionProvider(provider) {
+    this.visionProvider = provider || new NullVisionProvider();
+  }
+
+  getVisionStatus() {
+    return this.visionProvider?.getStatus?.() || { provider: 'null', ready: true, mode: 'pure-dom-ax' };
   }
 
   recordCapture(tabId, uiMap) {

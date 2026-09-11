@@ -1,16 +1,16 @@
 # Graph Report - Athena  (2026-09-11)
 
 ## Corpus Check
-- 61 files · ~21,771 words
+- 71 files · ~25,341 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 354 nodes · 468 edges · 30 communities (24 shown, 6 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 25 edges (avg confidence: 0.58)
+- 425 nodes · 547 edges · 37 communities (30 shown, 7 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 31 edges (avg confidence: 0.57)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0b368fba`
+- Built from commit: `3d05830d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -18,7 +18,7 @@
 - demo-recorder.js
 - core/index.js
 - tools/index.js
-- package.json
+- scripts
 - StateGraph
 - bridge/package.json
 - manifest.json
@@ -42,20 +42,23 @@
 - check-graph-freshness.js
 - brave-bridge.js
 - 4. Engineering Bottlenecks Solved During Development
-- vision/index.js
+- plugins/vision/index.js
 - server.js
+- Vision Providers
+- launch-browser.js
+- core/vision/surfaces.js
 
 ## God Nodes (most connected - your core abstractions)
 1. `StateGraph` - 11 edges
-2. `UI Map Agent — Implementation Spec` - 11 edges
-3. `SETUP.md — Running Athena as an MCP Server` - 10 edges
-4. `memory.md — UI Map Agent` - 10 edges
-5. `registerAllTools()` - 8 edges
-6. `registerInteractTools()` - 8 edges
-7. `domHash()` - 8 edges
-8. `MapStore` - 8 edges
-9. `elementFromNode()` - 8 edges
-10. `scripts` - 8 edges
+2. `scripts` - 11 edges
+3. `UI Map Agent — Implementation Spec` - 11 edges
+4. `VisionProvider` - 10 edges
+5. `SETUP.md — Running Athena as an MCP Server` - 10 edges
+6. `memory.md — UI Map Agent` - 10 edges
+7. `BridgeState` - 9 edges
+8. `registerAllTools()` - 8 edges
+9. `registerInteractTools()` - 8 edges
+10. `domHash()` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `main()` --indirect_call--> `domHash()`  [INFERRED]
@@ -72,7 +75,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (30 total, 6 thin omitted)
+## Communities (37 total, 7 thin omitted)
 
 ### Community 0 - "demo-recorder.js"
 Cohesion: 0.10
@@ -94,9 +97,9 @@ Nodes (22): captureMap(), {
 Cohesion: 0.17
 Nodes (11): registerActionTools(), registerCaptureTools(), registerGraphTools(), registerAllTools(), registerIntentTools(), registerIdleTool(), registerInteractTools(), registerKeyboardTools() (+3 more)
 
-### Community 3 - "package.json"
-Cohesion: 0.11
-Nodes (18): jsdom, author, dependencies, jsdom, description, keywords, license, main (+10 more)
+### Community 3 - "scripts"
+Cohesion: 0.09
+Nodes (21): jsdom, author, dependencies, jsdom, description, keywords, license, main (+13 more)
 
 ### Community 5 - "bridge/package.json"
 Cohesion: 0.12
@@ -112,7 +115,7 @@ Nodes (10): captureUiMap(), executeAction(), findByDomPath(), INTERACTABLE_TAGS,
 
 ### Community 8 - "download-vision-model.js"
 Cohesion: 0.40
-Nodes (3): pullResult, { spawnSync }, whichResult
+Nodes (3): checkResult, pullResult, { spawnSync }
 
 ### Community 9 - ".resolve"
 Cohesion: 0.29
@@ -139,8 +142,8 @@ Cohesion: 0.18
 Nodes (10): Done: auto-recording transitions (lib/recorder.js), Done: full repo restructure + real extension + real MCP bridge, Done: made the extension browser-independent (dropped chrome.debugger/CDP), Fix: persistent cross-page elements (e.g. nav bar buttons), Known risks, memory.md — UI Map Agent, Next steps, Project (+2 more)
 
 ### Community 18 - "Athena"
-Cohesion: 0.20
-Nodes (9): 1. Run the core demos (no browser needed), 2. Run the bridge (MCP server + WebSocket), 3. Load the extension, 4. Verify the whole pipeline without a real browser, Architecture, Athena, Known gaps (see CHECKLIST.md), MCP tools exposed (+1 more)
+Cohesion: 0.15
+Nodes (12): 1. Run the Test Suite & Demos (No Browser Needed), 2. Launch Any Browser with Remote Debugging (Cross-Platform), 3. Connect Athena MCP to Your Live Browser, 🏛 Architecture, Athena, ⚡ Core Philosophy: 100% Platform Independent & Zero GPU by Default, Enabling Local Vision (Optional), 💻 Environment Variables (+4 more)
 
 ### Community 19 - "1. Graphify Mandatory Graph-First Policy"
 Cohesion: 0.50
@@ -166,33 +169,41 @@ Nodes (8): connect(), contentScriptSource, fs, getTabConnection(), getTabs(), ha
 Cohesion: 0.11
 Nodes (17): 1. Executive Summary & Benchmark Matrix, 1. Pure Vision / "Computer Use" (Anthropic, SeeClick, CogAgent, Skyvern), 2. Landscape Analysis: Existing Solutions & Why They Fall Short, 2. Pure DOM / Accessibility-Tree Parsers (Stagehand, Chrome DevTools MCP, Playwright AI), 3. Hybrid Cloud Agents (Browser-Use), 3. Our Stand: The Bimodal Tiered Architecture, 4. Engineering Bottlenecks Solved During Development, 5. Live Test Validation Log (EduRAG-SIH Application) (+9 more)
 
-### Community 28 - "vision/index.js"
-Cohesion: 0.16
-Nodes (13): createGeminiVisionClassifier(), { createGeminiVisionClassifier }, { createLocalVisionClassifier }, { findOpaqueSurfaces, pathOf }, { resolveViaVision }, createLocalVisionClassifier(), resolveViaVision(), findOpaqueSurfaces() (+5 more)
+### Community 28 - "plugins/vision/index.js"
+Cohesion: 0.05
+Nodes (25): { captureMap, domHash, findOpaqueSurfaces, resolveViaVision, resolveIntent, createLocalVisionClassifier, createGeminiVisionClassifier, NullVisionProvider }, { JSDOM }, main(), mockVisionClassifier(), createGeminiVisionClassifier(), createLocalVisionClassifier(), { CustomVisionProvider }, { findOpaqueSurfaces, pathOf } (+17 more)
 
 ### Community 29 - "server.js"
-Cohesion: 0.17
-Nodes (7): createExtensionBridge(), freePort(), bridge, server, state, transport, BridgeState
+Cohesion: 0.14
+Nodes (8): createExtensionBridge(), freePort(), bridge, server, state, transport, WS_PORT, BridgeState
+
+### Community 30 - "Vision Providers"
+Cohesion: 0.22
+Nodes (8): 1. `NullVisionProvider` (Default), 2. `OllamaVisionProvider` (Local GPU), 3. `GeminiVisionProvider` (Cloud Multimodal API), 4. `CustomVisionProvider`, Architecture: Core vs. Vision Plugin, Athena Pluggable Vision System, Programmatic Usage, Vision Providers
+
+### Community 31 - "launch-browser.js"
+Cohesion: 0.29
+Nodes (5): args, browser, fs, path, { spawn }
 
 ## Knowledge Gaps
-- **147 isolated node(s):** `server`, `PAGES`, `tabState`, `name`, `version` (+142 more)
+- **172 isolated node(s):** `server`, `PAGES`, `tabState`, `name`, `version` (+167 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `{ captureMap }` connect `demo-recorder.js` to `core/index.js`, `vision/index.js`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
-- **Why does `{ domHash }` connect `demo-recorder.js` to `core/index.js`, `vision/index.js`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+- **Why does `BridgeState` connect `server.js` to `.resolve`?**
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
 - **Why does `StateGraph` connect `StateGraph` to `core/index.js`, `server.js`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **What connects `server`, `PAGES`, `tabState` to the rest of the system?**
-  _147 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _172 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `demo-recorder.js` be split into smaller, more focused modules?**
   _Cohesion score 0.10344827586206896 - nodes in this community are weakly interconnected._
 - **Should `core/index.js` be split into smaller, more focused modules?**
   _Cohesion score 0.14583333333333334 - nodes in this community are weakly interconnected._
-- **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
+- **Should `scripts` be split into smaller, more focused modules?**
+  _Cohesion score 0.09090909090909091 - nodes in this community are weakly interconnected._
+- **Should `bridge/package.json` be split into smaller, more focused modules?**
+  _Cohesion score 0.125 - nodes in this community are weakly interconnected._

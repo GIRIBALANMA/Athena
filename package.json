@@ -10,7 +10,10 @@
     "demo:persistent": "node demos/demo-persistent.js",
     "demo:recorder": "node demos/demo-recorder.js",
     "demo:vision": "node demos/demo-vision.js",
-    "model:download": "node scripts/download-vision-model.js"
+    "model:download": "node scripts/download-vision-model.js",
+    "browser": "node scripts/launch-browser.js",
+    "bridge": "node adapters/bridge/server.js",
+    "bridge:brave": "node scripts/brave-bridge.js"
   },
   "keywords": [],
   "author": "",

@@ -64,4 +64,17 @@ export function registerIntentTools(server, { bridge, state }) {
       };
     }
   );
+
+  server.registerTool(
+    'get_vision_status',
+    {
+      title: 'Get Athena Vision status',
+      description: 'Returns the active Vision provider status (e.g. Pure DOM/AX mode vs Local GPU vs Cloud API).',
+      inputSchema: {}
+    },
+    async () => {
+      const status = state.getVisionStatus();
+      return { content: [{ type: 'text', text: JSON.stringify(status, null, 2) }] };
+    }
+  );
 }
