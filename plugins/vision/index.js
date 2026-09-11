@@ -30,7 +30,7 @@ async function createVisionPlugin(options = {}) {
   const providerType = (
     options.provider ||
     process.env.ATHENA_VISION_PROVIDER ||
-    (process.env.ATHENA_VISION_ENABLED === 'true' ? 'auto' : 'null')
+    (process.env.ATHENA_VISION_ENABLED === 'false' ? 'null' : 'auto')
   );
 
   if (typeof providerType === 'function') {

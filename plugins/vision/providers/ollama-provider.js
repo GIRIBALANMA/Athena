@@ -26,7 +26,9 @@ class OllamaVisionProvider extends VisionProvider {
   async isAvailable() {
     if (this._verified !== null) return this._verified;
     try {
-      const res = await fetch(`${this.host}/api/tags`);
+      const res = await fetch(`${this.host}/api/tags`, {
+        signal: AbortSignal.timeout ? AbortSignal.timeout(1500) : undefined
+      });
       if (!res.ok) {
         this._verified = false;
         return false;
