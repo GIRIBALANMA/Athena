@@ -13,7 +13,7 @@ function connect() {
     socket = new WebSocket(BRIDGE_URL);
 
     socket.addEventListener('open', () => {
-      logToServer('[ui-map-agent] connected to bridge');
+      logToServer('[Athena] connected to bridge');
     });
 
     socket.addEventListener('message', async (event) => {

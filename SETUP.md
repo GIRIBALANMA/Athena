@@ -1,4 +1,4 @@
-# SETUP.md — Running ui-map-agent as an MCP Server
+# SETUP.md — Running Athena as an MCP Server
 
 This walks through getting the bridge running as a real MCP server, the
 extension talking to it, and an MCP client (Claude Desktop, or any other
@@ -39,7 +39,7 @@ node server.js
 
 Expected output (on stderr):
 ```
-[ui-map-agent bridge] MCP server on stdio, extension WebSocket on ws://localhost:8787
+[Athena bridge] MCP server on stdio, extension WebSocket on ws://localhost:8787
 ```
 
 Leave it running, or `Ctrl+C` and continue — you'll start it properly via
@@ -73,7 +73,7 @@ Either way, the background script tries to connect to
 `ws://localhost:8787` immediately. If the bridge (step 3) is running,
 you'll see:
 ```
-[ui-map-agent] connected to bridge at ws://localhost:8787
+[Athena] connected to bridge at ws://localhost:8787
 ```
 If not, it retries every 2 seconds — start the bridge and it picks up the
 connection on the next retry, no reload needed.
@@ -109,9 +109,9 @@ Add:
 ```json
 {
   "mcpServers": {
-    "ui-map-agent": {
+    "Athena": {
       "command": "node",
-      "args": ["/absolute/path/to/Web2Map/adapters/bridge/server.js"]
+      "args": ["/absolute/path/to/Athena/adapters/bridge/server.js"]
     }
   }
 }
@@ -129,14 +129,14 @@ Create or edit `/home/gb/.gemini/antigravity-ide/mcp_config.json`:
 ```json
 {
   "mcpServers": {
-    "ui-map-agent": {
+    "Athena": {
       "command": "node",
-      "args": ["/media/gb/projects/Web2Map/adapters/bridge/server.js"]
+      "args": ["/home/gb/Athena/adapters/bridge/server.js"]
     }
   }
 }
 ```
-Whenever Antigravity starts up, it automatically launches the `ui-map-agent` bridge server and connects all 5 MCP tools (`list_tabs`, `capture_ui_map`, `resolve_intent`, `execute_action`, `find_path`).
+Whenever Antigravity starts up, it automatically launches the `Athena` bridge server and connects all 5 MCP tools (`list_tabs`, `capture_ui_map`, `resolve_intent`, `execute_action`, `find_path`).
 
 
 ### Option C: Verify without any real client first

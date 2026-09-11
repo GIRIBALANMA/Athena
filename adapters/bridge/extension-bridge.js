@@ -11,7 +11,7 @@ function freePort(port) {
     if (stdout) {
       const pids = stdout.split('\n').map(p => parseInt(p.trim(), 10)).filter(p => !isNaN(p) && p !== process.pid);
       if (pids.length > 0) {
-        console.warn(`[ui-map-agent bridge] Port ${port} is in use by PID(s): ${pids.join(', ')}. Terminating old process...`);
+        console.warn(`[Athena bridge] Port ${port} is in use by PID(s): ${pids.join(', ')}. Terminating old process...`);
         for (const pid of pids) {
           try {
             process.kill(pid, 'SIGKILL');
@@ -39,7 +39,7 @@ function createExtensionBridge(port = 8787) {
   const wss = new WebSocketServer({ port, host: '127.0.0.1' });
   
   wss.on('error', (err) => {
-    console.error(`[ui-map-agent bridge] WebSocketServer error:`, err);
+    console.error(`[Athena bridge] WebSocketServer error:`, err);
   });
 
   let activeSocket = null;

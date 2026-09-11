@@ -1,8 +1,8 @@
 {
   "adapters/bridge/extension-bridge.js": {
-    "mtime": 1783829701.8641639,
-    "ast_hash": "bca6b6ab00a363e4f0b039ca2af66058",
-    "semantic_hash": "bca6b6ab00a363e4f0b039ca2af66058"
+    "mtime": 1789028660.0322838,
+    "ast_hash": "a90bd33328a802fec8a30c56a3eb3e2f",
+    "semantic_hash": ""
   },
   "adapters/bridge/inspect_page.js": {
     "mtime": 1785432305.0990858,
@@ -25,9 +25,9 @@
     "semantic_hash": "bff3412d7b62cb7ae7852c455649b6d3"
   },
   "adapters/bridge/server.js": {
-    "mtime": 1789016685.3580012,
-    "ast_hash": "c1c9ab72b1e41a6c8789ae6507a0171c",
-    "semantic_hash": "c1c9ab72b1e41a6c8789ae6507a0171c"
+    "mtime": 1789028649.1802616,
+    "ast_hash": "7e7e6bd9fde3fc845f189ba45e171f58",
+    "semantic_hash": ""
   },
   "adapters/bridge/state.js": {
     "mtime": 1783696403.0,
@@ -80,8 +80,8 @@
     "semantic_hash": "5fd0e184b04cb08387f302db6b80cd29"
   },
   "adapters/extension/background.js": {
-    "mtime": 1789019399.2531235,
-    "ast_hash": "8ee089fd60ac5765a78d0a1d81c9cd4f",
+    "mtime": 1789028679.0493226,
+    "ast_hash": "9ee303e8ef9856a93f19debae84c9bb4",
     "semantic_hash": ""
   },
   "adapters/extension/content-script.js": {
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "adapters/extension/manifest.json": {
-    "mtime": 1783696403.0,
-    "ast_hash": "2879b6b43e7ae2387a0c63871a4738b1",
-    "semantic_hash": "2879b6b43e7ae2387a0c63871a4738b1"
+    "mtime": 1789028668.9243019,
+    "ast_hash": "e2e23515a0c6948b39d975b9b0714b91",
+    "semantic_hash": ""
   },
   "core/capture.js": {
     "mtime": 1789016203.183395,
@@ -135,8 +135,8 @@
     "semantic_hash": "8fdeb8aeff48062472e1e09b86c32d30"
   },
   "core/vision.js": {
-    "mtime": 1789023119.9224458,
-    "ast_hash": "2a8fa2217a90350d8aa93cdc91d84daf",
+    "mtime": 1789099590.633111,
+    "ast_hash": "07b5d8a9a80794c7b652d6979335fe9b",
     "semantic_hash": ""
   },
   "core/watcher.js": {
@@ -160,8 +160,8 @@
     "semantic_hash": "07af5ac9134d02c60f94f715aee313d7"
   },
   "demos/demo-vision.js": {
-    "mtime": 1789023138.9124908,
-    "ast_hash": "54f015d712ffdfa36279c7b6ec746953",
+    "mtime": 1789099067.7039695,
+    "ast_hash": "a5e2b60e4d07cfc8f90f4123d0ca62ca",
     "semantic_hash": ""
   },
   "demos/demo.js": {
@@ -170,13 +170,13 @@
     "semantic_hash": "9e9a12a1d536830c6ef04789b7156914"
   },
   "index.js": {
-    "mtime": 1789016328.5165524,
-    "ast_hash": "73ff3e78f6f2e15e024f3fd2af911c6c",
-    "semantic_hash": "73ff3e78f6f2e15e024f3fd2af911c6c"
+    "mtime": 1789028701.748369,
+    "ast_hash": "7f66de86b2269d9f64e98927b9bafa90",
+    "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1789021303.2392747,
-    "ast_hash": "6a70d1fc688119447ee1e5dc55ac6573",
+    "mtime": 1789028685.103335,
+    "ast_hash": "0ec181ccafafc9e4909c6aad51481150",
     "semantic_hash": ""
   },
   "adapters/bridge/tools/interact.js": {
@@ -185,8 +185,8 @@
     "semantic_hash": ""
   },
   ".agents/AGENTS.md": {
-    "mtime": 1784560447.1581836,
-    "ast_hash": "14482eb812163286727c6c9e3b4ffc1b",
+    "mtime": 1789028718.8794017,
+    "ast_hash": "a9b47025fc73d463c553b271171f7a68",
     "semantic_hash": ""
   },
   ".agents/rules/graphify.md": {
@@ -215,13 +215,13 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1789016626.1809268,
-    "ast_hash": "ed799be943fea89971d2da58842a66cf",
+    "mtime": 1789028748.4484522,
+    "ast_hash": "49fdf85cd36590aa664edc405dcf63d3",
     "semantic_hash": ""
   },
   "SETUP.md": {
-    "mtime": 1784559759.5919406,
-    "ast_hash": "19531e36fe043c0d2894bdc5b44da80b",
+    "mtime": 1789028779.4515054,
+    "ast_hash": "01270e5378dc06c8801f8f0cb8edb2b4",
     "semantic_hash": ""
   },
   "memory.md": {
@@ -240,8 +240,18 @@
     "semantic_hash": ""
   },
   "scripts/download-vision-model.js": {
-    "mtime": 1789023105.0154102,
-    "ast_hash": "b2b76c56a63db7ee9549be5845d3fc11",
+    "mtime": 1789028712.0083897,
+    "ast_hash": "c69a7e148b39be6a05e063d3454bf02a",
+    "semantic_hash": ""
+  },
+  "scripts/brave-bridge.js": {
+    "mtime": 1789099785.9932976,
+    "ast_hash": "3e17fa85597678d1dbadfc42d4022dec",
+    "semantic_hash": ""
+  },
+  "BENCHMARK.md": {
+    "mtime": 1789100707.4076335,
+    "ast_hash": "0d70fb77a2a804b8229e960033abff2b",
     "semantic_hash": ""
   }
 }

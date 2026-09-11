@@ -135,8 +135,8 @@
     "semantic_hash": "8fdeb8aeff48062472e1e09b86c32d30"
   },
   "core/vision.js": {
-    "mtime": 1789021230.5354373,
-    "ast_hash": "3f87ffd9ae672169e3f6bf1dc1ed22a0",
+    "mtime": 1789023119.9224458,
+    "ast_hash": "2a8fa2217a90350d8aa93cdc91d84daf",
     "semantic_hash": ""
   },
   "core/watcher.js": {
@@ -160,8 +160,8 @@
     "semantic_hash": "07af5ac9134d02c60f94f715aee313d7"
   },
   "demos/demo-vision.js": {
-    "mtime": 1789021267.7148428,
-    "ast_hash": "467810f5d6e3ce0d73bed48d39ec8d66",
+    "mtime": 1789023138.9124908,
+    "ast_hash": "54f015d712ffdfa36279c7b6ec746953",
     "semantic_hash": ""
   },
   "demos/demo.js": {
@@ -240,8 +240,8 @@
     "semantic_hash": ""
   },
   "scripts/download-vision-model.js": {
-    "mtime": 1789021278.660668,
-    "ast_hash": "4e2d4433927b88cb0a24833b697c5858",
+    "mtime": 1789023105.0154102,
+    "ast_hash": "b2b76c56a63db7ee9549be5845d3fc11",
     "semantic_hash": ""
   }
 }

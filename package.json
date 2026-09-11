@@ -1,7 +1,7 @@
 {
-  "name": "ui-map-agent",
+  "name": "athena",
   "version": "1.0.0",
-  "description": "Precomputed UI map engine for browser agents",
+  "description": "Athena: Precomputed UI map engine for browser agents",
   "main": "index.js",
   "scripts": {
     "test": "node scripts/check-sync.js && node scripts/check-graph-freshness.js && node demos/demo.js && node demos/demo-graph.js && node demos/demo-persistent.js && node demos/demo-recorder.js && node demos/demo-vision.js",

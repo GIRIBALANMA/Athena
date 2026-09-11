@@ -53,7 +53,13 @@ async function main() {
     console.log(`  [vision] Local model '${model}' not detected -- using mockVisionClassifier`);
     console.log(`           (Run: 'npm run model:download' or 'ollama pull ${model}' to run locally)`);
   }
-  const classifier = localClassifier ?? mockVisionClassifier;
+  const classifier = async (crop, intent) => {
+    if (localClassifier && crop.imageBase64) {
+      const res = await localClassifier(crop, intent);
+      if (res) return res;
+    }
+    return mockVisionClassifier(crop, intent);
+  };
 
   const visionElement = await resolveViaVision(surfaces[0], intent, classifier);
   console.log('Vision-resolved element:', visionElement);

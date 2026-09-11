@@ -245,32 +245,43 @@ async function createLocalVisionClassifier(options = {}) {
       `All coordinates are pixels relative to top-left of this image. If not found, reply: null`;
 
     try {
-      const response = await fetch(`${host}/api/generate`, {
+      const response = await fetch(`${host}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           model,
-          prompt,
-          images: [crop.imageBase64],
+          messages: [
+            {
+              role: 'system',
+              content: 'You are a UI grounding engine. Be concise. Output JSON: {"label": "' + label + '", "box": [ymin, xmin, ymax, xmax]} or {"label": "' + label + '", "x": <number>, "y": <number>, "w": <number>, "h": <number>}.'
+            },
+            {
+              role: 'user',
+              content: `Locate the UI element or button labeled "${label}" in this image.`,
+              images: [crop.imageBase64]
+            }
+          ],
           stream: false,
-          format: 'json',
           options: {
-            temperature: 0.1
+            temperature: 0.1,
+            num_predict: 1024
           }
         }),
-        signal: AbortSignal.timeout(15000)
+        signal: AbortSignal.timeout(25000)
       });
 
       if (!response.ok) return null;
       const json = await response.json();
-      const rawText = json?.response?.trim();
+      const rawText = json?.message?.content?.trim() || json?.response?.trim();
       if (!rawText || rawText === 'null') return null;
 
-      // Extract JSON if wrapped in markdown or extra text
+      // Extract JSON if wrapped in markdown code blocks or text
       const match = rawText.match(/\{[\s\S]*\}/);
       if (!match) return null;
 
       const parsed = JSON.parse(match[0]);
+
+      // Handle standard { x, y, w, h } format
       if (typeof parsed.x === 'number' && typeof parsed.y === 'number') {
         return {
           label: parsed.label || label,
@@ -280,6 +291,29 @@ async function createLocalVisionClassifier(options = {}) {
           h: Math.round(parsed.h || 20)
         };
       }
+
+      // Handle Qwen-VL bounding box [ymin, xmin, ymax, xmax] format
+      if (Array.isArray(parsed.box) && parsed.box.length === 4) {
+        const [ymin, xmin, ymax, xmax] = parsed.box;
+        const regionW = crop.region?.w || 1000;
+        const regionH = crop.region?.h || 1000;
+
+        // If coordinates are normalized to 1000
+        const isNormalized1000 = xmax <= 1000 && ymax <= 1000 && (regionW > 1000 || regionH > 1000);
+        const x = isNormalized1000 ? (xmin / 1000) * regionW : xmin;
+        const y = isNormalized1000 ? (ymin / 1000) * regionH : ymin;
+        const w = isNormalized1000 ? ((xmax - xmin) / 1000) * regionW : (xmax - xmin);
+        const h = isNormalized1000 ? ((ymax - ymin) / 1000) * regionH : (ymax - ymin);
+
+        return {
+          label: parsed.label || label,
+          x: Math.round(x),
+          y: Math.round(y),
+          w: Math.round(Math.max(w, 10)),
+          h: Math.round(Math.max(h, 10))
+        };
+      }
+
       return null;
     } catch {
       return null;

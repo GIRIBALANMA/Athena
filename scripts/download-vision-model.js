@@ -17,7 +17,7 @@ const { spawnSync } = require('child_process');
 const model = process.argv[2] || process.env.LOCAL_VISION_MODEL || 'qwen3-vl:2b';
 
 console.log(`\n======================================================`);
-console.log(` Web2Map Local Vision Model Downloader`);
+console.log(` Athena Local Vision Model Downloader`);
 console.log(`======================================================`);
 console.log(`Target model: ${model}`);
 console.log(`Destination:  Local filesystem (Ollama model storage)\n`);

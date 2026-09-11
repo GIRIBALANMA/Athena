@@ -1,4 +1,4 @@
-# ui-map-agent
+# Athena
 
 Precomputed UI map for browser agents. Instead of an agent screenshotting +
 vision-guessing its way around a page on every step, this captures a map of

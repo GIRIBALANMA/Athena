@@ -391,8 +391,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate",
-      "community": 4,
-      "community_name": "StateGraph",
+      "community": 9,
+      "community_name": "BridgeState",
       "norm_label": "bridgestate"
     },
     {
@@ -403,8 +403,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate_constructor",
-      "community": 4,
-      "community_name": "StateGraph",
+      "community": 9,
+      "community_name": "BridgeState",
       "norm_label": ".constructor()"
     },
     {
@@ -415,8 +415,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate_recordcapture",
-      "community": 4,
-      "community_name": "StateGraph",
+      "community": 9,
+      "community_name": "BridgeState",
       "norm_label": ".recordcapture()"
     },
     {
@@ -428,7 +428,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate_resolve",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": ".resolve()"
     },
     {
@@ -439,8 +439,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate_recordtransition",
-      "community": 4,
-      "community_name": "StateGraph",
+      "community": 9,
+      "community_name": "BridgeState",
       "norm_label": ".recordtransition()"
     },
     {
@@ -451,8 +451,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate_trackforpromotion",
-      "community": 4,
-      "community_name": "StateGraph",
+      "community": 9,
+      "community_name": "BridgeState",
       "norm_label": "._trackforpromotion()"
     },
     {
@@ -498,7 +498,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_real",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "test-real.js"
     },
     {
@@ -510,7 +510,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_real_text",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "text()"
     },
     {
@@ -522,7 +522,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_real_reloadtab",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "reloadtab()"
     },
     {
@@ -534,7 +534,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_real_main",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "main()"
     },
     {
@@ -545,7 +545,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_stress",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "test-stress.js"
     },
     {
@@ -557,7 +557,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_stress_text",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "text()"
     },
     {
@@ -569,7 +569,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_stress_reloadtab",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "reloadtab()"
     },
     {
@@ -581,7 +581,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_stress_main",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "main()"
     },
     {
@@ -1223,8 +1223,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_capture_capturemap",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "capturemap()"
     },
     {
@@ -1626,8 +1626,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_planner",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "planner.js"
     },
     {
@@ -1639,7 +1639,7 @@
       "_origin": "ast",
       "id": "core_planner_resolveintent",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "resolveintent()"
     },
     {
@@ -1650,8 +1650,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_planner_execute",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "execute()"
     },
     {
@@ -1662,8 +1662,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_planner_findbydompath",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "findbydompath()"
     },
     {
@@ -1673,8 +1673,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_recorder",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "recorder.js"
     },
     {
@@ -1684,8 +1684,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_recorder_capturemap",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "{ capturemap }"
     },
     {
@@ -1695,8 +1695,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "core_recorder_execute",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "{ execute }"
     },
     {
@@ -1708,8 +1708,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "sessionrecorder"
     },
     {
@@ -1720,8 +1720,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder_constructor",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": ".constructor()"
     },
     {
@@ -1732,8 +1732,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder_capturecurrent",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": ".capturecurrent()"
     },
     {
@@ -1744,8 +1744,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder_recordaction",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": ".recordaction()"
     },
     {
@@ -1756,8 +1756,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder_trackforpromotion",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "._trackforpromotion()"
     },
     {
@@ -2467,6 +2467,109 @@
       "norm_label": "jsdom"
     },
     {
+      "label": "brave-bridge.js",
+      "file_type": "code",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "scripts_brave_bridge",
+      "community": 26,
+      "community_name": "brave-bridge.js",
+      "norm_label": "brave-bridge.js"
+    },
+    {
+      "label": "fs",
+      "file_type": "code",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L9",
+      "_origin": "ast",
+      "id": "scripts_brave_bridge_fs",
+      "community": 26,
+      "community_name": "brave-bridge.js",
+      "norm_label": "fs"
+    },
+    {
+      "label": "path",
+      "file_type": "code",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L10",
+      "_origin": "ast",
+      "id": "scripts_brave_bridge_path",
+      "community": 26,
+      "community_name": "brave-bridge.js",
+      "norm_label": "path"
+    },
+    {
+      "label": "contentScriptSource",
+      "file_type": "code",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L14",
+      "_origin": "ast",
+      "id": "scripts_brave_bridge_contentscriptsource",
+      "community": 26,
+      "community_name": "brave-bridge.js",
+      "norm_label": "contentscriptsource"
+    },
+    {
+      "label": "tabWsCache",
+      "file_type": "code",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L20",
+      "_origin": "ast",
+      "id": "scripts_brave_bridge_tabwscache",
+      "community": 26,
+      "community_name": "brave-bridge.js",
+      "norm_label": "tabwscache"
+    },
+    {
+      "label": "getTabs()",
+      "file_type": "code",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L22",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "scripts_brave_bridge_gettabs",
+      "community": 26,
+      "community_name": "brave-bridge.js",
+      "norm_label": "gettabs()"
+    },
+    {
+      "label": "getTabConnection()",
+      "file_type": "code",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L36",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "scripts_brave_bridge_gettabconnection",
+      "community": 26,
+      "community_name": "brave-bridge.js",
+      "norm_label": "gettabconnection()"
+    },
+    {
+      "label": "handle()",
+      "file_type": "code",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L81",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "scripts_brave_bridge_handle",
+      "community": 26,
+      "community_name": "brave-bridge.js",
+      "norm_label": "handle()"
+    },
+    {
+      "label": "connect()",
+      "file_type": "code",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L164",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "scripts_brave_bridge_connect",
+      "community": 26,
+      "community_name": "brave-bridge.js",
+      "norm_label": "connect()"
+    },
+    {
       "label": "check-graph-freshness.js",
       "file_type": "code",
       "source_file": "scripts/check-graph-freshness.js",
@@ -2924,6 +3027,204 @@
       "norm_label": "mandatory rules (zero exceptions):"
     },
     {
+      "label": "BENCHMARK.md",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "benchmark",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "benchmark.md"
+    },
+    {
+      "label": "Athena & Qwen3-VL: Engineering Benchmark & Architectural Post-Mortem",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "benchmark_athena_qwen3_vl_engineering_benchmark_architectural_post_mortem",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "athena & qwen3-vl: engineering benchmark & architectural post-mortem"
+    },
+    {
+      "label": "1. Executive Summary & Benchmark Matrix",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L7",
+      "_origin": "ast",
+      "id": "benchmark_1_executive_summary_benchmark_matrix",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "1. executive summary & benchmark matrix"
+    },
+    {
+      "label": "2. Landscape Analysis: Existing Solutions & Why They Fall Short",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L23",
+      "_origin": "ast",
+      "id": "benchmark_2_landscape_analysis_existing_solutions_why_they_fall_short",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "2. landscape analysis: existing solutions & why they fall short"
+    },
+    {
+      "label": "1. Pure Vision / \"Computer Use\" (Anthropic, SeeClick, CogAgent, Skyvern)",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L54",
+      "_origin": "ast",
+      "id": "benchmark_1_pure_vision_computer_use_anthropic_seeclick_cogagent_skyvern",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "1. pure vision / \"computer use\" (anthropic, seeclick, cogagent, skyvern)"
+    },
+    {
+      "label": "2. Pure DOM / Accessibility-Tree Parsers (Stagehand, Chrome DevTools MCP, Playwright AI)",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L61",
+      "_origin": "ast",
+      "id": "benchmark_2_pure_dom_accessibility_tree_parsers_stagehand_chrome_devtools_mcp_playwright_ai",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "2. pure dom / accessibility-tree parsers (stagehand, chrome devtools mcp, playwright ai)"
+    },
+    {
+      "label": "3. Hybrid Cloud Agents (Browser-Use)",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L67",
+      "_origin": "ast",
+      "id": "benchmark_3_hybrid_cloud_agents_browser_use",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "3. hybrid cloud agents (browser-use)"
+    },
+    {
+      "label": "3. Our Stand: The Bimodal Tiered Architecture",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L75",
+      "_origin": "ast",
+      "id": "benchmark_3_our_stand_the_bimodal_tiered_architecture",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "3. our stand: the bimodal tiered architecture"
+    },
+    {
+      "label": "Tier 1: Zero-Screenshot Fast Path (90%+ of Interactions)",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L79",
+      "_origin": "ast",
+      "id": "benchmark_tier_1_zero_screenshot_fast_path_90_of_interactions",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "tier 1: zero-screenshot fast path (90%+ of interactions)"
+    },
+    {
+      "label": "Tier 2: Scoped Local Vision Fallback (`qwen3-vl:2b`)",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L85",
+      "_origin": "ast",
+      "id": "benchmark_tier_2_scoped_local_vision_fallback_qwen3_vl_2b",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "tier 2: scoped local vision fallback (`qwen3-vl:2b`)"
+    },
+    {
+      "label": "Tier 3: Persistent Semantic Graph (`StateGraph`)",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L93",
+      "_origin": "ast",
+      "id": "benchmark_tier_3_persistent_semantic_graph_stategraph",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "tier 3: persistent semantic graph (`stategraph`)"
+    },
+    {
+      "label": "4. Engineering Bottlenecks Solved During Development",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L100",
+      "_origin": "ast",
+      "id": "benchmark_4_engineering_bottlenecks_solved_during_development",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "4. engineering bottlenecks solved during development"
+    },
+    {
+      "label": "Problem 1: Token Bloat & Context Window Compaction",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L102",
+      "_origin": "ast",
+      "id": "benchmark_problem_1_token_bloat_context_window_compaction",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "problem 1: token bloat & context window compaction"
+    },
+    {
+      "label": "Problem 2: Selector Fragility in Tailwind / React Applications",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L106",
+      "_origin": "ast",
+      "id": "benchmark_problem_2_selector_fragility_in_tailwind_react_applications",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "problem 2: selector fragility in tailwind / react applications"
+    },
+    {
+      "label": "Problem 3: 4 GB VRAM GPU Constraint",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L110",
+      "_origin": "ast",
+      "id": "benchmark_problem_3_4_gb_vram_gpu_constraint",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "problem 3: 4 gb vram gpu constraint"
+    },
+    {
+      "label": "Problem 4: Reasoning Model Token Exhaustion & Silent Nulls",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L114",
+      "_origin": "ast",
+      "id": "benchmark_problem_4_reasoning_model_token_exhaustion_silent_nulls",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "problem 4: reasoning model token exhaustion & silent nulls"
+    },
+    {
+      "label": "Problem 5: Browser Extension Setup Friction",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L121",
+      "_origin": "ast",
+      "id": "benchmark_problem_5_browser_extension_setup_friction",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "problem 5: browser extension setup friction"
+    },
+    {
+      "label": "5. Live Test Validation Log (EduRAG-SIH Application)",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L129",
+      "_origin": "ast",
+      "id": "benchmark_5_live_test_validation_log_edurag_sih_application",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "5. live test validation log (edurag-sih application)"
+    },
+    {
       "label": "CHECKLIST.md",
       "file_type": "document",
       "source_file": "CHECKLIST.md",
@@ -3129,19 +3430,19 @@
       "_origin": "ast",
       "id": "readme",
       "community": 18,
-      "community_name": "Quickstart",
+      "community_name": "Athena",
       "norm_label": "readme.md"
     },
     {
-      "label": "ui-map-agent",
+      "label": "Athena",
       "file_type": "document",
       "source_file": "README.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "readme_ui_map_agent",
+      "id": "readme_athena",
       "community": 18,
-      "community_name": "Quickstart",
-      "norm_label": "ui-map-agent"
+      "community_name": "Athena",
+      "norm_label": "athena"
     },
     {
       "label": "Architecture",
@@ -3151,7 +3452,7 @@
       "_origin": "ast",
       "id": "readme_architecture",
       "community": 18,
-      "community_name": "Quickstart",
+      "community_name": "Athena",
       "norm_label": "architecture"
     },
     {
@@ -3162,7 +3463,7 @@
       "_origin": "ast",
       "id": "readme_quickstart",
       "community": 18,
-      "community_name": "Quickstart",
+      "community_name": "Athena",
       "norm_label": "quickstart"
     },
     {
@@ -3173,7 +3474,7 @@
       "_origin": "ast",
       "id": "readme_1_run_the_core_demos_no_browser_needed",
       "community": 18,
-      "community_name": "Quickstart",
+      "community_name": "Athena",
       "norm_label": "1. run the core demos (no browser needed)"
     },
     {
@@ -3184,7 +3485,7 @@
       "_origin": "ast",
       "id": "readme_2_run_the_bridge_mcp_server_websocket",
       "community": 18,
-      "community_name": "Quickstart",
+      "community_name": "Athena",
       "norm_label": "2. run the bridge (mcp server + websocket)"
     },
     {
@@ -3195,7 +3496,7 @@
       "_origin": "ast",
       "id": "readme_3_load_the_extension",
       "community": 18,
-      "community_name": "Quickstart",
+      "community_name": "Athena",
       "norm_label": "3. load the extension"
     },
     {
@@ -3206,7 +3507,7 @@
       "_origin": "ast",
       "id": "readme_4_verify_the_whole_pipeline_without_a_real_browser",
       "community": 18,
-      "community_name": "Quickstart",
+      "community_name": "Athena",
       "norm_label": "4. verify the whole pipeline without a real browser"
     },
     {
@@ -3217,7 +3518,7 @@
       "_origin": "ast",
       "id": "readme_mcp_tools_exposed",
       "community": 18,
-      "community_name": "Quickstart",
+      "community_name": "Athena",
       "norm_label": "mcp tools exposed"
     },
     {
@@ -3228,7 +3529,7 @@
       "_origin": "ast",
       "id": "readme_known_gaps_see_checklist_md",
       "community": 18,
-      "community_name": "Quickstart",
+      "community_name": "Athena",
       "norm_label": "known gaps (see checklist.md)"
     },
     {
@@ -3239,19 +3540,19 @@
       "_origin": "ast",
       "id": "setup",
       "community": 16,
-      "community_name": "SETUP.md \u2014 Running ui-map-agent as an MCP Server",
+      "community_name": "SETUP.md \u2014 Running Athena as an MCP Server",
       "norm_label": "setup.md"
     },
     {
-      "label": "SETUP.md \u2014 Running ui-map-agent as an MCP Server",
+      "label": "SETUP.md \u2014 Running Athena as an MCP Server",
       "file_type": "document",
       "source_file": "SETUP.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "setup_setup_md_running_ui_map_agent_as_an_mcp_server",
+      "id": "setup_setup_md_running_athena_as_an_mcp_server",
       "community": 16,
-      "community_name": "SETUP.md \u2014 Running ui-map-agent as an MCP Server",
-      "norm_label": "setup.md \u2014 running ui-map-agent as an mcp server"
+      "community_name": "SETUP.md \u2014 Running Athena as an MCP Server",
+      "norm_label": "setup.md \u2014 running athena as an mcp server"
     },
     {
       "label": "1. Prerequisites",
@@ -3261,7 +3562,7 @@
       "_origin": "ast",
       "id": "setup_1_prerequisites",
       "community": 16,
-      "community_name": "SETUP.md \u2014 Running ui-map-agent as an MCP Server",
+      "community_name": "SETUP.md \u2014 Running Athena as an MCP Server",
       "norm_label": "1. prerequisites"
     },
     {
@@ -3272,7 +3573,7 @@
       "_origin": "ast",
       "id": "setup_2_install_the_bridge",
       "community": 16,
-      "community_name": "SETUP.md \u2014 Running ui-map-agent as an MCP Server",
+      "community_name": "SETUP.md \u2014 Running Athena as an MCP Server",
       "norm_label": "2. install the bridge"
     },
     {
@@ -3283,7 +3584,7 @@
       "_origin": "ast",
       "id": "setup_3_sanity_check_the_bridge_on_its_own",
       "community": 16,
-      "community_name": "SETUP.md \u2014 Running ui-map-agent as an MCP Server",
+      "community_name": "SETUP.md \u2014 Running Athena as an MCP Server",
       "norm_label": "3. sanity-check the bridge on its own"
     },
     {
@@ -3294,7 +3595,7 @@
       "_origin": "ast",
       "id": "setup_4_load_the_extension_in_your_browser",
       "community": 16,
-      "community_name": "SETUP.md \u2014 Running ui-map-agent as an MCP Server",
+      "community_name": "SETUP.md \u2014 Running Athena as an MCP Server",
       "norm_label": "4. load the extension in your browser"
     },
     {
@@ -3305,7 +3606,7 @@
       "_origin": "ast",
       "id": "setup_5_no_special_permissions_to_grant",
       "community": 16,
-      "community_name": "SETUP.md \u2014 Running ui-map-agent as an MCP Server",
+      "community_name": "SETUP.md \u2014 Running Athena as an MCP Server",
       "norm_label": "5. no special permissions to grant"
     },
     {
@@ -3316,7 +3617,7 @@
       "_origin": "ast",
       "id": "setup_6_connect_an_mcp_client",
       "community": 16,
-      "community_name": "SETUP.md \u2014 Running ui-map-agent as an MCP Server",
+      "community_name": "SETUP.md \u2014 Running Athena as an MCP Server",
       "norm_label": "6. connect an mcp client"
     },
     {
@@ -3327,7 +3628,7 @@
       "_origin": "ast",
       "id": "setup_option_a_claude_desktop",
       "community": 16,
-      "community_name": "SETUP.md \u2014 Running ui-map-agent as an MCP Server",
+      "community_name": "SETUP.md \u2014 Running Athena as an MCP Server",
       "norm_label": "option a: claude desktop"
     },
     {
@@ -3338,7 +3639,7 @@
       "_origin": "ast",
       "id": "setup_option_b_antigravity_ide_automatic_on_launch",
       "community": 16,
-      "community_name": "SETUP.md \u2014 Running ui-map-agent as an MCP Server",
+      "community_name": "SETUP.md \u2014 Running Athena as an MCP Server",
       "norm_label": "option b: antigravity ide (automatic on launch)"
     },
     {
@@ -3349,7 +3650,7 @@
       "_origin": "ast",
       "id": "setup_option_c_verify_without_any_real_client_first",
       "community": 16,
-      "community_name": "SETUP.md \u2014 Running ui-map-agent as an MCP Server",
+      "community_name": "SETUP.md \u2014 Running Athena as an MCP Server",
       "norm_label": "option c: verify without any real client first"
     },
     {
@@ -3360,7 +3661,7 @@
       "_origin": "ast",
       "id": "setup_7_run_a_real_capture_end_to_end",
       "community": 16,
-      "community_name": "SETUP.md \u2014 Running ui-map-agent as an MCP Server",
+      "community_name": "SETUP.md \u2014 Running Athena as an MCP Server",
       "norm_label": "7. run a real capture, end to end"
     },
     {
@@ -3371,7 +3672,7 @@
       "_origin": "ast",
       "id": "setup_troubleshooting",
       "community": 16,
-      "community_name": "SETUP.md \u2014 Running ui-map-agent as an MCP Server",
+      "community_name": "SETUP.md \u2014 Running Athena as an MCP Server",
       "norm_label": "troubleshooting"
     },
     {
@@ -3382,7 +3683,7 @@
       "_origin": "ast",
       "id": "setup_what_s_still_manual_see_checklist_md",
       "community": 16,
-      "community_name": "SETUP.md \u2014 Running ui-map-agent as an MCP Server",
+      "community_name": "SETUP.md \u2014 Running Athena as an MCP Server",
       "norm_label": "what's still manual (see checklist.md)"
     },
     {
@@ -6647,7 +6948,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "core/vision.js",
-      "source_location": "L294",
+      "source_location": "L328",
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
@@ -6659,7 +6960,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "core/vision.js",
-      "source_location": "L293",
+      "source_location": "L327",
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
@@ -6671,7 +6972,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "core/vision.js",
-      "source_location": "L291",
+      "source_location": "L325",
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
@@ -6694,7 +6995,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "core/vision.js",
-      "source_location": "L292",
+      "source_location": "L326",
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
@@ -7035,6 +7336,18 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "demos/demo-vision.js",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "demos_demo_vision_main",
+      "target": "demos_demo_vision_mockvisionclassifier",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "demos/demo.js",
@@ -7276,6 +7589,130 @@
       "_origin": "ast",
       "source": "package_dependencies_jsdom",
       "target": "jsdom",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L164",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_brave_bridge",
+      "target": "scripts_brave_bridge_connect",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_brave_bridge",
+      "target": "scripts_brave_bridge_contentscriptsource",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_brave_bridge",
+      "target": "scripts_brave_bridge_fs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_brave_bridge",
+      "target": "scripts_brave_bridge_gettabconnection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_brave_bridge",
+      "target": "scripts_brave_bridge_gettabs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_brave_bridge",
+      "target": "scripts_brave_bridge_handle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_brave_bridge",
+      "target": "scripts_brave_bridge_path",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_brave_bridge",
+      "target": "scripts_brave_bridge_tabwscache",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L82",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_brave_bridge_handle",
+      "target": "scripts_brave_bridge_gettabs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L101",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_brave_bridge_handle",
+      "target": "scripts_brave_bridge_gettabconnection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/brave-bridge.js",
+      "source_location": "L181",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scripts_brave_bridge_connect",
+      "target": "scripts_brave_bridge_handle",
       "confidence_score": 1.0
     },
     {
@@ -7655,6 +8092,193 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark",
+      "target": "benchmark_athena_qwen3_vl_engineering_benchmark_architectural_post_mortem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_athena_qwen3_vl_engineering_benchmark_architectural_post_mortem",
+      "target": "benchmark_1_executive_summary_benchmark_matrix",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_athena_qwen3_vl_engineering_benchmark_architectural_post_mortem",
+      "target": "benchmark_2_landscape_analysis_existing_solutions_why_they_fall_short",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_athena_qwen3_vl_engineering_benchmark_architectural_post_mortem",
+      "target": "benchmark_3_our_stand_the_bimodal_tiered_architecture",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L100",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_athena_qwen3_vl_engineering_benchmark_architectural_post_mortem",
+      "target": "benchmark_4_engineering_bottlenecks_solved_during_development",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L129",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_athena_qwen3_vl_engineering_benchmark_architectural_post_mortem",
+      "target": "benchmark_5_live_test_validation_log_edurag_sih_application",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_2_landscape_analysis_existing_solutions_why_they_fall_short",
+      "target": "benchmark_1_pure_vision_computer_use_anthropic_seeclick_cogagent_skyvern",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_2_landscape_analysis_existing_solutions_why_they_fall_short",
+      "target": "benchmark_2_pure_dom_accessibility_tree_parsers_stagehand_chrome_devtools_mcp_playwright_ai",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_2_landscape_analysis_existing_solutions_why_they_fall_short",
+      "target": "benchmark_3_hybrid_cloud_agents_browser_use",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_3_our_stand_the_bimodal_tiered_architecture",
+      "target": "benchmark_tier_1_zero_screenshot_fast_path_90_of_interactions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_3_our_stand_the_bimodal_tiered_architecture",
+      "target": "benchmark_tier_2_scoped_local_vision_fallback_qwen3_vl_2b",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_3_our_stand_the_bimodal_tiered_architecture",
+      "target": "benchmark_tier_3_persistent_semantic_graph_stategraph",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L102",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_4_engineering_bottlenecks_solved_during_development",
+      "target": "benchmark_problem_1_token_bloat_context_window_compaction",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_4_engineering_bottlenecks_solved_during_development",
+      "target": "benchmark_problem_2_selector_fragility_in_tailwind_react_applications",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L110",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_4_engineering_bottlenecks_solved_during_development",
+      "target": "benchmark_problem_3_4_gb_vram_gpu_constraint",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_4_engineering_bottlenecks_solved_during_development",
+      "target": "benchmark_problem_4_reasoning_model_token_exhaustion_silent_nulls",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L121",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_4_engineering_bottlenecks_solved_during_development",
+      "target": "benchmark_problem_5_browser_extension_setup_friction",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "CHECKLIST.md",
       "source_location": "L1",
       "weight": 1.0,
@@ -7836,7 +8460,7 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme",
-      "target": "readme_ui_map_agent",
+      "target": "readme_athena",
       "confidence_score": 1.0
     },
     {
@@ -7846,7 +8470,7 @@
       "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "readme_ui_map_agent",
+      "source": "readme_athena",
       "target": "readme_architecture",
       "confidence_score": 1.0
     },
@@ -7857,7 +8481,7 @@
       "source_location": "L90",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "readme_ui_map_agent",
+      "source": "readme_athena",
       "target": "readme_known_gaps_see_checklist_md",
       "confidence_score": 1.0
     },
@@ -7868,7 +8492,7 @@
       "source_location": "L80",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "readme_ui_map_agent",
+      "source": "readme_athena",
       "target": "readme_mcp_tools_exposed",
       "confidence_score": 1.0
     },
@@ -7879,7 +8503,7 @@
       "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "readme_ui_map_agent",
+      "source": "readme_athena",
       "target": "readme_quickstart",
       "confidence_score": 1.0
     },
@@ -7935,7 +8559,7 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "setup",
-      "target": "setup_setup_md_running_ui_map_agent_as_an_mcp_server",
+      "target": "setup_setup_md_running_athena_as_an_mcp_server",
       "confidence_score": 1.0
     },
     {
@@ -7945,7 +8569,7 @@
       "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "setup_setup_md_running_ui_map_agent_as_an_mcp_server",
+      "source": "setup_setup_md_running_athena_as_an_mcp_server",
       "target": "setup_1_prerequisites",
       "confidence_score": 1.0
     },
@@ -7956,7 +8580,7 @@
       "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "setup_setup_md_running_ui_map_agent_as_an_mcp_server",
+      "source": "setup_setup_md_running_athena_as_an_mcp_server",
       "target": "setup_2_install_the_bridge",
       "confidence_score": 1.0
     },
@@ -7967,7 +8591,7 @@
       "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "setup_setup_md_running_ui_map_agent_as_an_mcp_server",
+      "source": "setup_setup_md_running_athena_as_an_mcp_server",
       "target": "setup_3_sanity_check_the_bridge_on_its_own",
       "confidence_score": 1.0
     },
@@ -7978,7 +8602,7 @@
       "source_location": "L52",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "setup_setup_md_running_ui_map_agent_as_an_mcp_server",
+      "source": "setup_setup_md_running_athena_as_an_mcp_server",
       "target": "setup_4_load_the_extension_in_your_browser",
       "confidence_score": 1.0
     },
@@ -7989,7 +8613,7 @@
       "source_location": "L83",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "setup_setup_md_running_ui_map_agent_as_an_mcp_server",
+      "source": "setup_setup_md_running_athena_as_an_mcp_server",
       "target": "setup_5_no_special_permissions_to_grant",
       "confidence_score": 1.0
     },
@@ -8000,7 +8624,7 @@
       "source_location": "L99",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "setup_setup_md_running_ui_map_agent_as_an_mcp_server",
+      "source": "setup_setup_md_running_athena_as_an_mcp_server",
       "target": "setup_6_connect_an_mcp_client",
       "confidence_score": 1.0
     },
@@ -8011,7 +8635,7 @@
       "source_location": "L158",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "setup_setup_md_running_ui_map_agent_as_an_mcp_server",
+      "source": "setup_setup_md_running_athena_as_an_mcp_server",
       "target": "setup_7_run_a_real_capture_end_to_end",
       "confidence_score": 1.0
     },
@@ -8022,7 +8646,7 @@
       "source_location": "L180",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "setup_setup_md_running_ui_map_agent_as_an_mcp_server",
+      "source": "setup_setup_md_running_athena_as_an_mcp_server",
       "target": "setup_troubleshooting",
       "confidence_score": 1.0
     },
@@ -8033,7 +8657,7 @@
       "source_location": "L192",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "setup_setup_md_running_ui_map_agent_as_an_mcp_server",
+      "source": "setup_setup_md_running_athena_as_an_mcp_server",
       "target": "setup_what_s_still_manual_see_checklist_md",
       "confidence_score": 1.0
     },
@@ -8182,5 +8806,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "3d38808ce117a2f67b75e280b56696e53a4bd6fd"
+  "built_at_commit": "d4909545541dc20f609240245a7bad7c87910c26"
 }
