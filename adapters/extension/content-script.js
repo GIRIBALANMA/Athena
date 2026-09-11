@@ -233,17 +233,43 @@ function scrollPage({ direction, amount, element }) {
  * Types text at the currently focused element.
  * If append=true, appends to the existing value; otherwise replaces it.
  */
-function typeAtFocus({ text, append }) {
-  const node = document.activeElement;
+function typeAtFocus({ text, append, element }) {
+  let node = null;
+  if (element) {
+    node = document.querySelector(`[data-uimap-marker="${element.id}"]`) || findByDomPath(element.domPath);
+    if (!node && element.label) {
+      const candidates = document.querySelectorAll(element.role || 'input, textarea');
+      for (const cand of candidates) {
+        if (labelFor(cand) === element.label) {
+          node = cand;
+          break;
+        }
+      }
+    }
+  }
+  if (!node) {
+    node = document.activeElement;
+  }
   if (!node || node === document.body) {
     return { ok: false, reason: 'no_focused_element' };
   }
+  try { node.focus(); } catch (e) {}
   const currentValue = append ? (node.value || '') : '';
   const newValue = currentValue + text;
-  const nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set
-    || Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')?.set;
+
+  let nativeSetter = null;
+  if (typeof HTMLTextAreaElement !== 'undefined' && node instanceof HTMLTextAreaElement) {
+    nativeSetter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set;
+  } else if (typeof HTMLInputElement !== 'undefined' && node instanceof HTMLInputElement) {
+    nativeSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+  }
+
   if (nativeSetter) {
-    nativeSetter.call(node, newValue);
+    try {
+      nativeSetter.call(node, newValue);
+    } catch {
+      node.value = newValue;
+    }
   } else {
     node.value = newValue;
   }

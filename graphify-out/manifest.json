@@ -85,8 +85,8 @@
     "semantic_hash": ""
   },
   "adapters/extension/content-script.js": {
-    "mtime": 1789020439.0300715,
-    "ast_hash": "06253999227dc23be8a5fe42484864e9",
+    "mtime": 1789102219.8189611,
+    "ast_hash": "5db54fab15bc723dfbfbf3a0e6f281db",
     "semantic_hash": ""
   },
   "adapters/extension/manifest.json": {
@@ -245,8 +245,8 @@
     "semantic_hash": ""
   },
   "scripts/brave-bridge.js": {
-    "mtime": 1789101534.1145046,
-    "ast_hash": "f7dce043b1ef410eb333f1e501b45c19",
+    "mtime": 1789102163.6600924,
+    "ast_hash": "efb6f4d850b55d0cd3f0fb9b91b8459c",
     "semantic_hash": ""
   },
   "BENCHMARK.md": {
@@ -265,8 +265,8 @@
     "semantic_hash": ""
   },
   "adapters/bridge/tools/interact/keyboard.js": {
-    "mtime": 1789101060.9501507,
-    "ast_hash": "30210a8a933b8805adaa573738e4cdac",
+    "mtime": 1789102235.635924,
+    "ast_hash": "73eb767ef57f7c0a8a57148609922e12",
     "semantic_hash": ""
   },
   "adapters/bridge/tools/interact/mouse.js": {

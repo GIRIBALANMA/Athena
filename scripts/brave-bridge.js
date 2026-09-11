@@ -69,15 +69,13 @@ async function getTabConnection(targetWsUrl, targetId) {
       ws.send(JSON.stringify({ id, method, params }));
     });
 
-  // Inject content script into the tab window if not already present
+  // Always inject the latest content script functions into the page context
   await send('Runtime.evaluate', {
     expression: `
-      if (!window.__athenaInjected) {
-        var browser = { runtime: { onMessage: { addListener: function(){} } } };
-        var chrome = browser;
-        ${contentScriptSource}
-        window.__athenaInjected = true;
-      }
+      var browser = window.browser || { runtime: { onMessage: { addListener: function(){} } } };
+      var chrome = window.chrome || browser;
+      ${contentScriptSource}
+      window.__athenaInjected = true;
     `
   });
 
@@ -122,7 +120,9 @@ async function handle(method, params = {}) {
       expression: `executeAction(${JSON.stringify(element)}, ${JSON.stringify(action || 'click')})`,
       returnByValue: true
     });
-    return res?.result?.value || { ok: true };
+    const val = res?.result?.value;
+    console.log(`[BraveBridge] execute result:`, JSON.stringify(val));
+    return val || { ok: true };
   }
 
   if (method === 'scrollPage') {
@@ -138,7 +138,9 @@ async function handle(method, params = {}) {
       expression: `typeAtFocus(${JSON.stringify(params)})`,
       returnByValue: true
     });
-    return res?.result?.value || { ok: true };
+    const val = res?.result?.value;
+    console.log(`[BraveBridge] typeAtFocus result:`, JSON.stringify(val));
+    return val || { ok: true };
   }
 
   if (method === 'pressKey') {

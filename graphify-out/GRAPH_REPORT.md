@@ -1,16 +1,16 @@
 # Graph Report - Athena  (2026-09-11)
 
 ## Corpus Check
-- 71 files · ~25,341 words
+- 71 files · ~25,448 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 425 nodes · 547 edges · 37 communities (30 shown, 7 thin omitted)
+- 425 nodes · 549 edges · 37 communities (30 shown, 7 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 31 edges (avg confidence: 0.57)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3d05830d`
+- Built from commit: `8a62c99f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -110,8 +110,8 @@ Cohesion: 0.13
 Nodes (14): action, default_title, background, service_worker, content_scripts, description, host_permissions, manifest_version (+6 more)
 
 ### Community 7 - "content-script.js"
-Cohesion: 0.17
-Nodes (10): captureUiMap(), executeAction(), findByDomPath(), INTERACTABLE_TAGS, isInteractable(), labelFor(), quickHash(), scrollPage() (+2 more)
+Cohesion: 0.18
+Nodes (11): captureUiMap(), executeAction(), findByDomPath(), INTERACTABLE_TAGS, isInteractable(), labelFor(), quickHash(), scrollPage() (+3 more)
 
 ### Community 8 - "download-vision-model.js"
 Cohesion: 0.40

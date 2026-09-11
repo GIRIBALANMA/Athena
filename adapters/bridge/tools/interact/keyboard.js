@@ -32,7 +32,7 @@ export function registerKeyboardTools(server, { bridge, state }) {
         // Focus the element first via existing execute pathway
         await bridge.callExtension('execute', { tabId, element, action: 'focus' });
       }
-      const result = await bridge.callExtension('typeAtFocus', { tabId, text, append });
+      const result = await bridge.callExtension('typeAtFocus', { tabId, text, append, element });
       return { content: [{ type: 'text', text: JSON.stringify(result ?? { ok: true }) }] };
     }
   );
