@@ -391,8 +391,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate",
-      "community": 4,
-      "community_name": "StateGraph",
+      "community": 9,
+      "community_name": "BridgeState",
       "norm_label": "bridgestate"
     },
     {
@@ -403,8 +403,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate_constructor",
-      "community": 4,
-      "community_name": "StateGraph",
+      "community": 9,
+      "community_name": "BridgeState",
       "norm_label": ".constructor()"
     },
     {
@@ -415,8 +415,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate_recordcapture",
-      "community": 4,
-      "community_name": "StateGraph",
+      "community": 9,
+      "community_name": "BridgeState",
       "norm_label": ".recordcapture()"
     },
     {
@@ -428,7 +428,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate_resolve",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": ".resolve()"
     },
     {
@@ -439,8 +439,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate_recordtransition",
-      "community": 4,
-      "community_name": "StateGraph",
+      "community": 9,
+      "community_name": "BridgeState",
       "norm_label": ".recordtransition()"
     },
     {
@@ -451,8 +451,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate_trackforpromotion",
-      "community": 4,
-      "community_name": "StateGraph",
+      "community": 9,
+      "community_name": "BridgeState",
       "norm_label": "._trackforpromotion()"
     },
     {
@@ -498,7 +498,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_real",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "test-real.js"
     },
     {
@@ -510,7 +510,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_real_text",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "text()"
     },
     {
@@ -522,7 +522,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_real_reloadtab",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "reloadtab()"
     },
     {
@@ -534,7 +534,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_real_main",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "main()"
     },
     {
@@ -545,7 +545,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_stress",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "test-stress.js"
     },
     {
@@ -557,7 +557,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_stress_text",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "text()"
     },
     {
@@ -569,7 +569,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_stress_reloadtab",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "reloadtab()"
     },
     {
@@ -581,7 +581,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_stress_main",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "main()"
     },
     {
@@ -1223,8 +1223,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_capture_capturemap",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "capturemap()"
     },
     {
@@ -1626,8 +1626,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_planner",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "planner.js"
     },
     {
@@ -1639,7 +1639,7 @@
       "_origin": "ast",
       "id": "core_planner_resolveintent",
       "community": 9,
-      "community_name": ".resolve",
+      "community_name": "BridgeState",
       "norm_label": "resolveintent()"
     },
     {
@@ -1650,8 +1650,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_planner_execute",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "execute()"
     },
     {
@@ -1662,8 +1662,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_planner_findbydompath",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "findbydompath()"
     },
     {
@@ -1673,8 +1673,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_recorder",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "recorder.js"
     },
     {
@@ -1684,8 +1684,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_recorder_capturemap",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "{ capturemap }"
     },
     {
@@ -1695,8 +1695,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "core_recorder_execute",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "{ execute }"
     },
     {
@@ -1708,8 +1708,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "sessionrecorder"
     },
     {
@@ -1720,8 +1720,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder_constructor",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": ".constructor()"
     },
     {
@@ -1732,8 +1732,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder_capturecurrent",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": ".capturecurrent()"
     },
     {
@@ -1744,8 +1744,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder_recordaction",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": ".recordaction()"
     },
     {
@@ -1756,8 +1756,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder_trackforpromotion",
-      "community": 1,
-      "community_name": "core/index.js",
+      "community": 28,
+      "community_name": "recorder.js",
       "norm_label": "._trackforpromotion()"
     },
     {
@@ -3034,19 +3034,19 @@
       "_origin": "ast",
       "id": "benchmark",
       "community": 27,
-      "community_name": "2. Core Problems Encountered & Architectural Solutions",
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
       "norm_label": "benchmark.md"
     },
     {
-      "label": "Athena & Qwen3-VL: Engineering Benchmark & Development Post-Mortem",
+      "label": "Athena & Qwen3-VL: Engineering Benchmark & Architectural Post-Mortem",
       "file_type": "document",
       "source_file": "BENCHMARK.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "benchmark_athena_qwen3_vl_engineering_benchmark_development_post_mortem",
+      "id": "benchmark_athena_qwen3_vl_engineering_benchmark_architectural_post_mortem",
       "community": 27,
-      "community_name": "2. Core Problems Encountered & Architectural Solutions",
-      "norm_label": "athena & qwen3-vl: engineering benchmark & development post-mortem"
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "athena & qwen3-vl: engineering benchmark & architectural post-mortem"
     },
     {
       "label": "1. Executive Summary & Benchmark Matrix",
@@ -3056,107 +3056,173 @@
       "_origin": "ast",
       "id": "benchmark_1_executive_summary_benchmark_matrix",
       "community": 27,
-      "community_name": "2. Core Problems Encountered & Architectural Solutions",
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
       "norm_label": "1. executive summary & benchmark matrix"
     },
     {
-      "label": "2. Core Problems Encountered & Architectural Solutions",
-      "file_type": "document",
-      "source_file": "BENCHMARK.md",
-      "source_location": "L21",
-      "_origin": "ast",
-      "id": "benchmark_2_core_problems_encountered_architectural_solutions",
-      "community": 27,
-      "community_name": "2. Core Problems Encountered & Architectural Solutions",
-      "norm_label": "2. core problems encountered & architectural solutions"
-    },
-    {
-      "label": "Problem 1: Massive Token Bloat & Context Window Compaction",
+      "label": "2. Landscape Analysis: Existing Solutions & Why They Fall Short",
       "file_type": "document",
       "source_file": "BENCHMARK.md",
       "source_location": "L23",
       "_origin": "ast",
-      "id": "benchmark_problem_1_massive_token_bloat_context_window_compaction",
+      "id": "benchmark_2_landscape_analysis_existing_solutions_why_they_fall_short",
       "community": 27,
-      "community_name": "2. Core Problems Encountered & Architectural Solutions",
-      "norm_label": "problem 1: massive token bloat & context window compaction"
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "2. landscape analysis: existing solutions & why they fall short"
     },
     {
-      "label": "Problem 2: Fragile Dynamic Selectors & Modern SPA Styling",
+      "label": "1. Pure Vision / \"Computer Use\" (Anthropic, SeeClick, CogAgent, Skyvern)",
       "file_type": "document",
       "source_file": "BENCHMARK.md",
-      "source_location": "L33",
+      "source_location": "L54",
       "_origin": "ast",
-      "id": "benchmark_problem_2_fragile_dynamic_selectors_modern_spa_styling",
+      "id": "benchmark_1_pure_vision_computer_use_anthropic_seeclick_cogagent_skyvern",
       "community": 27,
-      "community_name": "2. Core Problems Encountered & Architectural Solutions",
-      "norm_label": "problem 2: fragile dynamic selectors & modern spa styling"
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "1. pure vision / \"computer use\" (anthropic, seeclick, cogagent, skyvern)"
     },
     {
-      "label": "Problem 3: The \"Opaque Surface\" Blind Spot (Canvas / WebGL / Diagrams)",
+      "label": "2. Pure DOM / Accessibility-Tree Parsers (Stagehand, Chrome DevTools MCP, Playwright AI)",
       "file_type": "document",
       "source_file": "BENCHMARK.md",
-      "source_location": "L43",
+      "source_location": "L61",
       "_origin": "ast",
-      "id": "benchmark_problem_3_the_opaque_surface_blind_spot_canvas_webgl_diagrams",
+      "id": "benchmark_2_pure_dom_accessibility_tree_parsers_stagehand_chrome_devtools_mcp_playwright_ai",
       "community": 27,
-      "community_name": "2. Core Problems Encountered & Architectural Solutions",
-      "norm_label": "problem 3: the \"opaque surface\" blind spot (canvas / webgl / diagrams)"
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "2. pure dom / accessibility-tree parsers (stagehand, chrome devtools mcp, playwright ai)"
     },
     {
-      "label": "Problem 4: 4 GB VRAM Hardware Constraints & Model Selection",
+      "label": "3. Hybrid Cloud Agents (Browser-Use)",
       "file_type": "document",
       "source_file": "BENCHMARK.md",
-      "source_location": "L55",
+      "source_location": "L67",
       "_origin": "ast",
-      "id": "benchmark_problem_4_4_gb_vram_hardware_constraints_model_selection",
+      "id": "benchmark_3_hybrid_cloud_agents_browser_use",
       "community": 27,
-      "community_name": "2. Core Problems Encountered & Architectural Solutions",
-      "norm_label": "problem 4: 4 gb vram hardware constraints & model selection"
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "3. hybrid cloud agents (browser-use)"
     },
     {
-      "label": "Problem 5: Reasoning Token Exhaustion in Local Vision Models",
+      "label": "3. Our Stand: The Bimodal Tiered Architecture",
       "file_type": "document",
       "source_file": "BENCHMARK.md",
-      "source_location": "L65",
+      "source_location": "L75",
       "_origin": "ast",
-      "id": "benchmark_problem_5_reasoning_token_exhaustion_in_local_vision_models",
+      "id": "benchmark_3_our_stand_the_bimodal_tiered_architecture",
       "community": 27,
-      "community_name": "2. Core Problems Encountered & Architectural Solutions",
-      "norm_label": "problem 5: reasoning token exhaustion in local vision models"
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "3. our stand: the bimodal tiered architecture"
     },
     {
-      "label": "Problem 6: Extension Connection Overhead & Manual Setup",
+      "label": "Tier 1: Zero-Screenshot Fast Path (90%+ of Interactions)",
       "file_type": "document",
       "source_file": "BENCHMARK.md",
-      "source_location": "L81",
+      "source_location": "L79",
       "_origin": "ast",
-      "id": "benchmark_problem_6_extension_connection_overhead_manual_setup",
+      "id": "benchmark_tier_1_zero_screenshot_fast_path_90_of_interactions",
       "community": 27,
-      "community_name": "2. Core Problems Encountered & Architectural Solutions",
-      "norm_label": "problem 6: extension connection overhead & manual setup"
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "tier 1: zero-screenshot fast path (90%+ of interactions)"
     },
     {
-      "label": "3. Real-World Validation Log (EduRAG Application)",
+      "label": "Tier 2: Scoped Local Vision Fallback (`qwen3-vl:2b`)",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L85",
+      "_origin": "ast",
+      "id": "benchmark_tier_2_scoped_local_vision_fallback_qwen3_vl_2b",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "tier 2: scoped local vision fallback (`qwen3-vl:2b`)"
+    },
+    {
+      "label": "Tier 3: Persistent Semantic Graph (`StateGraph`)",
       "file_type": "document",
       "source_file": "BENCHMARK.md",
       "source_location": "L93",
       "_origin": "ast",
-      "id": "benchmark_3_real_world_validation_log_edurag_application",
+      "id": "benchmark_tier_3_persistent_semantic_graph_stategraph",
       "community": 27,
-      "community_name": "2. Core Problems Encountered & Architectural Solutions",
-      "norm_label": "3. real-world validation log (edurag application)"
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "tier 3: persistent semantic graph (`stategraph`)"
     },
     {
-      "label": "4. Conclusion & Architectural Recommendation",
+      "label": "4. Engineering Bottlenecks Solved During Development",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L100",
+      "_origin": "ast",
+      "id": "benchmark_4_engineering_bottlenecks_solved_during_development",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "4. engineering bottlenecks solved during development"
+    },
+    {
+      "label": "Problem 1: Token Bloat & Context Window Compaction",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L102",
+      "_origin": "ast",
+      "id": "benchmark_problem_1_token_bloat_context_window_compaction",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "problem 1: token bloat & context window compaction"
+    },
+    {
+      "label": "Problem 2: Selector Fragility in Tailwind / React Applications",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L106",
+      "_origin": "ast",
+      "id": "benchmark_problem_2_selector_fragility_in_tailwind_react_applications",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "problem 2: selector fragility in tailwind / react applications"
+    },
+    {
+      "label": "Problem 3: 4 GB VRAM GPU Constraint",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L110",
+      "_origin": "ast",
+      "id": "benchmark_problem_3_4_gb_vram_gpu_constraint",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "problem 3: 4 gb vram gpu constraint"
+    },
+    {
+      "label": "Problem 4: Reasoning Model Token Exhaustion & Silent Nulls",
       "file_type": "document",
       "source_file": "BENCHMARK.md",
       "source_location": "L114",
       "_origin": "ast",
-      "id": "benchmark_4_conclusion_architectural_recommendation",
+      "id": "benchmark_problem_4_reasoning_model_token_exhaustion_silent_nulls",
       "community": 27,
-      "community_name": "2. Core Problems Encountered & Architectural Solutions",
-      "norm_label": "4. conclusion & architectural recommendation"
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "problem 4: reasoning model token exhaustion & silent nulls"
+    },
+    {
+      "label": "Problem 5: Browser Extension Setup Friction",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L121",
+      "_origin": "ast",
+      "id": "benchmark_problem_5_browser_extension_setup_friction",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "problem 5: browser extension setup friction"
+    },
+    {
+      "label": "5. Live Test Validation Log (EduRAG-SIH Application)",
+      "file_type": "document",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L129",
+      "_origin": "ast",
+      "id": "benchmark_5_live_test_validation_log_edurag_sih_application",
+      "community": 27,
+      "community_name": "4. Engineering Bottlenecks Solved During Development",
+      "norm_label": "5. live test validation log (edurag-sih application)"
     },
     {
       "label": "CHECKLIST.md",
@@ -8031,7 +8097,7 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "benchmark",
-      "target": "benchmark_athena_qwen3_vl_engineering_benchmark_development_post_mortem",
+      "target": "benchmark_athena_qwen3_vl_engineering_benchmark_architectural_post_mortem",
       "confidence_score": 1.0
     },
     {
@@ -8041,41 +8107,8 @@
       "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "benchmark_athena_qwen3_vl_engineering_benchmark_development_post_mortem",
+      "source": "benchmark_athena_qwen3_vl_engineering_benchmark_architectural_post_mortem",
       "target": "benchmark_1_executive_summary_benchmark_matrix",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "BENCHMARK.md",
-      "source_location": "L21",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "benchmark_athena_qwen3_vl_engineering_benchmark_development_post_mortem",
-      "target": "benchmark_2_core_problems_encountered_architectural_solutions",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "BENCHMARK.md",
-      "source_location": "L93",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "benchmark_athena_qwen3_vl_engineering_benchmark_development_post_mortem",
-      "target": "benchmark_3_real_world_validation_log_edurag_application",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "BENCHMARK.md",
-      "source_location": "L114",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "benchmark_athena_qwen3_vl_engineering_benchmark_development_post_mortem",
-      "target": "benchmark_4_conclusion_architectural_recommendation",
       "confidence_score": 1.0
     },
     {
@@ -8085,63 +8118,162 @@
       "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "benchmark_2_core_problems_encountered_architectural_solutions",
-      "target": "benchmark_problem_1_massive_token_bloat_context_window_compaction",
+      "source": "benchmark_athena_qwen3_vl_engineering_benchmark_architectural_post_mortem",
+      "target": "benchmark_2_landscape_analysis_existing_solutions_why_they_fall_short",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "BENCHMARK.md",
-      "source_location": "L33",
+      "source_location": "L75",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "benchmark_2_core_problems_encountered_architectural_solutions",
-      "target": "benchmark_problem_2_fragile_dynamic_selectors_modern_spa_styling",
+      "source": "benchmark_athena_qwen3_vl_engineering_benchmark_architectural_post_mortem",
+      "target": "benchmark_3_our_stand_the_bimodal_tiered_architecture",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "BENCHMARK.md",
-      "source_location": "L43",
+      "source_location": "L100",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "benchmark_2_core_problems_encountered_architectural_solutions",
-      "target": "benchmark_problem_3_the_opaque_surface_blind_spot_canvas_webgl_diagrams",
+      "source": "benchmark_athena_qwen3_vl_engineering_benchmark_architectural_post_mortem",
+      "target": "benchmark_4_engineering_bottlenecks_solved_during_development",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "BENCHMARK.md",
-      "source_location": "L55",
+      "source_location": "L129",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "benchmark_2_core_problems_encountered_architectural_solutions",
-      "target": "benchmark_problem_4_4_gb_vram_hardware_constraints_model_selection",
+      "source": "benchmark_athena_qwen3_vl_engineering_benchmark_architectural_post_mortem",
+      "target": "benchmark_5_live_test_validation_log_edurag_sih_application",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "BENCHMARK.md",
-      "source_location": "L65",
+      "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "benchmark_2_core_problems_encountered_architectural_solutions",
-      "target": "benchmark_problem_5_reasoning_token_exhaustion_in_local_vision_models",
+      "source": "benchmark_2_landscape_analysis_existing_solutions_why_they_fall_short",
+      "target": "benchmark_1_pure_vision_computer_use_anthropic_seeclick_cogagent_skyvern",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "BENCHMARK.md",
-      "source_location": "L81",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "benchmark_2_core_problems_encountered_architectural_solutions",
-      "target": "benchmark_problem_6_extension_connection_overhead_manual_setup",
+      "source": "benchmark_2_landscape_analysis_existing_solutions_why_they_fall_short",
+      "target": "benchmark_2_pure_dom_accessibility_tree_parsers_stagehand_chrome_devtools_mcp_playwright_ai",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_2_landscape_analysis_existing_solutions_why_they_fall_short",
+      "target": "benchmark_3_hybrid_cloud_agents_browser_use",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_3_our_stand_the_bimodal_tiered_architecture",
+      "target": "benchmark_tier_1_zero_screenshot_fast_path_90_of_interactions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_3_our_stand_the_bimodal_tiered_architecture",
+      "target": "benchmark_tier_2_scoped_local_vision_fallback_qwen3_vl_2b",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_3_our_stand_the_bimodal_tiered_architecture",
+      "target": "benchmark_tier_3_persistent_semantic_graph_stategraph",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L102",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_4_engineering_bottlenecks_solved_during_development",
+      "target": "benchmark_problem_1_token_bloat_context_window_compaction",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_4_engineering_bottlenecks_solved_during_development",
+      "target": "benchmark_problem_2_selector_fragility_in_tailwind_react_applications",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L110",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_4_engineering_bottlenecks_solved_during_development",
+      "target": "benchmark_problem_3_4_gb_vram_gpu_constraint",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_4_engineering_bottlenecks_solved_during_development",
+      "target": "benchmark_problem_4_reasoning_model_token_exhaustion_silent_nulls",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "BENCHMARK.md",
+      "source_location": "L121",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "benchmark_4_engineering_bottlenecks_solved_during_development",
+      "target": "benchmark_problem_5_browser_extension_setup_friction",
       "confidence_score": 1.0
     },
     {

@@ -10,8 +10,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "adapters_bridge_extension_bridge",
-      "community": 2,
-      "community_name": "tools/index.js",
+      "community": 29,
+      "community_name": "server.js",
       "norm_label": "extension-bridge.js"
     },
     {
@@ -22,8 +22,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "adapters_bridge_extension_bridge_freeport",
-      "community": 2,
-      "community_name": "tools/index.js",
+      "community": 29,
+      "community_name": "server.js",
       "norm_label": "freeport()"
     },
     {
@@ -34,8 +34,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "adapters_bridge_extension_bridge_createextensionbridge",
-      "community": 2,
-      "community_name": "tools/index.js",
+      "community": 29,
+      "community_name": "server.js",
       "norm_label": "createextensionbridge()"
     },
     {
@@ -323,8 +323,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "adapters_bridge_server",
-      "community": 2,
-      "community_name": "tools/index.js",
+      "community": 29,
+      "community_name": "server.js",
       "norm_label": "server.js"
     },
     {
@@ -334,8 +334,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "adapters_bridge_server_bridge",
-      "community": 2,
-      "community_name": "tools/index.js",
+      "community": 29,
+      "community_name": "server.js",
       "norm_label": "bridge"
     },
     {
@@ -345,8 +345,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "adapters_bridge_server_state",
-      "community": 2,
-      "community_name": "tools/index.js",
+      "community": 29,
+      "community_name": "server.js",
       "norm_label": "state"
     },
     {
@@ -356,8 +356,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "adapters_bridge_server_server",
-      "community": 2,
-      "community_name": "tools/index.js",
+      "community": 29,
+      "community_name": "server.js",
       "norm_label": "server"
     },
     {
@@ -367,8 +367,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "adapters_bridge_server_transport",
-      "community": 2,
-      "community_name": "tools/index.js",
+      "community": 29,
+      "community_name": "server.js",
       "norm_label": "transport"
     },
     {
@@ -378,8 +378,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "adapters_bridge_state",
-      "community": 4,
-      "community_name": "StateGraph",
+      "community": 29,
+      "community_name": "server.js",
       "norm_label": "state.js"
     },
     {
@@ -391,8 +391,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate",
-      "community": 9,
-      "community_name": "BridgeState",
+      "community": 29,
+      "community_name": "server.js",
       "norm_label": "bridgestate"
     },
     {
@@ -403,8 +403,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate_constructor",
-      "community": 9,
-      "community_name": "BridgeState",
+      "community": 29,
+      "community_name": "server.js",
       "norm_label": ".constructor()"
     },
     {
@@ -415,8 +415,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate_recordcapture",
-      "community": 9,
-      "community_name": "BridgeState",
+      "community": 29,
+      "community_name": "server.js",
       "norm_label": ".recordcapture()"
     },
     {
@@ -428,7 +428,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate_resolve",
       "community": 9,
-      "community_name": "BridgeState",
+      "community_name": ".resolve",
       "norm_label": ".resolve()"
     },
     {
@@ -439,8 +439,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate_recordtransition",
-      "community": 9,
-      "community_name": "BridgeState",
+      "community": 29,
+      "community_name": "server.js",
       "norm_label": ".recordtransition()"
     },
     {
@@ -451,8 +451,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "adapters_bridge_state_bridgestate_trackforpromotion",
-      "community": 9,
-      "community_name": "BridgeState",
+      "community": 29,
+      "community_name": "server.js",
       "norm_label": "._trackforpromotion()"
     },
     {
@@ -498,7 +498,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_real",
       "community": 9,
-      "community_name": "BridgeState",
+      "community_name": ".resolve",
       "norm_label": "test-real.js"
     },
     {
@@ -510,7 +510,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_real_text",
       "community": 9,
-      "community_name": "BridgeState",
+      "community_name": ".resolve",
       "norm_label": "text()"
     },
     {
@@ -522,7 +522,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_real_reloadtab",
       "community": 9,
-      "community_name": "BridgeState",
+      "community_name": ".resolve",
       "norm_label": "reloadtab()"
     },
     {
@@ -534,7 +534,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_real_main",
       "community": 9,
-      "community_name": "BridgeState",
+      "community_name": ".resolve",
       "norm_label": "main()"
     },
     {
@@ -545,7 +545,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_stress",
       "community": 9,
-      "community_name": "BridgeState",
+      "community_name": ".resolve",
       "norm_label": "test-stress.js"
     },
     {
@@ -557,7 +557,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_stress_text",
       "community": 9,
-      "community_name": "BridgeState",
+      "community_name": ".resolve",
       "norm_label": "text()"
     },
     {
@@ -569,7 +569,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_stress_reloadtab",
       "community": 9,
-      "community_name": "BridgeState",
+      "community_name": ".resolve",
       "norm_label": "reloadtab()"
     },
     {
@@ -581,7 +581,7 @@
       "_origin": "ast",
       "id": "adapters_bridge_test_stress_main",
       "community": 9,
-      "community_name": "BridgeState",
+      "community_name": ".resolve",
       "norm_label": "main()"
     },
     {
@@ -711,16 +711,119 @@
       "norm_label": "interact.js"
     },
     {
-      "label": "registerInteractTools()",
+      "label": "idle.js",
       "file_type": "code",
-      "source_file": "adapters/bridge/tools/interact.js",
-      "source_location": "L17",
+      "source_file": "adapters/bridge/tools/interact/idle.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "adapters_bridge_tools_interact_idle",
+      "community": 2,
+      "community_name": "tools/index.js",
+      "norm_label": "idle.js"
+    },
+    {
+      "label": "registerIdleTool()",
+      "file_type": "code",
+      "source_file": "adapters/bridge/tools/interact/idle.js",
+      "source_location": "L6",
       "_callable": true,
       "_origin": "ast",
-      "id": "adapters_bridge_tools_interact_registerinteracttools",
+      "id": "adapters_bridge_tools_interact_idle_registeridletool",
+      "community": 2,
+      "community_name": "tools/index.js",
+      "norm_label": "registeridletool()"
+    },
+    {
+      "label": "interact/index.js",
+      "file_type": "code",
+      "source_file": "adapters/bridge/tools/interact/index.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "adapters_bridge_tools_interact_index",
+      "community": 2,
+      "community_name": "tools/index.js",
+      "norm_label": "interact/index.js"
+    },
+    {
+      "label": "registerInteractTools()",
+      "file_type": "code",
+      "source_file": "adapters/bridge/tools/interact/index.js",
+      "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "adapters_bridge_tools_interact_index_registerinteracttools",
       "community": 2,
       "community_name": "tools/index.js",
       "norm_label": "registerinteracttools()"
+    },
+    {
+      "label": "keyboard.js",
+      "file_type": "code",
+      "source_file": "adapters/bridge/tools/interact/keyboard.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "adapters_bridge_tools_interact_keyboard",
+      "community": 2,
+      "community_name": "tools/index.js",
+      "norm_label": "keyboard.js"
+    },
+    {
+      "label": "registerKeyboardTools()",
+      "file_type": "code",
+      "source_file": "adapters/bridge/tools/interact/keyboard.js",
+      "source_location": "L6",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "adapters_bridge_tools_interact_keyboard_registerkeyboardtools",
+      "community": 2,
+      "community_name": "tools/index.js",
+      "norm_label": "registerkeyboardtools()"
+    },
+    {
+      "label": "mouse.js",
+      "file_type": "code",
+      "source_file": "adapters/bridge/tools/interact/mouse.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "adapters_bridge_tools_interact_mouse",
+      "community": 2,
+      "community_name": "tools/index.js",
+      "norm_label": "mouse.js"
+    },
+    {
+      "label": "registerMouseTools()",
+      "file_type": "code",
+      "source_file": "adapters/bridge/tools/interact/mouse.js",
+      "source_location": "L6",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "adapters_bridge_tools_interact_mouse_registermousetools",
+      "community": 2,
+      "community_name": "tools/index.js",
+      "norm_label": "registermousetools()"
+    },
+    {
+      "label": "scroll.js",
+      "file_type": "code",
+      "source_file": "adapters/bridge/tools/interact/scroll.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "adapters_bridge_tools_interact_scroll",
+      "community": 2,
+      "community_name": "tools/index.js",
+      "norm_label": "scroll.js"
+    },
+    {
+      "label": "registerScrollTool()",
+      "file_type": "code",
+      "source_file": "adapters/bridge/tools/interact/scroll.js",
+      "source_location": "L6",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "adapters_bridge_tools_interact_scroll_registerscrolltool",
+      "community": 2,
+      "community_name": "tools/index.js",
+      "norm_label": "registerscrolltool()"
     },
     {
       "label": "tabs.js",
@@ -1223,8 +1326,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_capture_capturemap",
-      "community": 28,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "capturemap()"
     },
     {
@@ -1338,8 +1441,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_graph",
-      "community": 4,
-      "community_name": "StateGraph",
+      "community": 29,
+      "community_name": "server.js",
       "norm_label": "core/graph.js"
     },
     {
@@ -1626,8 +1729,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_planner",
-      "community": 28,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "planner.js"
     },
     {
@@ -1639,7 +1742,7 @@
       "_origin": "ast",
       "id": "core_planner_resolveintent",
       "community": 9,
-      "community_name": "BridgeState",
+      "community_name": ".resolve",
       "norm_label": "resolveintent()"
     },
     {
@@ -1650,8 +1753,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_planner_execute",
-      "community": 28,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "execute()"
     },
     {
@@ -1662,8 +1765,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_planner_findbydompath",
-      "community": 28,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "findbydompath()"
     },
     {
@@ -1673,8 +1776,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_recorder",
-      "community": 28,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "recorder.js"
     },
     {
@@ -1684,8 +1787,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_recorder_capturemap",
-      "community": 28,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "{ capturemap }"
     },
     {
@@ -1695,8 +1798,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "core_recorder_execute",
-      "community": 28,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "{ execute }"
     },
     {
@@ -1708,8 +1811,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder",
-      "community": 28,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "sessionrecorder"
     },
     {
@@ -1720,8 +1823,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder_constructor",
-      "community": 28,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": ".constructor()"
     },
     {
@@ -1732,8 +1835,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder_capturecurrent",
-      "community": 28,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": ".capturecurrent()"
     },
     {
@@ -1744,8 +1847,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder_recordaction",
-      "community": 28,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": ".recordaction()"
     },
     {
@@ -1756,8 +1859,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "core_recorder_sessionrecorder_trackforpromotion",
-      "community": 28,
-      "community_name": "recorder.js",
+      "community": 1,
+      "community_name": "core/index.js",
       "norm_label": "._trackforpromotion()"
     },
     {
@@ -1868,64 +1971,163 @@
       "norm_label": "vision.js"
     },
     {
-      "label": "findOpaqueSurfaces()",
+      "label": "gemini-classifier.js",
       "file_type": "code",
-      "source_file": "core/vision.js",
-      "source_location": "L20",
-      "_callable": true,
+      "source_file": "core/vision/gemini-classifier.js",
+      "source_location": "L1",
       "_origin": "ast",
-      "id": "core_vision_findopaquesurfaces",
-      "community": 1,
-      "community_name": "core/index.js",
-      "norm_label": "findopaquesurfaces()"
-    },
-    {
-      "label": "pathOf()",
-      "file_type": "code",
-      "source_file": "core/vision.js",
-      "source_location": "L31",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "core_vision_pathof",
-      "community": 1,
-      "community_name": "core/index.js",
-      "norm_label": "pathof()"
-    },
-    {
-      "label": "resolveViaVision()",
-      "file_type": "code",
-      "source_file": "core/vision.js",
-      "source_location": "L48",
-      "_callable": true,
-      "_origin": "ast",
-      "id": "core_vision_resolveviavision",
-      "community": 1,
-      "community_name": "core/index.js",
-      "norm_label": "resolveviavision()"
+      "id": "core_vision_gemini_classifier",
+      "community": 28,
+      "community_name": "vision/index.js",
+      "norm_label": "gemini-classifier.js"
     },
     {
       "label": "createGeminiVisionClassifier()",
       "file_type": "code",
-      "source_file": "core/vision.js",
-      "source_location": "L88",
+      "source_file": "core/vision/gemini-classifier.js",
+      "source_location": "L16",
       "_callable": true,
       "_origin": "ast",
-      "id": "core_vision_creategeminivisionclassifier",
-      "community": 1,
-      "community_name": "core/index.js",
+      "id": "core_vision_gemini_classifier_creategeminivisionclassifier",
+      "community": 28,
+      "community_name": "vision/index.js",
       "norm_label": "creategeminivisionclassifier()"
+    },
+    {
+      "label": "vision/index.js",
+      "file_type": "code",
+      "source_file": "core/vision/index.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "core_vision_index",
+      "community": 28,
+      "community_name": "vision/index.js",
+      "norm_label": "vision/index.js"
+    },
+    {
+      "label": "{ findOpaqueSurfaces, pathOf }",
+      "file_type": "code",
+      "source_file": "core/vision/index.js",
+      "source_location": "L7",
+      "_origin": "ast",
+      "id": "core_vision_index_findopaquesurfaces_pathof",
+      "community": 28,
+      "community_name": "vision/index.js",
+      "norm_label": "{ findopaquesurfaces, pathof }"
+    },
+    {
+      "label": "{ resolveViaVision }",
+      "file_type": "code",
+      "source_file": "core/vision/index.js",
+      "source_location": "L8",
+      "_origin": "ast",
+      "id": "core_vision_index_resolveviavision",
+      "community": 28,
+      "community_name": "vision/index.js",
+      "norm_label": "{ resolveviavision }"
+    },
+    {
+      "label": "{ createLocalVisionClassifier }",
+      "file_type": "code",
+      "source_file": "core/vision/index.js",
+      "source_location": "L9",
+      "_origin": "ast",
+      "id": "core_vision_index_createlocalvisionclassifier",
+      "community": 28,
+      "community_name": "vision/index.js",
+      "norm_label": "{ createlocalvisionclassifier }"
+    },
+    {
+      "label": "{ createGeminiVisionClassifier }",
+      "file_type": "code",
+      "source_file": "core/vision/index.js",
+      "source_location": "L10",
+      "_origin": "ast",
+      "id": "core_vision_index_creategeminivisionclassifier",
+      "community": 28,
+      "community_name": "vision/index.js",
+      "norm_label": "{ creategeminivisionclassifier }"
+    },
+    {
+      "label": "local-classifier.js",
+      "file_type": "code",
+      "source_file": "core/vision/local-classifier.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "core_vision_local_classifier",
+      "community": 28,
+      "community_name": "vision/index.js",
+      "norm_label": "local-classifier.js"
     },
     {
       "label": "createLocalVisionClassifier()",
       "file_type": "code",
-      "source_file": "core/vision.js",
-      "source_location": "L208",
+      "source_file": "core/vision/local-classifier.js",
+      "source_location": "L17",
       "_callable": true,
       "_origin": "ast",
-      "id": "core_vision_createlocalvisionclassifier",
-      "community": 1,
-      "community_name": "core/index.js",
+      "id": "core_vision_local_classifier_createlocalvisionclassifier",
+      "community": 28,
+      "community_name": "vision/index.js",
       "norm_label": "createlocalvisionclassifier()"
+    },
+    {
+      "label": "resolver.js",
+      "file_type": "code",
+      "source_file": "core/vision/resolver.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "core_vision_resolver",
+      "community": 28,
+      "community_name": "vision/index.js",
+      "norm_label": "resolver.js"
+    },
+    {
+      "label": "resolveViaVision()",
+      "file_type": "code",
+      "source_file": "core/vision/resolver.js",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "core_vision_resolver_resolveviavision",
+      "community": 28,
+      "community_name": "vision/index.js",
+      "norm_label": "resolveviavision()"
+    },
+    {
+      "label": "surfaces.js",
+      "file_type": "code",
+      "source_file": "core/vision/surfaces.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "core_vision_surfaces",
+      "community": 28,
+      "community_name": "vision/index.js",
+      "norm_label": "surfaces.js"
+    },
+    {
+      "label": "pathOf()",
+      "file_type": "code",
+      "source_file": "core/vision/surfaces.js",
+      "source_location": "L8",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "core_vision_surfaces_pathof",
+      "community": 28,
+      "community_name": "vision/index.js",
+      "norm_label": "pathof()"
+    },
+    {
+      "label": "findOpaqueSurfaces()",
+      "file_type": "code",
+      "source_file": "core/vision/surfaces.js",
+      "source_location": "L20",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "core_vision_surfaces_findopaquesurfaces",
+      "community": 28,
+      "community_name": "vision/index.js",
+      "norm_label": "findopaquesurfaces()"
     },
     {
       "label": "watcher.js",
@@ -2151,8 +2353,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "demos_demo_vision",
-      "community": 0,
-      "community_name": "demo-recorder.js",
+      "community": 28,
+      "community_name": "vision/index.js",
       "norm_label": "demo-vision.js"
     },
     {
@@ -2162,8 +2364,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "demos_demo_vision_jsdom",
-      "community": 0,
-      "community_name": "demo-recorder.js",
+      "community": 28,
+      "community_name": "vision/index.js",
       "norm_label": "{ jsdom }"
     },
     {
@@ -2173,8 +2375,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "demos_demo_vision_capturemap_domhash_findopaquesurfaces_resolveviavision_resolveintent_createlocalvisionclassifier_creategeminivisionclassifier",
-      "community": 0,
-      "community_name": "demo-recorder.js",
+      "community": 28,
+      "community_name": "vision/index.js",
       "norm_label": "{ capturemap, domhash, findopaquesurfaces, resolveviavision, resolveintent, createlocalvisionclassifier, creategeminivisionclassifier }"
     },
     {
@@ -2185,8 +2387,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "demos_demo_vision_mockvisionclassifier",
-      "community": 0,
-      "community_name": "demo-recorder.js",
+      "community": 28,
+      "community_name": "vision/index.js",
       "norm_label": "mockvisionclassifier()"
     },
     {
@@ -2197,8 +2399,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "demos_demo_vision_main",
-      "community": 0,
-      "community_name": "demo-recorder.js",
+      "community": 28,
+      "community_name": "vision/index.js",
       "norm_label": "main()"
     },
     {
@@ -4700,7 +4902,7 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "adapters_bridge_tools_index",
-      "target": "adapters_bridge_tools_interact_registerinteracttools",
+      "target": "adapters_bridge_tools_interact_index_registerinteracttools",
       "confidence_score": 1.0
     },
     {
@@ -4749,7 +4951,7 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "adapters_bridge_tools_index_registeralltools",
-      "target": "adapters_bridge_tools_interact_registerinteracttools"
+      "target": "adapters_bridge_tools_interact_index_registerinteracttools"
     },
     {
       "relation": "calls",
@@ -4775,14 +4977,226 @@
       "confidence_score": 1.0
     },
     {
-      "relation": "contains",
+      "relation": "re_exports",
+      "context": "export",
       "confidence": "EXTRACTED",
       "source_file": "adapters/bridge/tools/interact.js",
-      "source_location": "L17",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast",
       "source": "adapters_bridge_tools_interact",
-      "target": "adapters_bridge_tools_interact_registerinteracttools",
+      "target": "adapters_bridge_tools_interact_index",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "re_exports",
+      "context": "re-export",
+      "confidence": "EXTRACTED",
+      "source_file": "adapters/bridge/tools/interact.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact",
+      "target": "adapters_bridge_tools_interact_index_registerinteracttools",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "adapters/bridge/tools/interact/idle.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact_idle",
+      "target": "adapters_bridge_tools_interact_idle_registeridletool",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "adapters/bridge/tools/interact/index.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact_index",
+      "target": "adapters_bridge_tools_interact_idle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "adapters/bridge/tools/interact/index.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact_index",
+      "target": "adapters_bridge_tools_interact_idle_registeridletool",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "adapters/bridge/tools/interact/index.js",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact_index_registerinteracttools",
+      "target": "adapters_bridge_tools_interact_idle_registeridletool"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "adapters/bridge/tools/interact/index.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact_index",
+      "target": "adapters_bridge_tools_interact_index_registerinteracttools",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "adapters/bridge/tools/interact/index.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact_index",
+      "target": "adapters_bridge_tools_interact_keyboard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "adapters/bridge/tools/interact/index.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact_index",
+      "target": "adapters_bridge_tools_interact_keyboard_registerkeyboardtools",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "adapters/bridge/tools/interact/index.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact_index",
+      "target": "adapters_bridge_tools_interact_mouse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "adapters/bridge/tools/interact/index.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact_index",
+      "target": "adapters_bridge_tools_interact_mouse_registermousetools",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "adapters/bridge/tools/interact/index.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact_index",
+      "target": "adapters_bridge_tools_interact_scroll",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "adapters/bridge/tools/interact/index.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact_index",
+      "target": "adapters_bridge_tools_interact_scroll_registerscrolltool",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "adapters/bridge/tools/interact/index.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact_index_registerinteracttools",
+      "target": "adapters_bridge_tools_interact_keyboard_registerkeyboardtools"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "adapters/bridge/tools/interact/index.js",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact_index_registerinteracttools",
+      "target": "adapters_bridge_tools_interact_mouse_registermousetools"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "adapters/bridge/tools/interact/index.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact_index_registerinteracttools",
+      "target": "adapters_bridge_tools_interact_scroll_registerscrolltool"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "adapters/bridge/tools/interact/keyboard.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact_keyboard",
+      "target": "adapters_bridge_tools_interact_keyboard_registerkeyboardtools",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "adapters/bridge/tools/interact/mouse.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact_mouse",
+      "target": "adapters_bridge_tools_interact_mouse_registermousetools",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "adapters/bridge/tools/interact/scroll.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "adapters_bridge_tools_interact_scroll",
+      "target": "adapters_bridge_tools_interact_scroll_registerscrolltool",
       "confidence_score": 1.0
     },
     {
@@ -6396,54 +6810,6 @@
       "confidence_score": 1.0
     },
     {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "core/index.js",
-      "source_location": "L17",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "core_index",
-      "target": "core_vision_creategeminivisionclassifier",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "core/index.js",
-      "source_location": "L17",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "core_index",
-      "target": "core_vision_createlocalvisionclassifier",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "core/index.js",
-      "source_location": "L17",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "core_index",
-      "target": "core_vision_findopaquesurfaces",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "core/index.js",
-      "source_location": "L17",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "core_index",
-      "target": "core_vision_resolveviavision",
-      "confidence_score": 1.0
-    },
-    {
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -6947,72 +7313,261 @@
     {
       "relation": "indirect_call",
       "confidence": "INFERRED",
-      "source_file": "core/vision.js",
-      "source_location": "L328",
+      "source_file": "core/vision/gemini-classifier.js",
+      "source_location": "L86",
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
-      "source": "core_vision",
-      "target": "core_vision_creategeminivisionclassifier",
+      "source": "core_vision_gemini_classifier",
+      "target": "core_vision_gemini_classifier_creategeminivisionclassifier",
       "confidence_score": 0.5
     },
     {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "core/vision.js",
-      "source_location": "L327",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "core/vision/index.js",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast",
-      "context": "collection",
-      "source": "core_vision",
-      "target": "core_vision_createlocalvisionclassifier",
-      "confidence_score": 0.5
+      "source": "core_vision_index",
+      "target": "core_vision_gemini_classifier",
+      "confidence_score": 1.0
     },
     {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "core/vision.js",
-      "source_location": "L325",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "core/vision/index.js",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast",
-      "context": "collection",
-      "source": "core_vision",
-      "target": "core_vision_findopaquesurfaces",
-      "confidence_score": 0.5
+      "source": "core_vision_index",
+      "target": "core_vision_gemini_classifier_creategeminivisionclassifier",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "core/vision.js",
-      "source_location": "L31",
+      "source_file": "core/vision/index.js",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "core_vision",
-      "target": "core_vision_pathof",
+      "source": "core_vision_index",
+      "target": "core_vision_index_creategeminivisionclassifier",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "core/vision/index.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "core_vision_index",
+      "target": "core_vision_index_createlocalvisionclassifier",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "core/vision/index.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "core_vision_index",
+      "target": "core_vision_index_findopaquesurfaces_pathof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "core/vision/index.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "core_vision_index",
+      "target": "core_vision_index_resolveviavision",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "core/vision/index.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "core_vision_index",
+      "target": "core_vision_local_classifier",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "core/vision/index.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "core_vision_index",
+      "target": "core_vision_local_classifier_createlocalvisionclassifier",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "core/vision/index.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "core_vision_index",
+      "target": "core_vision_resolver",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "core/vision/index.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "core_vision_index",
+      "target": "core_vision_resolver_resolveviavision",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "core/vision/index.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "core_vision_index",
+      "target": "core_vision_surfaces",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "core/vision/index.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "core_vision_index",
+      "target": "core_vision_surfaces_findopaquesurfaces",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "core/vision/index.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "core_vision_index",
+      "target": "core_vision_surfaces_pathof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "demos/demo-vision.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "demos_demo_vision",
+      "target": "core_vision_index_resolveviavision",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "demos/demo-vision.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "demos_demo_vision",
+      "target": "core_vision_index_createlocalvisionclassifier",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "demos/demo-vision.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "demos_demo_vision",
+      "target": "core_vision_index_creategeminivisionclassifier",
       "confidence_score": 1.0
     },
     {
       "relation": "indirect_call",
       "confidence": "INFERRED",
-      "source_file": "core/vision.js",
-      "source_location": "L326",
+      "source_file": "core/vision/local-classifier.js",
+      "source_location": "L124",
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
-      "source": "core_vision",
-      "target": "core_vision_resolveviavision",
+      "source": "core_vision_local_classifier",
+      "target": "core_vision_local_classifier_createlocalvisionclassifier",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "core/vision/resolver.js",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "core_vision_resolver",
+      "target": "core_vision_resolver_resolveviavision",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "core/vision/surfaces.js",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "core_vision_surfaces",
+      "target": "core_vision_surfaces_findopaquesurfaces",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "core/vision/surfaces.js",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "core_vision_surfaces",
+      "target": "core_vision_surfaces_pathof",
       "confidence_score": 0.5
     },
     {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
-      "source_file": "core/vision.js",
-      "source_location": "L23",
+      "source_file": "core/vision/surfaces.js",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "core_vision_findopaquesurfaces",
-      "target": "core_vision_pathof",
+      "source": "core_vision_surfaces_findopaquesurfaces",
+      "target": "core_vision_surfaces_pathof",
       "confidence_score": 1.0
     },
     {
@@ -8806,5 +9361,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "d4909545541dc20f609240245a7bad7c87910c26"
+  "built_at_commit": "0b368fba0b8106d1745a6a4e9892b88af3438d30"
 }

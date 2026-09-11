@@ -135,8 +135,8 @@
     "semantic_hash": "8fdeb8aeff48062472e1e09b86c32d30"
   },
   "core/vision.js": {
-    "mtime": 1789099590.633111,
-    "ast_hash": "07b5d8a9a80794c7b652d6979335fe9b",
+    "mtime": 1789101016.1962118,
+    "ast_hash": "3391544300c586a628469a01819953cf",
     "semantic_hash": ""
   },
   "core/watcher.js": {
@@ -180,8 +180,8 @@
     "semantic_hash": ""
   },
   "adapters/bridge/tools/interact.js": {
-    "mtime": 1789020544.2028615,
-    "ast_hash": "d5075a57cb25a5d9bc1cce68343d051a",
+    "mtime": 1789101090.7211099,
+    "ast_hash": "c80cdc2d4fb30886e1d58abb05aba04d",
     "semantic_hash": ""
   },
   ".agents/AGENTS.md": {
@@ -252,6 +252,56 @@
   "BENCHMARK.md": {
     "mtime": 1789100707.4076335,
     "ast_hash": "0d70fb77a2a804b8229e960033abff2b",
+    "semantic_hash": ""
+  },
+  "adapters/bridge/tools/interact/idle.js": {
+    "mtime": 1789101078.3391268,
+    "ast_hash": "f34cbad3d827e14f42d7c8d326cbeb1f",
+    "semantic_hash": ""
+  },
+  "adapters/bridge/tools/interact/index.js": {
+    "mtime": 1789101083.6311197,
+    "ast_hash": "6879ba2bcfe1a2e8296c84ede0f3e0c0",
+    "semantic_hash": ""
+  },
+  "adapters/bridge/tools/interact/keyboard.js": {
+    "mtime": 1789101060.9501507,
+    "ast_hash": "30210a8a933b8805adaa573738e4cdac",
+    "semantic_hash": ""
+  },
+  "adapters/bridge/tools/interact/mouse.js": {
+    "mtime": 1789101069.5451388,
+    "ast_hash": "8112db25d3b9a8bb0267a03ee28f415e",
+    "semantic_hash": ""
+  },
+  "adapters/bridge/tools/interact/scroll.js": {
+    "mtime": 1789101052.9201617,
+    "ast_hash": "661fabebf2358cb20d2ee32e362b6e14",
+    "semantic_hash": ""
+  },
+  "core/vision/gemini-classifier.js": {
+    "mtime": 1789100992.4342442,
+    "ast_hash": "724108c03a7458e460f773ca573a4e2a",
+    "semantic_hash": ""
+  },
+  "core/vision/index.js": {
+    "mtime": 1789101004.8292272,
+    "ast_hash": "2d6d32293ffb863985016b39447fef7f",
+    "semantic_hash": ""
+  },
+  "core/vision/local-classifier.js": {
+    "mtime": 1789100981.598259,
+    "ast_hash": "05c9bbc0f7cefdc1a4a0bf3616efdef3",
+    "semantic_hash": ""
+  },
+  "core/vision/resolver.js": {
+    "mtime": 1789100962.1332855,
+    "ast_hash": "0eefae7cf94bf85b7651f0c73d50da70",
+    "semantic_hash": ""
+  },
+  "core/vision/surfaces.js": {
+    "mtime": 1789100933.9453242,
+    "ast_hash": "aec4b3f1547b88b2a93f4c2ec4229962",
     "semantic_hash": ""
   }
 }

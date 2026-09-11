@@ -8,7 +8,7 @@
   "6": "manifest.json",
   "7": "content-script.js",
   "8": "download-vision-model.js",
-  "9": "BridgeState",
+  "9": ".resolve",
   "10": "mock-extension.js",
   "11": "MapStore",
   "12": "background.js",
@@ -27,5 +27,6 @@
   "25": "check-graph-freshness.js",
   "26": "brave-bridge.js",
   "27": "4. Engineering Bottlenecks Solved During Development",
-  "28": "recorder.js"
+  "28": "vision/index.js",
+  "29": "server.js"
 }

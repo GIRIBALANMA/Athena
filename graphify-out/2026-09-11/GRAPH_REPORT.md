@@ -1,12 +1,12 @@
 # Graph Report - Athena  (2026-09-11)
 
 ## Corpus Check
-- 51 files · ~22,141 words
+- 51 files · ~22,252 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 330 nodes · 432 edges · 28 communities (22 shown, 6 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.59)
+- 336 nodes · 438 edges · 29 communities (23 shown, 6 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.59)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
@@ -24,7 +24,7 @@
 - manifest.json
 - content-script.js
 - download-vision-model.js
-- .resolve
+- BridgeState
 - mock-extension.js
 - MapStore
 - background.js
@@ -41,7 +41,8 @@
 - check-sync.js
 - check-graph-freshness.js
 - brave-bridge.js
-- 2. Core Problems Encountered & Architectural Solutions
+- 4. Engineering Bottlenecks Solved During Development
+- recorder.js
 
 ## God Nodes (most connected - your core abstractions)
 1. `StateGraph` - 11 edges
@@ -70,15 +71,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (28 total, 6 thin omitted)
+## Communities (29 total, 6 thin omitted)
 
 ### Community 0 - "demo-recorder.js"
 Cohesion: 0.09
 Nodes (27): crypto, domHash(), structuralSignature(), { captureMap }, { domHash }, { MapStore }, { patchMap }, { SessionRecorder } (+19 more)
 
 ### Community 1 - "core/index.js"
-Cohesion: 0.12
-Nodes (27): captureMap(), {
+Cohesion: 0.19
+Nodes (21): {
   INTERACTABLE_TAGS,
   TEXT_BEARING_TAGS,
   isInteractable,
@@ -86,7 +87,7 @@ Nodes (27): captureMap(), {
   domPath,
   semanticKey,
   stableId
-}, crypto, domPath(), INTERACTABLE_TAGS, isInteractable(), labelFor(), semanticKey() (+19 more)
+}, crypto, domPath(), INTERACTABLE_TAGS, isInteractable(), labelFor(), semanticKey(), stableId() (+13 more)
 
 ### Community 2 - "tools/index.js"
 Cohesion: 0.16
@@ -112,9 +113,9 @@ Nodes (10): captureUiMap(), executeAction(), findByDomPath(), INTERACTABLE_TAGS,
 Cohesion: 0.40
 Nodes (3): pullResult, { spawnSync }, whichResult
 
-### Community 9 - ".resolve"
-Cohesion: 0.29
-Nodes (7): main(), reloadTab(), text(), main(), reloadTab(), text(), resolveIntent()
+### Community 9 - "BridgeState"
+Cohesion: 0.18
+Nodes (8): BridgeState, main(), reloadTab(), text(), main(), reloadTab(), text(), resolveIntent()
 
 ### Community 10 - "mock-extension.js"
 Cohesion: 0.32
@@ -160,12 +161,16 @@ Nodes (9): builtFromMatch, { execSync }, fs, graphShort, headShort, minLen, path
 Cohesion: 0.31
 Nodes (8): connect(), contentScriptSource, fs, getTabConnection(), getTabs(), handle(), path, tabWsCache
 
-### Community 27 - "2. Core Problems Encountered & Architectural Solutions"
-Cohesion: 0.17
-Nodes (11): 1. Executive Summary & Benchmark Matrix, 2. Core Problems Encountered & Architectural Solutions, 3. Real-World Validation Log (EduRAG Application), 4. Conclusion & Architectural Recommendation, Athena & Qwen3-VL: Engineering Benchmark & Development Post-Mortem, Problem 1: Massive Token Bloat & Context Window Compaction, Problem 2: Fragile Dynamic Selectors & Modern SPA Styling, Problem 3: The "Opaque Surface" Blind Spot (Canvas / WebGL / Diagrams) (+3 more)
+### Community 27 - "4. Engineering Bottlenecks Solved During Development"
+Cohesion: 0.11
+Nodes (17): 1. Executive Summary & Benchmark Matrix, 1. Pure Vision / "Computer Use" (Anthropic, SeeClick, CogAgent, Skyvern), 2. Landscape Analysis: Existing Solutions & Why They Fall Short, 2. Pure DOM / Accessibility-Tree Parsers (Stagehand, Chrome DevTools MCP, Playwright AI), 3. Hybrid Cloud Agents (Browser-Use), 3. Our Stand: The Bimodal Tiered Architecture, 4. Engineering Bottlenecks Solved During Development, 5. Live Test Validation Log (EduRAG-SIH Application) (+9 more)
+
+### Community 28 - "recorder.js"
+Cohesion: 0.26
+Nodes (6): captureMap(), execute(), findByDomPath(), { captureMap }, { execute }, SessionRecorder
 
 ## Knowledge Gaps
-- **142 isolated node(s):** `server`, `PAGES`, `tabState`, `name`, `version` (+137 more)
+- **146 isolated node(s):** `server`, `PAGES`, `tabState`, `name`, `version` (+141 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -174,15 +179,15 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `StateGraph` connect `StateGraph` to `core/index.js`?**
   _High betweenness centrality (0.020) - this node is a cross-community bridge._
-- **Why does `resolveIntent()` connect `.resolve` to `core/index.js`?**
+- **Why does `resolveIntent()` connect `BridgeState` to `core/index.js`, `recorder.js`?**
   _High betweenness centrality (0.017) - this node is a cross-community bridge._
 - **Why does `MapStore` connect `MapStore` to `core/index.js`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
 - **What connects `server`, `PAGES`, `tabState` to the rest of the system?**
-  _142 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _146 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `demo-recorder.js` be split into smaller, more focused modules?**
   _Cohesion score 0.09090909090909091 - nodes in this community are weakly interconnected._
-- **Should `core/index.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.12375533428165007 - nodes in this community are weakly interconnected._
 - **Should `package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
+- **Should `bridge/package.json` be split into smaller, more focused modules?**
+  _Cohesion score 0.125 - nodes in this community are weakly interconnected._
