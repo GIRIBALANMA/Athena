@@ -1,16 +1,16 @@
-# Graph Report - Athena  (2026-09-11)
+# Graph Report - Athena  (2026-12-17)
 
 ## Corpus Check
-- 71 files · ~25,448 words
+- 72 files · ~280,760 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 425 nodes · 549 edges · 37 communities (30 shown, 7 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 31 edges (avg confidence: 0.57)
+- 451 nodes · 585 edges · 37 communities (30 shown, 7 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 32 edges (avg confidence: 0.57)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8a62c99f`
+- Built from commit: `eccb1055`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -52,10 +52,10 @@
 1. `StateGraph` - 11 edges
 2. `scripts` - 11 edges
 3. `UI Map Agent — Implementation Spec` - 11 edges
-4. `VisionProvider` - 10 edges
-5. `SETUP.md — Running Athena as an MCP Server` - 10 edges
-6. `memory.md — UI Map Agent` - 10 edges
-7. `BridgeState` - 9 edges
+4. `BridgeState` - 10 edges
+5. `VisionProvider` - 10 edges
+6. `SETUP.md — Running Athena as an MCP Server` - 10 edges
+7. `memory.md — UI Map Agent` - 10 edges
 8. `registerAllTools()` - 8 edges
 9. `registerInteractTools()` - 8 edges
 10. `domHash()` - 8 edges
@@ -82,8 +82,8 @@ Cohesion: 0.10
 Nodes (23): crypto, domHash(), structuralSignature(), { captureMap }, { domHash }, { MapStore }, { patchMap }, { SessionRecorder } (+15 more)
 
 ### Community 1 - "core/index.js"
-Cohesion: 0.15
-Nodes (22): captureMap(), {
+Cohesion: 0.13
+Nodes (23): captureMap(), {
   INTERACTABLE_TAGS,
   TEXT_BEARING_TAGS,
   isInteractable,
@@ -91,7 +91,7 @@ Nodes (22): captureMap(), {
   domPath,
   semanticKey,
   stableId
-}, crypto, domPath(), INTERACTABLE_TAGS, isInteractable(), labelFor(), semanticKey() (+14 more)
+}, crypto, domPath(), INTERACTABLE_TAGS, isInteractable(), labelFor(), semanticKey() (+15 more)
 
 ### Community 2 - "tools/index.js"
 Cohesion: 0.17
@@ -106,8 +106,8 @@ Cohesion: 0.12
 Nodes (15): author, dependencies, @modelcontextprotocol/sdk, ws, description, keywords, license, main (+7 more)
 
 ### Community 6 - "manifest.json"
-Cohesion: 0.13
-Nodes (14): action, default_title, background, service_worker, content_scripts, description, host_permissions, manifest_version (+6 more)
+Cohesion: 0.07
+Nodes (27): action, default_icon, default_title, background, service_worker, content_scripts, 128, 16 (+19 more)
 
 ### Community 7 - "content-script.js"
 Cohesion: 0.18
@@ -174,8 +174,8 @@ Cohesion: 0.05
 Nodes (25): { captureMap, domHash, findOpaqueSurfaces, resolveViaVision, resolveIntent, createLocalVisionClassifier, createGeminiVisionClassifier, NullVisionProvider }, { JSDOM }, main(), mockVisionClassifier(), createGeminiVisionClassifier(), createLocalVisionClassifier(), { CustomVisionProvider }, { findOpaqueSurfaces, pathOf } (+17 more)
 
 ### Community 29 - "server.js"
-Cohesion: 0.14
-Nodes (8): createExtensionBridge(), freePort(), bridge, server, state, transport, WS_PORT, BridgeState
+Cohesion: 0.10
+Nodes (17): closeAllCdpConnections(), __dirname, __filename, getTabConnection(), getTabs(), handleCdpCall(), isCdpAvailable(), tabWsCache (+9 more)
 
 ### Community 30 - "Vision Providers"
 Cohesion: 0.22
@@ -186,23 +186,23 @@ Cohesion: 0.29
 Nodes (5): args, browser, fs, path, { spawn }
 
 ## Knowledge Gaps
-- **172 isolated node(s):** `server`, `PAGES`, `tabState`, `name`, `version` (+167 more)
+- **185 isolated node(s):** `__filename`, `__dirname`, `tabWsCache`, `server`, `PAGES` (+180 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `BridgeState` connect `server.js` to `.resolve`?**
+- **Why does `BridgeState` connect `server.js` to `.resolve`, `core/index.js`?**
   _High betweenness centrality (0.021) - this node is a cross-community bridge._
 - **Why does `StateGraph` connect `StateGraph` to `core/index.js`, `server.js`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
-- **What connects `server`, `PAGES`, `tabState` to the rest of the system?**
-  _172 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
+- **What connects `__filename`, `__dirname`, `tabWsCache` to the rest of the system?**
+  _185 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `demo-recorder.js` be split into smaller, more focused modules?**
   _Cohesion score 0.10344827586206896 - nodes in this community are weakly interconnected._
 - **Should `core/index.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.14583333333333334 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.13445378151260504 - nodes in this community are weakly interconnected._
 - **Should `scripts` be split into smaller, more focused modules?**
   _Cohesion score 0.09090909090909091 - nodes in this community are weakly interconnected._
 - **Should `bridge/package.json` be split into smaller, more focused modules?**

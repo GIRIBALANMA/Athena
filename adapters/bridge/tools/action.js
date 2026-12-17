@@ -26,7 +26,7 @@ export function registerActionTools(server, { bridge, state }) {
         return { content: [{ type: 'text', text: JSON.stringify({ ok: false, reason: 'element_not_in_last_capture' }) }] };
       }
 
-      if (action === 'type' && text !== undefined) {
+      if ((action === 'type' || action === 'navigate') && text !== undefined) {
         element.__typeText = text;
       }
 

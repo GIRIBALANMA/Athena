@@ -66,6 +66,37 @@ export function registerIntentTools(server, { bridge, state }) {
   );
 
   server.registerTool(
+    'query_ui',
+    {
+      title: 'Query the cached UI map (Graphify-style search)',
+      description:
+        'Searches the indexed UI map for a tab by keywords, phrase, or role and returns only the top ranked matches. Auto-captures and caches the page on first query if not yet indexed.',
+      inputSchema: {
+        tabId: z.number().describe('The tab ID to query'),
+        query: z.string().optional().describe('Keywords or natural-language phrase (e.g. "sign in", "search box", "checkout")'),
+        role: z.string().optional().describe('Optional element role filter (e.g. "button", "link", "input")'),
+        interactableOnly: z.boolean().default(true).describe('Only return interactable elements (set false to include headings/labels)'),
+        limit: z.number().int().min(1).max(50).default(10).describe('Maximum matching elements to return'),
+        refresh: z.boolean().default(false).describe('Force a fresh page capture before querying')
+      }
+    },
+    async ({ tabId, query, role, interactableOnly, limit, refresh }) => {
+      let uiMap = state.lastUiMapByTab.get(tabId);
+      if (!uiMap || refresh) {
+        uiMap = await bridge.callExtension('capture', { tabId });
+        state.recordCapture(tabId, uiMap);
+      }
+      const matchReport = state.search(tabId, { query, role, interactableOnly, limit });
+      return {
+        content: [{
+          type: 'text',
+          text: JSON.stringify({ domHash: uiMap.domHash, ...matchReport })
+        }]
+      };
+    }
+  );
+
+  server.registerTool(
     'get_vision_status',
     {
       title: 'Get Athena Vision status',

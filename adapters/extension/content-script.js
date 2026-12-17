@@ -82,7 +82,21 @@ function semanticKey(node) {
 /** Real box coordinates via the standard DOM -- no CDP needed. */
 function boxFor(node) {
   const rect = node.getBoundingClientRect();
-  if (rect.width === 0 && rect.height === 0) return null; // not rendered
+  if (rect.width === 0 && rect.height === 0) {
+    if (node.offsetWidth > 0 || node.offsetHeight > 0) {
+      return {
+        x: node.offsetLeft + window.scrollX,
+        y: node.offsetTop + window.scrollY,
+        w: node.offsetWidth,
+        h: node.offsetHeight
+      };
+    }
+    // Background tab or hidden layout container with visible text/action
+    if (node.textContent && node.textContent.trim().length > 0) {
+      return { x: 0, y: 0, w: 1, h: 1 };
+    }
+    return null;
+  }
   return {
     x: rect.left + window.scrollX,
     y: rect.top + window.scrollY,
@@ -131,6 +145,8 @@ function captureUiMap(urlPattern) {
   return {
     urlPattern: urlPattern || location.href,
     domHash: 'sha_' + quickHash(structuralParts.join('|')),
+    structuralCount: structuralParts.length,
+    structuralSample: structuralParts.slice(0, 20),
     capturedAt: new Date().toISOString(),
     elements
   };
@@ -138,6 +154,21 @@ function captureUiMap(urlPattern) {
 
 function executeAction(element, action) {
   if (!element) return { ok: false, reason: 'no_element' };
+
+  if (action === 'navigate') {
+    const targetUrl = element.__typeText || element.attributes?.href;
+    if (targetUrl) {
+      window.location.href = targetUrl;
+      return { ok: true, action: 'navigate', url: targetUrl };
+    }
+    return { ok: false, reason: 'no_target_url' };
+  }
+
+  if (action === 'reload') {
+    window.location.reload();
+    return { ok: true, action: 'reload' };
+  }
+
   let node = document.querySelector(`[data-uimap-marker="${element.id}"]`) || findByDomPath(element.domPath);
   if (!node) {
     try {
@@ -171,6 +202,14 @@ function executeAction(element, action) {
     node.click(); // native DOM click -- works identically in every browser
     return { ok: true, elementId: element.id, action };
   }
+  if (action === 'navigate') {
+    const targetUrl = element.__typeText || element.attributes?.href;
+    if (targetUrl) {
+      window.location.href = targetUrl;
+      return { ok: true, action: 'navigate', url: targetUrl };
+    }
+    return { ok: false, reason: 'no_target_url' };
+  }
   if (action === 'type') {
     node.focus();
     const value = element.__typeText || '';
@@ -180,6 +219,21 @@ function executeAction(element, action) {
     } else {
       node.value = value;
     }
+
+    try {
+      const script = document.createElement('script');
+      script.textContent = `
+        (() => {
+          const el = document.activeElement;
+          if (el && el._valueTracker) {
+            el._valueTracker.setValue('');
+          }
+        })();
+      `;
+      (document.head || document.documentElement).appendChild(script);
+      script.remove();
+    } catch (e) {}
+
     node.dispatchEvent(new Event('input', { bubbles: true }));
     node.dispatchEvent(new Event('change', { bubbles: true }));
     return { ok: true, elementId: element.id, action };
@@ -273,6 +327,21 @@ function typeAtFocus({ text, append, element }) {
   } else {
     node.value = newValue;
   }
+
+  try {
+    const script = document.createElement('script');
+    script.textContent = `
+      (() => {
+        const el = document.activeElement;
+        if (el && el._valueTracker) {
+          el._valueTracker.setValue('');
+        }
+      })();
+    `;
+    (document.head || document.documentElement).appendChild(script);
+    script.remove();
+  } catch (e) {}
+
   node.dispatchEvent(new Event('input', { bubbles: true }));
   node.dispatchEvent(new Event('change', { bubbles: true }));
   return { ok: true, action: 'typeAtFocus', typed: text, append: !!append };
@@ -386,6 +455,7 @@ function waitForIdle({ settleMs = 500, timeoutMs = 5000, selector, present = tru
 }
 
 function findByDomPath(path) {
+  if (!path || typeof path !== 'string') return null;
   const segments = path.split('>');
   let ctx = document.body;
   outer: for (let i = 2; i < segments.length; i++) {

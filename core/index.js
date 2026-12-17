@@ -11,7 +11,7 @@ const {
 const { domHash } = require('./hash');
 const { MapStore } = require('./store');
 const { patchMap } = require('./watcher');
-const { resolveIntent, execute } = require('./planner');
+const { resolveIntent, searchUiMap, execute } = require('./planner');
 const { StateGraph } = require('./graph');
 const { SessionRecorder } = require('./recorder');
 const {
@@ -44,6 +44,7 @@ module.exports = {
 
   // Planning & Execution
   resolveIntent,
+  searchUiMap,
   execute,
 
   // State Graph & Action Recording

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo.png" alt="Athena Logo" width="220" />
+</p>
+
 # Athena
 
 **Deterministic Precomputed UI Map Engine for Browser AI Agents**

@@ -2,7 +2,7 @@ import graphModule from '../../core/graph.js';
 import plannerModule from '../../core/planner.js';
 import visionModule from '../../plugins/vision/index.js';
 const { StateGraph } = graphModule;
-const { resolveIntent } = plannerModule;
+const { resolveIntent, searchUiMap } = plannerModule;
 const { NullVisionProvider } = visionModule;
 
 /**
@@ -43,6 +43,12 @@ class BridgeState {
     const uiMap = this.lastUiMapByTab.get(tabId);
     if (!uiMap) return null;
     return resolveIntent(uiMap, intent);
+  }
+
+  search(tabId, options) {
+    const uiMap = this.lastUiMapByTab.get(tabId);
+    if (!uiMap) return null;
+    return searchUiMap(uiMap, options);
   }
 
   /** Call after execute+recapture to add the edge and check for promotion. */

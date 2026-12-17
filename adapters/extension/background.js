@@ -67,16 +67,70 @@ async function handle(method, params) {
     return tabs.map((t) => ({ tabId: t.id, url: t.url, title: t.title }));
   }
 
-  if (CONTENT_SCRIPT_METHODS.has(method)) {
+  if (method === 'navigateTab') {
+    const { tabId, url } = params;
+    await browserAPI.tabs.update(tabId, { url });
+    return { ok: true, tabId, url };
+  }
+
+  if (method === 'reloadTab') {
     const { tabId } = params;
-    await ensureContentScript(tabId);
+    await browserAPI.tabs.reload(tabId);
+    return { ok: true, tabId };
+  }
+
+  if (method === 'getCookies') {
+    const cookies = await browserAPI.cookies.getAll({ domain: params.domain || 'attendx-gb.vercel.app' });
+    return cookies.map(c => ({ name: c.name, value: c.value, domain: c.domain, path: c.path, secure: c.secure, httpOnly: c.httpOnly }));
+  }
+
+  if (method === 'setCookie') {
+    const res = await browserAPI.cookies.set(params);
+    return res;
+  }
+
+  if (method === 'evalInTab') {
+    const { tabId, code } = params;
+    const res = await browserAPI.scripting.executeScript({
+      target: { tabId },
+      world: 'MAIN',
+      func: async (codeStr) => {
+        try {
+          const val = window.eval(codeStr);
+          const resolved = val && typeof val.then === 'function' ? await val : val;
+          return { ok: true, value: resolved };
+        } catch (err) {
+          return { ok: false, error: String(err) };
+        }
+      },
+      args: [code]
+    });
+    return res[0]?.result;
+  }
+
+  if (method === 'reloadExtension') {
+    setTimeout(() => {
+      browserAPI.runtime.reload();
+    }, 100);
+    return { ok: true };
+  }
+
+  if (CONTENT_SCRIPT_METHODS.has(method)) {
+    const { tabId, forceInject } = params;
+    await ensureContentScript(tabId, forceInject);
     return await sendToTab(tabId, { method, params });
   }
 
   throw new Error(`unknown method: ${method}`);
 }
 
-async function ensureContentScript(tabId) {
+async function ensureContentScript(tabId, force = false) {
+  if (force) {
+    try {
+      await browserAPI.scripting.executeScript({ target: { tabId }, files: ['content-script.js'] });
+    } catch {}
+    return;
+  }
   try {
     await browserAPI.tabs.sendMessage(tabId, { method: 'ping' });
   } catch {
@@ -87,5 +141,15 @@ async function ensureContentScript(tabId) {
 function sendToTab(tabId, message) {
   return browserAPI.tabs.sendMessage(tabId, message);
 }
+
+// Keep-alive heartbeat: resets Chromium MV3 service worker 30s idle timer
+setInterval(() => {
+  if (browserAPI && browserAPI.runtime && browserAPI.runtime.getPlatformInfo) {
+    browserAPI.runtime.getPlatformInfo(() => {});
+  }
+  if (socket && socket.readyState === WebSocket.OPEN) {
+    socket.send(JSON.stringify({ method: 'ping' }));
+  }
+}, 15000);
 
 connect();

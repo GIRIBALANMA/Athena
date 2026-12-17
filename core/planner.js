@@ -36,6 +36,82 @@ function resolveIntent(uiMap, { role, labelContains, semanticKey } = {}) {
 }
 
 /**
+ * Searches a captured UIMap using keyword/phrase matching and returns a
+ * ranked, bounded slice of matching elements (mirroring `graphify query`)
+ * so agents only receive relevant matches instead of the entire page map.
+ */
+function searchUiMap(uiMap, { query = '', role, interactableOnly = true, limit = 10 } = {}) {
+  if (!uiMap || !Array.isArray(uiMap.elements)) {
+    return { totalElements: 0, totalMatched: 0, returned: 0, truncated: false, results: [] };
+  }
+
+  const maxResults = Math.max(1, Math.min(Number(limit) || 10, 50));
+  const normalizedQuery = String(query || '').trim().toLowerCase();
+  const tokens = normalizedQuery ? normalizedQuery.split(/\s+/).filter(Boolean) : [];
+
+  const scored = [];
+  for (const el of uiMap.elements) {
+    if (interactableOnly && !el.interactable) continue;
+    if (role && el.role !== role) continue;
+
+    const label = (el.label || '').toLowerCase();
+    const elRole = (el.role || '').toLowerCase();
+    const href = (el.attributes?.href || '').toLowerCase();
+    const path = (el.domPath || '').toLowerCase();
+
+    let score = 0;
+    if (tokens.length === 0) {
+      if (!el.label) continue;
+      score = el.interactable ? 10 : 1;
+    } else {
+      if (label === normalizedQuery) score += 100;
+      else if (label.startsWith(normalizedQuery)) score += 60;
+      else if (label.includes(normalizedQuery)) score += 40;
+
+      let tokenHits = 0;
+      for (const tok of tokens) {
+        if (label.includes(tok)) {
+          score += 20;
+          tokenHits++;
+        } else if (elRole.includes(tok)) {
+          score += 10;
+          tokenHits++;
+        } else if (href.includes(tok) || path.includes(tok)) {
+          score += 5;
+          tokenHits++;
+        }
+      }
+      if (tokenHits === 0) continue;
+      if (el.interactable) score += 5;
+    }
+
+    scored.push({ el, score });
+  }
+
+  scored.sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    return (a.el.label || '').length - (b.el.label || '').length;
+  });
+
+  const sliced = scored.slice(0, maxResults).map(({ el }) => ({
+    id: el.id,
+    role: el.role,
+    label: el.label,
+    semanticKey: el.semanticKey,
+    interactable: Boolean(el.interactable),
+    ...(el.attributes?.href ? { href: el.attributes.href } : {})
+  }));
+
+  return {
+    totalElements: uiMap.elements.length,
+    totalMatched: scored.length,
+    returned: sliced.length,
+    truncated: scored.length > maxResults,
+    results: sliced
+  };
+}
+
+/**
  * Executes a resolved element against the live document (click/focus/etc).
  * In production this dispatches a native input event via CDP at
  * element.box coordinates instead of calling .click() directly.
@@ -76,4 +152,4 @@ function findByDomPath(document, path) {
   return ctx;
 }
 
-module.exports = { resolveIntent, execute };
+module.exports = { resolveIntent, searchUiMap, execute };

@@ -1,0 +1,401 @@
+{
+  "communities": {
+    "0": [
+      "core_hash",
+      "core_hash_crypto",
+      "core_hash_domhash",
+      "core_hash_structuralsignature",
+      "core_index_capturemap",
+      "core_index_domhash",
+      "core_index_mapstore",
+      "core_index_patchmap",
+      "core_index_sessionrecorder",
+      "core_index_stategraph",
+      "demos_demo",
+      "demos_demo_capturemap_domhash_mapstore_patchmap_resolveintent_execute",
+      "demos_demo_graph",
+      "demos_demo_graph_capturemap_domhash_stategraph_execute",
+      "demos_demo_graph_jsdom",
+      "demos_demo_graph_main",
+      "demos_demo_jsdom",
+      "demos_demo_main",
+      "demos_demo_persistent",
+      "demos_demo_persistent_capture",
+      "demos_demo_persistent_capturemap_semantickey_domhash_stategraph_resolveintent",
+      "demos_demo_persistent_jsdom",
+      "demos_demo_persistent_main",
+      "demos_demo_recorder",
+      "demos_demo_recorder_capturemap_domhash_stategraph_resolveintent_sessionrecorder",
+      "demos_demo_recorder_jsdom",
+      "demos_demo_recorder_main",
+      "demos_demo_recorder_makepage",
+      "demos_demo_vision",
+      "demos_demo_vision_capturemap_domhash_findopaquesurfaces_resolveviavision_resolveintent",
+      "demos_demo_vision_jsdom",
+      "demos_demo_vision_main",
+      "demos_demo_vision_mockvisionclassifier",
+      "index"
+    ],
+    "1": [
+      "core_capture",
+      "core_capture_interactable_tags_text_bearing_tags_isinteractable_labelfor_dompath_semantickey_stableid",
+      "core_element",
+      "core_element_crypto",
+      "core_element_dompath",
+      "core_element_interactable_tags",
+      "core_element_isinteractable",
+      "core_element_labelfor",
+      "core_element_semantickey",
+      "core_element_stableid",
+      "core_element_text_bearing_tags",
+      "core_index",
+      "core_index_findopaquesurfaces_resolveviavision",
+      "core_index_isinteractable_labelfor_dompath_semantickey_stableid_interactable_tags_text_bearing_tags",
+      "core_index_resolveintent_execute",
+      "core_vision",
+      "core_vision_findopaquesurfaces",
+      "core_vision_pathof",
+      "core_vision_resolveviavision",
+      "core_watcher",
+      "core_watcher_collectelements",
+      "core_watcher_elementfromnode",
+      "core_watcher_isinteractable_labelfor_dompath_stableid_semantickey",
+      "core_watcher_patchmap"
+    ],
+    "2": [
+      "adapters_bridge_extension_bridge",
+      "adapters_bridge_extension_bridge_createextensionbridge",
+      "adapters_bridge_extension_bridge_freeport",
+      "adapters_bridge_server",
+      "adapters_bridge_server_bridge",
+      "adapters_bridge_server_server",
+      "adapters_bridge_server_state",
+      "adapters_bridge_server_transport",
+      "adapters_bridge_tools_action",
+      "adapters_bridge_tools_action_registeractiontools",
+      "adapters_bridge_tools_capture",
+      "adapters_bridge_tools_capture_registercapturetools",
+      "adapters_bridge_tools_graph",
+      "adapters_bridge_tools_graph_registergraphtools",
+      "adapters_bridge_tools_index",
+      "adapters_bridge_tools_index_registeralltools",
+      "adapters_bridge_tools_intent",
+      "adapters_bridge_tools_intent_registerintenttools",
+      "adapters_bridge_tools_tabs",
+      "adapters_bridge_tools_tabs_registertabstools"
+    ],
+    "3": [
+      "jsdom",
+      "package",
+      "package_author",
+      "package_dependencies",
+      "package_dependencies_jsdom",
+      "package_description",
+      "package_keywords",
+      "package_license",
+      "package_main",
+      "package_name",
+      "package_scripts",
+      "package_scripts_demo",
+      "package_scripts_demo_graph",
+      "package_scripts_demo_persistent",
+      "package_scripts_demo_recorder",
+      "package_scripts_demo_vision",
+      "package_scripts_test",
+      "package_version"
+    ],
+    "4": [
+      "adapters_bridge_state",
+      "adapters_bridge_state_bridgestate",
+      "adapters_bridge_state_bridgestate_constructor",
+      "adapters_bridge_state_bridgestate_recordcapture",
+      "adapters_bridge_state_bridgestate_recordtransition",
+      "adapters_bridge_state_bridgestate_trackforpromotion",
+      "core_graph",
+      "core_graph_stategraph",
+      "core_graph_stategraph_addglobaltransition",
+      "core_graph_stategraph_addstate",
+      "core_graph_stategraph_addtransition",
+      "core_graph_stategraph_constructor",
+      "core_graph_stategraph_findpath",
+      "core_graph_stategraph_getstate",
+      "core_graph_stategraph_outgoingedges",
+      "core_graph_stategraph_size",
+      "core_graph_stategraph_stateid"
+    ],
+    "5": [
+      "adapters_bridge_package",
+      "adapters_bridge_package_author",
+      "adapters_bridge_package_dependencies",
+      "adapters_bridge_package_dependencies_modelcontextprotocol_sdk",
+      "adapters_bridge_package_dependencies_ws",
+      "adapters_bridge_package_description",
+      "adapters_bridge_package_keywords",
+      "adapters_bridge_package_license",
+      "adapters_bridge_package_main",
+      "adapters_bridge_package_name",
+      "adapters_bridge_package_scripts",
+      "adapters_bridge_package_scripts_test",
+      "adapters_bridge_package_type",
+      "adapters_bridge_package_version",
+      "modelcontextprotocol_sdk",
+      "ws"
+    ],
+    "6": [
+      "adapters_extension_manifest",
+      "adapters_extension_manifest_action",
+      "adapters_extension_manifest_action_default_title",
+      "adapters_extension_manifest_background",
+      "adapters_extension_manifest_background_service_worker",
+      "adapters_extension_manifest_content_scripts",
+      "adapters_extension_manifest_description",
+      "adapters_extension_manifest_host_permissions",
+      "adapters_extension_manifest_manifest_version",
+      "adapters_extension_manifest_name",
+      "adapters_extension_manifest_permissions",
+      "adapters_extension_manifest_version",
+      "ref_all_urls",
+      "ref_scripting",
+      "ref_tabs"
+    ],
+    "7": [
+      "adapters_extension_content_script",
+      "adapters_extension_content_script_boxfor",
+      "adapters_extension_content_script_captureuimap",
+      "adapters_extension_content_script_dompath",
+      "adapters_extension_content_script_executeaction",
+      "adapters_extension_content_script_findbydompath",
+      "adapters_extension_content_script_interactable_tags",
+      "adapters_extension_content_script_isinteractable",
+      "adapters_extension_content_script_labelfor",
+      "adapters_extension_content_script_quickhash",
+      "adapters_extension_content_script_semantickey",
+      "adapters_extension_content_script_text_bearing_tags"
+    ],
+    "8": [
+      "core_capture_capturemap",
+      "core_planner",
+      "core_planner_execute",
+      "core_planner_findbydompath",
+      "core_recorder",
+      "core_recorder_capturemap",
+      "core_recorder_execute",
+      "core_recorder_sessionrecorder",
+      "core_recorder_sessionrecorder_capturecurrent",
+      "core_recorder_sessionrecorder_constructor",
+      "core_recorder_sessionrecorder_recordaction",
+      "core_recorder_sessionrecorder_trackforpromotion"
+    ],
+    "9": [
+      "adapters_bridge_state_bridgestate_resolve",
+      "adapters_bridge_test_real",
+      "adapters_bridge_test_real_main",
+      "adapters_bridge_test_real_reloadtab",
+      "adapters_bridge_test_real_text",
+      "adapters_bridge_test_stress",
+      "adapters_bridge_test_stress_main",
+      "adapters_bridge_test_stress_reloadtab",
+      "adapters_bridge_test_stress_text",
+      "core_planner_resolveintent"
+    ],
+    "10": [
+      "adapters_bridge_mock_extension",
+      "adapters_bridge_mock_extension_connectmockextension",
+      "adapters_bridge_mock_extension_handle",
+      "adapters_bridge_mock_extension_pages",
+      "adapters_bridge_mock_extension_tabstate",
+      "adapters_bridge_test_e2e",
+      "adapters_bridge_test_e2e_main",
+      "adapters_bridge_test_e2e_text"
+    ],
+    "11": [
+      "core_store",
+      "core_store_mapstore",
+      "core_store_mapstore_constructor",
+      "core_store_mapstore_get",
+      "core_store_mapstore_has",
+      "core_store_mapstore_key",
+      "core_store_mapstore_set",
+      "core_store_mapstore_size"
+    ],
+    "12": [
+      "adapters_extension_background",
+      "adapters_extension_background_connect",
+      "adapters_extension_background_ensurecontentscript",
+      "adapters_extension_background_handle",
+      "adapters_extension_background_logtoserver",
+      "adapters_extension_background_sendtotab"
+    ],
+    "13": [
+      "adapters_bridge_inspect_page",
+      "adapters_bridge_inspect_page_main"
+    ],
+    "14": [
+      "adapters_bridge_logger",
+      "adapters_bridge_logger_server"
+    ]
+  },
+  "cohesion": {
+    "0": 0.09090909090909091,
+    "1": 0.213768115942029,
+    "2": 0.16842105263157894,
+    "3": 0.1111111111111111,
+    "4": 0.15441176470588236,
+    "5": 0.125,
+    "6": 0.13333333333333333,
+    "7": 0.25757575757575757,
+    "8": 0.25757575757575757,
+    "9": 0.28888888888888886,
+    "10": 0.32142857142857145,
+    "11": 0.35714285714285715,
+    "12": 0.6,
+    "13": 1.0,
+    "14": 1.0
+  },
+  "gods": [
+    {
+      "id": "core_graph_stategraph",
+      "label": "StateGraph",
+      "degree": 11
+    },
+    {
+      "id": "core_hash_domhash",
+      "label": "domHash()",
+      "degree": 8
+    },
+    {
+      "id": "core_store_mapstore",
+      "label": "MapStore",
+      "degree": 8
+    },
+    {
+      "id": "core_watcher_elementfromnode",
+      "label": "elementFromNode()",
+      "degree": 8
+    },
+    {
+      "id": "adapters_bridge_state_bridgestate",
+      "label": "BridgeState",
+      "degree": 7
+    },
+    {
+      "id": "adapters_bridge_tools_index_registeralltools",
+      "label": "registerAllTools()",
+      "degree": 7
+    },
+    {
+      "id": "core_element_labelfor",
+      "label": "labelFor()",
+      "degree": 7
+    },
+    {
+      "id": "package_scripts",
+      "label": "scripts",
+      "degree": 7
+    },
+    {
+      "id": "core_element_isinteractable",
+      "label": "isInteractable()",
+      "degree": 6
+    },
+    {
+      "id": "core_element_dompath",
+      "label": "domPath()",
+      "degree": 6
+    }
+  ],
+  "surprises": [
+    {
+      "source": "main()",
+      "target": "domHash()",
+      "source_files": [
+        "demos/demo-graph.js",
+        "core/hash.js"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; peripheral node `main()` unexpectedly reaches hub `domHash()`"
+    },
+    {
+      "source": "main()",
+      "target": "domHash()",
+      "source_files": [
+        "demos/demo.js",
+        "core/hash.js"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; peripheral node `main()` unexpectedly reaches hub `domHash()`"
+    },
+    {
+      "source": "capture()",
+      "target": "domHash()",
+      "source_files": [
+        "demos/demo-persistent.js",
+        "core/hash.js"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories"
+    },
+    {
+      "source": "main()",
+      "target": "domHash()",
+      "source_files": [
+        "demos/demo-recorder.js",
+        "core/hash.js"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories"
+    },
+    {
+      "source": "main()",
+      "target": "domHash()",
+      "source_files": [
+        "demos/demo-vision.js",
+        "core/hash.js"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `StateGraph` connect `StateGraph` to `core/index.js`?",
+      "why": "High betweenness centrality (0.052) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `resolveIntent()` connect `.resolve` to `recorder.js`, `core/index.js`?",
+      "why": "High betweenness centrality (0.044) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `MapStore` connect `MapStore` to `core/index.js`?",
+      "why": "High betweenness centrality (0.035) - this node is a cross-community bridge."
+    },
+    {
+      "type": "verify_inferred",
+      "question": "Are the 6 inferred relationships involving `domHash()` (e.g. with `hash.js` and `main()`) actually correct?",
+      "why": "`domHash()` has 6 INFERRED edges - model-reasoned connections that need verification."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `server`, `PAGES`, `tabState` to the rest of the system?",
+      "why": "63 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `demo-recorder.js` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.09090909090909091 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `package.json` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected."
+    }
+  ]
+}

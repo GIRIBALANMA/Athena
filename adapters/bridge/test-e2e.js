@@ -1,5 +1,6 @@
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { fileURLToPath } from 'url';
 
 function text(result) {
   return JSON.parse(result.content[0].text);
@@ -7,7 +8,8 @@ function text(result) {
 
 async function main() {
   console.log('=== Starting MCP bridge server as a subprocess ===');
-  const transport = new StdioClientTransport({ command: 'node', args: ['server.js'] });
+  const serverPath = fileURLToPath(new URL('server.js', import.meta.url));
+  const transport = new StdioClientTransport({ command: 'node', args: [serverPath] });
   const client = new Client({ name: 'test-mcp-client', version: '1.0.0' });
   await client.connect(transport);
   console.log('MCP client connected.');

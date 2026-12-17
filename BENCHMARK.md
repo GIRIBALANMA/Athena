@@ -8,9 +8,9 @@ This document details the real-world engineering bottlenecks encountered during 
 
 | Metric | Claude Computer Use (Pure Vision) | Browser-Use (Hybrid Cloud) | Stagehand (DOM-Only) | Athena + Qwen3-VL 2B (Bimodal Tiered) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Inspection Latency** | 2,500ms – 5,000ms | 2,000ms – 4,500ms | 800ms – 2,000ms | **3ms – 10ms** (`captureUiMap`) |
+| **Inspection Latency** | 2,500ms – 5,000ms | 2,000ms – 4,500ms | 800ms – 2,000ms | **3ms – 10ms** (`captureUiMap`), **0.06ms – 0.14ms** (`query_ui`) |
 | **Action Execution Latency** | 3,000ms – 6,000ms | 2,500ms – 5,000ms | 1,000ms – 3,000ms | **< 50ms** (`click_by_intent`) |
-| **Tokens per Step** | ~2,000 tokens | 2,000 – 3,500 tokens | 800 – 1,500 tokens | **~300 – 500 tokens** (DOM fast path) |
+| **Tokens per Step** | ~2,000 tokens | 2,000 – 3,500 tokens | 800 – 1,500 tokens | **~305 tokens** (`query_ui` top-10, constant regardless of page size) |
 | **5-Step QA Flow Total** | ~15,000 – 25,000 tokens | ~18,000 – 30,000 tokens | ~6,000 – 12,000 tokens | **< 2,000 tokens total** |
 | **Cloud API Cost (5 Steps)** | ~$0.10 – $0.35 | ~$0.15 – $0.40 | ~$0.05 – $0.15 | **$0.00** |
 | **Canvas / Graphic Awareness** | Yes (Visual) | Yes (Visual) | **No** (Blind to canvas) | **Yes** (Scoped local VLM fallback) |
@@ -142,3 +142,22 @@ Tested against the live EduRAG workspace running on `http://localhost:3000`:
    - Live screenshot captured via CDP: 96 KB JPEG.
    - Grounded `"Formulae (5)"` at `{ x: 36, y: 238, w: 31, h: 87 }`.
    - Grounded `"NCERT Grounded"` at `{ x: 40, y: 722, w: 29, h: 58 }` in **4.06s** on local GPU.
+
+---
+
+## 6. Query-First (`query_ui`) vs. Full-Page Capture (`capture_ui_map`) Benchmark
+
+To prevent large webpages from flooding the agent's context window, Athena mirrors the **Graphify (`graphify` + `graphify query`)** pattern: the full UI map is indexed and cached on the server, while `query_ui` returns only the top-ranked matching elements (default `limit: 10`).
+
+Measured locally using `searchUiMap` (`limit: 10`, `~4 chars/token` estimate) across synthetic pages of 50, 200, and 500 interactive elements:
+
+| Page Size | Full `capture_ui_map` Payload | `query_ui` Payload (Top 10) | Token Reduction | `query_ui` Server Latency |
+| :--- | :--- | :--- | :--- | :--- |
+| **50 elements** | 3,362 bytes (~841 tokens) | 1,217 bytes (~305 tokens) | **63.8%** | **0.057 ms** |
+| **200 elements** | 13,512 bytes (~3,378 tokens) | 1,220 bytes (~305 tokens) | **91.0%** | **0.086 ms** |
+| **500 elements** | 33,912 bytes (~8,478 tokens) | 1,220 bytes (~305 tokens) | **96.4%** | **0.143 ms** |
+
+### Key Efficiency Gains
+- **Constant Context Footprint ($O(1)$ per query):** Whether a page has 50 or 500+ elements, `query_ui` keeps the agent's context cost flat at **~305 tokens** instead of scaling linearly with page size.
+- **Sub-Millisecond Ranking:** Keyword, phrase, and role scoring executes in **< 0.15 ms** in memory on cached maps.
+- **Zero-Dump Background Indexing:** Calling `capture_ui_map` with `summaryOnly: true` (or letting `query_ui` auto-capture on first query) indexes the full page on the server without returning the raw element list to the agent.

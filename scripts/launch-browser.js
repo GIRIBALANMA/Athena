@@ -49,18 +49,24 @@ function findBrowserBinary() {
       if (fs.existsSync(c.path)) return c;
     }
   } else if (platform === 'darwin') {
+    const home = process.env.HOME || '';
     const candidates = [
       { name: 'Brave Browser', path: '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser' },
+      { name: 'Brave Browser (User)', path: path.join(home, 'Applications/Brave Browser.app/Contents/MacOS/Brave Browser') },
       { name: 'Google Chrome', path: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' },
+      { name: 'Google Chrome (User)', path: path.join(home, 'Applications/Google Chrome.app/Contents/MacOS/Google Chrome') },
       { name: 'Microsoft Edge', path: '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge' },
-      { name: 'Chromium', path: '/Applications/Chromium.app/Contents/MacOS/Chromium' }
+      { name: 'Microsoft Edge (User)', path: path.join(home, 'Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge') },
+      { name: 'Chromium', path: '/Applications/Chromium.app/Contents/MacOS/Chromium' },
+      { name: 'Chromium (User)', path: path.join(home, 'Applications/Chromium.app/Contents/MacOS/Chromium') }
     ];
 
     for (const c of candidates) {
       if (fs.existsSync(c.path)) return c;
     }
   } else {
-    // Linux / BSD
+    // Linux / BSD / Unix
+    const home = process.env.HOME || '';
     const candidates = [
       { name: 'Brave Browser', path: '/usr/bin/brave-browser' },
       { name: 'Brave Browser', path: '/usr/bin/brave' },
@@ -70,7 +76,11 @@ function findBrowserBinary() {
       { name: 'Chromium', path: '/usr/bin/chromium-browser' },
       { name: 'Microsoft Edge', path: '/usr/bin/microsoft-edge' },
       { name: 'Brave Browser (snap)', path: '/snap/bin/brave' },
-      { name: 'Chromium (snap)', path: '/snap/bin/chromium' }
+      { name: 'Chromium (snap)', path: '/snap/bin/chromium' },
+      { name: 'Brave Browser (flatpak)', path: '/var/lib/flatpak/exports/bin/com.brave.Browser' },
+      { name: 'Brave Browser (user flatpak)', path: path.join(home, '.local/share/flatpak/exports/bin/com.brave.Browser') },
+      { name: 'Google Chrome (flatpak)', path: '/var/lib/flatpak/exports/bin/com.google.Chrome' },
+      { name: 'Chromium (flatpak)', path: '/var/lib/flatpak/exports/bin/org.chromium.Chromium' }
     ];
 
     for (const c of candidates) {
