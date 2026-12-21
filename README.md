@@ -53,7 +53,7 @@ Instead of an AI agent screenshotting and vision-guessing its way through every 
 
 ### 1. Install & Verify (Cross-Platform)
 ```bash
-git clone <repo-url>
+git clone https://github.com/GIRIBALANMA/Athena.git
 cd Athena
 npm run setup
 npm run doctor

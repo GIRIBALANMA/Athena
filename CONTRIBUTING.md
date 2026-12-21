@@ -6,7 +6,7 @@ Thank you for contributing to Athena!
 
 1. Clone the repository and run the automated setup:
    ```bash
-   git clone <repo-url>
+   git clone https://github.com/GIRIBALANMA/Athena.git
    cd Athena
    npm run setup
    ```
