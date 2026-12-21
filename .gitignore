@@ -1,4 +1,6 @@
 node_modules/
+adapters/bridge/node_modules/
+.env
 files.zip
 .DS_Store
 *.log

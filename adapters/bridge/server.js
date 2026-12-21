@@ -3,7 +3,9 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { createExtensionBridge } from './extension-bridge.js';
 import { BridgeState } from './state.js';
 import { registerAllTools } from './tools/index.js';
+import configModule from '../../core/config.js';
 import visionModule from '../../plugins/vision/index.js';
+const { loadConfig } = configModule;
 const { createVisionPlugin } = visionModule;
 
 // Global error boundary to prevent sudden crashes
@@ -14,7 +16,15 @@ process.on('unhandledRejection', (reason) => {
   console.error('[Athena error] Unhandled rejection:', reason);
 });
 
-const WS_PORT = parseInt(process.env.ATHENA_PORT || '8787', 10);
+let config;
+try {
+  config = loadConfig();
+} catch (err) {
+  console.error(`[Athena config error] ${err.message}`);
+  process.exit(1);
+}
+
+const WS_PORT = config.athenaPort;
 const bridge = await createExtensionBridge(WS_PORT);
 
 // Pluggable Vision: defaults to 0 GPU Pure DOM/AX mode unless explicitly configured

@@ -3,26 +3,20 @@ const browserAPI = typeof browser !== 'undefined' ? browser : chrome;
 const BRIDGE_URL = 'ws://127.0.0.1:8787';
 let socket = null;
 
-function logToServer(msg) {
-  fetch('http://127.0.0.1:9000/log?msg=' + encodeURIComponent(msg)).catch(() => {});
-}
-
 function connect() {
-  logToServer('Connecting to ' + BRIDGE_URL);
   try {
     socket = new WebSocket(BRIDGE_URL);
 
     socket.addEventListener('open', () => {
-      logToServer('[Athena] connected to bridge');
+      console.debug('[Athena] connected to bridge');
     });
 
     socket.addEventListener('message', async (event) => {
-      logToServer('Received message: ' + event.data);
       let msg;
       try {
         msg = JSON.parse(event.data);
       } catch (err) {
-        logToServer('JSON parse error: ' + err.message);
+        console.warn('[Athena] JSON parse error:', err.message);
         return;
       }
       const { id, method, params } = msg;
@@ -35,16 +29,13 @@ function connect() {
     });
 
     socket.addEventListener('close', () => {
-      logToServer('Connection closed, retrying in 2s');
       setTimeout(connect, 2000);
     });
 
-    socket.addEventListener('error', (err) => {
-      logToServer('Socket error: ' + String(err));
+    socket.addEventListener('error', () => {
       socket.close();
     });
-  } catch (err) {
-    logToServer('Connect exception: ' + err.stack);
+  } catch {
     setTimeout(connect, 2000);
   }
 }
@@ -77,35 +68,6 @@ async function handle(method, params) {
     const { tabId } = params;
     await browserAPI.tabs.reload(tabId);
     return { ok: true, tabId };
-  }
-
-  if (method === 'getCookies') {
-    const cookies = await browserAPI.cookies.getAll({ domain: params.domain || 'attendx-gb.vercel.app' });
-    return cookies.map(c => ({ name: c.name, value: c.value, domain: c.domain, path: c.path, secure: c.secure, httpOnly: c.httpOnly }));
-  }
-
-  if (method === 'setCookie') {
-    const res = await browserAPI.cookies.set(params);
-    return res;
-  }
-
-  if (method === 'evalInTab') {
-    const { tabId, code } = params;
-    const res = await browserAPI.scripting.executeScript({
-      target: { tabId },
-      world: 'MAIN',
-      func: async (codeStr) => {
-        try {
-          const val = window.eval(codeStr);
-          const resolved = val && typeof val.then === 'function' ? await val : val;
-          return { ok: true, value: resolved };
-        } catch (err) {
-          return { ok: false, error: String(err) };
-        }
-      },
-      args: [code]
-    });
-    return res[0]?.result;
   }
 
   if (method === 'reloadExtension') {

@@ -1,195 +1,122 @@
 # SETUP.md — Running Athena as an MCP Server
 
-This walks through getting the bridge running as a real MCP server, the
-extension talking to it, and an MCP client (Claude Desktop, or any other
-MCP host) calling it.
+This guide walks through installing Athena, verifying your environment, loading the browser extension (or using CDP), and connecting an MCP client.
 
 ---
 
 ## 1. Prerequisites
 
-- Node.js 18+ (`node -v`)
-- Google Chrome (for the extension / `chrome.debugger`)
-- An MCP client to connect to it — this guide uses Claude Desktop as the
-  example, but any MCP-compatible host works the same way (point it at
-  `node server.js` as a stdio server)
+- **Node.js 18.17+** (`node -v`) — recommended Node 20+ or 22+
+- **A Chromium-based browser** (Brave, Google Chrome, Microsoft Edge, Chromium) or **Firefox 109+**
+- **An MCP-compatible client** (Antigravity IDE, Claude Desktop, Cursor, etc.)
 
 ---
 
-## 2. Install the bridge
+## 2. Automated Setup
+
+Run the idempotent setup command from the repository root:
 
 ```bash
-cd adapters/bridge
-npm install
+npm run setup
 ```
 
-This pulls in `@modelcontextprotocol/sdk` and `ws`. Nothing else needs
-installing — `core/` has no dependencies of its own.
+This will:
+1. Verify your Node.js version.
+2. Install root and `adapters/bridge` dependencies.
+3. Create `.env` from `.env.example` (if `.env` does not already exist; existing files are never overwritten).
+4. Validate your configuration and print a ready-to-paste MCP client snippet with your machine's exact path.
+
+Then run the environment health check:
+
+```bash
+npm run doctor
+```
 
 ---
 
-## 3. Sanity-check the bridge on its own
+## 3. Sanity-Check & Run Tests
 
-Before wiring in a real browser, confirm the MCP server + WebSocket server
-both start cleanly:
+Run the full test suite (unit tests, core demos, sync checks, and end-to-end MCP bridge tests):
 
 ```bash
-node server.js
+npm test
 ```
 
-Expected output (on stderr):
+You can also start the bridge standalone to verify it listens cleanly:
+
+```bash
+npm run bridge
+```
+
+Expected stderr output:
 ```
 [Athena bridge] MCP server on stdio, extension WebSocket on ws://localhost:8787
 ```
 
-Leave it running, or `Ctrl+C` and continue — you'll start it properly via
-the MCP client config in step 6. This step is just to catch install/port
-issues early. If port `8787` is already in use, change `WS_PORT` at the top
-of `server.js`.
-
 ---
 
-## 4. Load the extension in your browser
+## 4. Connect a Browser
 
-Works the same way on any Chromium browser (Chrome, Brave, Edge, Opera,
-Vivaldi) and on Firefox 109+ — it's plain WebExtension APIs, no
-Chromium-only `chrome.debugger`/CDP involved.
+You can connect Athena to your browser in **either** of two ways:
 
-**Chrome / Brave / Edge / Opera / Vivaldi:**
-1. Open the extensions page (`chrome://extensions`, `brave://extensions`,
-   `edge://extensions`, etc.)
-2. Toggle **Developer mode** on
-3. Click **Load unpacked**
-4. Select the `adapters/extension/` folder
-5. Click **service worker** (under "Inspect views") to open its console
+### Option A: Browser Extension (Chrome, Brave, Edge, Opera, Vivaldi, Firefox)
 
-**Firefox:**
-1. Open `about:debugging#/runtime/this-firefox`
-2. Click **Load Temporary Add-on**
-3. Select `adapters/extension/manifest.json`
-4. Click **Inspect** next to the loaded extension for its console
+1. **Chromium browsers**: Open `chrome://extensions` (or `brave://extensions`, `edge://extensions`), enable **Developer mode**, click **Load unpacked**, and select the `adapters/extension/` folder.
+2. **Firefox 109+**: Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `adapters/extension/manifest.json`.
 
-Either way, the background script tries to connect to
-`ws://localhost:8787` immediately. If the bridge (step 3) is running,
-you'll see:
-```
-[Athena] connected to bridge at ws://localhost:8787
-```
-If not, it retries every 2 seconds — start the bridge and it picks up the
-connection on the next retry, no reload needed.
+The extension connects automatically to `ws://127.0.0.1:8787` and retries every 2 seconds if the bridge is started later.
 
----
+### Option B: Direct CDP Fallback (No Extension Needed)
 
-## 5. No special permissions to grant
+Launch a browser with remote debugging enabled:
 
-Unlike a `chrome.debugger`-based approach, there's no debugger infobar and
-no per-tab attach step — the content script is just part of the page like
-any other extension script, so `capture_ui_map`/`execute_action` work
-immediately on any tab once the extension is loaded.
-
-One thing to know: the content script only auto-injects into pages loaded
-*after* the extension was installed (per `manifest.json`'s
-`content_scripts`). For tabs that were already open, `background.js`
-injects it on demand via `scripting.executeScript` the first time you call
-`capture_ui_map`/`execute_action` on that tab — no manual step needed,
-just slightly slower on the very first call for an already-open tab.
-
----
-
-## 6. Connect an MCP client
-
-### Option A: Claude Desktop
-
-Edit Claude Desktop's MCP config file:
-
-- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
-- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
-
-Add:
-```json
-{
-  "mcpServers": {
-    "Athena": {
-      "command": "node",
-      "args": ["/absolute/path/to/Athena/adapters/bridge/server.js"]
-    }
-  }
-}
-```
-
-Restart Claude Desktop. The 5 tools (`list_tabs`, `capture_ui_map`,
-`resolve_intent`, `execute_action`, `find_path`) should appear under the
-tool/connector picker.
-
-### Option B: Antigravity IDE (Automatic on Launch)
-
-Antigravity IDE automatically starts stdio MCP servers configured in `/home/gb/.gemini/antigravity-ide/mcp_config.json`.
-
-Create or edit `/home/gb/.gemini/antigravity-ide/mcp_config.json`:
-```json
-{
-  "mcpServers": {
-    "Athena": {
-      "command": "node",
-      "args": ["/home/gb/Athena/adapters/bridge/server.js"]
-    }
-  }
-}
-```
-Whenever Antigravity starts up, it automatically launches the `Athena` bridge server and connects all 5 MCP tools (`list_tabs`, `capture_ui_map`, `resolve_intent`, `execute_action`, `find_path`).
-
-
-### Option C: Verify without any real client first
-
-If you want to confirm everything works before touching a real MCP client
-config:
 ```bash
-cd adapters/bridge
-node test-e2e.js
+npm run browser
 ```
-This spawns the real MCP server and drives it with the real MCP SDK client,
-but talks to a **mock** extension instead of Chrome — so it proves the
-MCP+bridge wiring is correct even before step 4/5. If this passes but the
-real extension doesn't connect, the problem is isolated to Chrome/CDP, not
-the MCP layer.
+
+When no extension socket is connected, the Athena bridge automatically falls back to CDP on `CDP_HOST` (default `http://127.0.0.1:9222`).
 
 ---
 
-## 7. Run a real capture, end to end
+## 5. Connect an MCP Client
 
-With the bridge running, extension loaded, and an MCP client connected,
-open a real tab (any page) and call the tools in order:
+Use the JSON snippet printed by `npm run setup`:
 
-1. **`list_tabs`** → find the `tabId` of the page you want
-2. **`capture_ui_map`** with that `tabId` → returns the page's interactive
-   elements
-3. **`resolve_intent`** with `tabId` + `labelContains: "..."` (or `role`)
-   → returns the matching element, no exploration needed
-4. **`execute_action`** with `tabId`, the resolved `elementId`, `action:
-   "click"`, and `nextUrlPattern` (what you expect the URL to become) →
-   clicks it for real via CDP, recaptures the result, and records the
-   transition in the graph
-5. Repeat on more pages — after the same element leads to the same target
-   from 2+ different pages, it auto-promotes to a global transition (see
-   `core/demo-recorder.js` for the exact mechanic)
-6. **`find_path`** between any two tabs' last-captured states to see the
-   graph in action
+```json
+{
+  "mcpServers": {
+    "Athena": {
+      "command": "node",
+      "args": ["/path/to/Athena/adapters/bridge/server.js"]
+    }
+  }
+}
+```
 
----
-
-## Troubleshooting
-
-| Symptom | Likely cause |
-|---|---|
-| Extension console shows repeated "retrying in 2s" | Bridge isn't running, or wrong port |
-| `capture_ui_map` times out | No tab matches the `tabId`, page has heavy shadow DOM/iframes not yet walked (see CHECKLIST.md), or the tab is a special page (`chrome://`, `about:`) content scripts can't run on |
-| `execute_action` clicks the wrong spot | Page scrolled/resized between capture and execute — box coordinates are only valid for the state they were captured in; re-capture before executing if the page may have changed |
-| MCP client doesn't show the tools | Check the client's logs for the config path; confirm `node server.js` runs cleanly on its own first (step 3) |
-| Works on Chrome/Brave/Edge but not Firefox | Check Firefox version (needs 109+ for manifest v3 `service_worker`); older Firefox needs `"background": {"scripts": [...]}` instead |
+- **Claude Desktop**:
+  - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+  - Windows: `%APPDATA%\Claude\claude_desktop_config.json`
+  - Linux: `~/.config/Claude/claude_desktop_config.json`
+- **Antigravity IDE / Cursor**: Add the `Athena` entry to your MCP servers configuration file.
 
 ---
 
-## What's still manual (see CHECKLIST.md)
+## 6. Configuration
 
-- Shadow DOM / iframe traversal isn't wired into `cdp-capture.js` yet
-- Vision fallback (`core/vision.js`) still uses a mocked classifier
+Copy `.env.example` to `.env` (done automatically by `npm run setup`) and adjust as needed. All environment variables are validated at startup. See `.env.example` for full documentation.
+
+---
+
+## 7. Upgrading & Uninstalling
+
+### Upgrade
+```bash
+git pull
+npm run setup
+npm test
+```
+
+### Uninstall
+1. Remove the `Athena` entry from your MCP client config.
+2. Remove the unpacked extension from your browser's extensions page.
+3. Delete the cloned `Athena` directory.

@@ -1,17 +1,26 @@
 {
-  "name": "bridge",
+  "name": "athena-bridge",
   "version": "1.0.0",
-  "description": "",
+  "description": "Athena MCP bridge server for browser automation",
   "main": "server.js",
   "type": "module",
+  "engines": {
+    "node": ">=18.17.0"
+  },
   "scripts": {
+    "start": "node server.js",
     "test": "node test-e2e.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "mcp",
+    "athena",
+    "browser-automation"
+  ],
+  "author": "Athena Contributors",
   "license": "ISC",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "ws": "^8.21.0"
+    "ws": "^8.21.0",
+    "zod": "^4.0.0"
   }
 }

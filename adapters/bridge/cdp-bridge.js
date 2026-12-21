@@ -67,10 +67,34 @@ export async function getTabConnection(targetWsUrl, targetId) {
     ws.onerror = (e) => { clearTimeout(timer); reject(e); };
   });
 
+  const cleanup = () => {
+    if (tabWsCache.get(targetId)?.ws === ws) {
+      tabWsCache.delete(targetId);
+    }
+  };
+  ws.addEventListener('close', cleanup);
+  ws.addEventListener('error', cleanup);
+
   let msgId = 1;
-  const send = (method, params = {}) =>
+  const send = (method, params = {}, timeoutMs = 15000) =>
     new Promise((resolve, reject) => {
+      if (ws.readyState !== WebSocket.OPEN) {
+        reject(new Error('CDP WebSocket is not open'));
+        return;
+      }
       const id = msgId++;
+      const finish = (fn, val) => {
+        clearTimeout(timer);
+        ws.removeEventListener('message', handler);
+        ws.removeEventListener('close', onClose);
+        fn(val);
+      };
+      const timer = setTimeout(() => {
+        finish(reject, new Error(`CDP command "${method}" timed out after ${timeoutMs}ms`));
+      }, timeoutMs);
+      const onClose = () => {
+        finish(reject, new Error(`CDP WebSocket closed during "${method}"`));
+      };
       const handler = (e) => {
         let msg;
         try {
@@ -79,12 +103,12 @@ export async function getTabConnection(targetWsUrl, targetId) {
           return;
         }
         if (msg.id === id) {
-          ws.removeEventListener('message', handler);
-          if (msg.error) reject(new Error(msg.error.message || JSON.stringify(msg.error)));
-          else resolve(msg.result);
+          if (msg.error) finish(reject, new Error(msg.error.message || JSON.stringify(msg.error)));
+          else finish(resolve, msg.result);
         }
       };
       ws.addEventListener('message', handler);
+      ws.addEventListener('close', onClose);
       ws.send(JSON.stringify({ id, method, params }));
     });
 

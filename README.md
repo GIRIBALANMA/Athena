@@ -51,26 +51,37 @@ Instead of an AI agent screenshotting and vision-guessing its way through every 
 
 ## 🚀 Quickstart
 
-### 1. Run the Test Suite & Demos (No Browser Needed)
+### 1. Install & Verify (Cross-Platform)
+```bash
+git clone <repo-url>
+cd Athena
+npm run setup
+npm run doctor
+```
+`npm run setup` is idempotent: it installs root and MCP bridge dependencies, creates `.env` from `.env.example` without overwriting existing settings, validates configuration, and prints your MCP client config.
+
+### 2. Run the Full Test Suite (No Browser Needed)
 ```bash
 npm test
 ```
-Runs all core demos, verifying DOM capture, incremental cache patching, state graphs, persistent semantic keys, action auto-recording, and pluggable vision fallback.
+Runs unit tests (`tests/`), core demos (`demos/`), extension-core sync checks, and end-to-end MCP bridge tests.
 
-### 2. Launch Any Browser with Remote Debugging (Cross-Platform)
+### 3. Launch Any Browser with Remote Debugging (Cross-Platform)
 ```bash
 npm run browser
 ```
 Automatically finds your installed browser (Brave, Chrome, Edge, Chromium) on Windows, macOS, or Linux, and opens it with remote debugging enabled on port `9222`.
 
-### 3. Connect Athena MCP to Your Live Browser
+### 4. Connect Athena MCP to Your Live Browser
 ```bash
 # Terminal 1: Launch Athena MCP server
 npm run bridge
 
-# Terminal 2: Connect live browser bridge
+# Terminal 2 (optional): Connect standalone CDP bridge
 npm run bridge:brave
 ```
+
+See [SETUP.md](SETUP.md) for detailed MCP client configuration, extension loading, upgrading, and uninstall instructions.
 
 ---
 
@@ -120,14 +131,18 @@ ATHENA_VISION_PROVIDER=ollama npm run bridge
 | Variable | Default | Description |
 |---|---|---|
 | `ATHENA_PORT` | `8787` | WebSocket port connecting bridge to browser extension |
+| `CDP_PORT` | `9222` | Remote debugging port used by `npm run browser` |
 | `CDP_HOST` | `http://127.0.0.1:9222` | Remote debugging endpoint for direct CDP connection |
-| `ATHENA_VISION_PROVIDER` | `null` | Vision provider: `null` (default), `ollama`, `gemini`, or `auto` |
+| `ATHENA_VISION_PROVIDER` | `auto` | Vision provider: `auto` (default), `null`, `ollama`, or `gemini` |
 | `LOCAL_VISION_HOST` | `http://127.0.0.1:11434` | Ollama daemon endpoint |
 | `LOCAL_VISION_MODEL` | `qwen3-vl:2b` | Model name for local vision classification |
 | `GEMINI_API_KEY` | — | Google Gemini API key for zero-GPU cloud vision |
+| `GEMINI_VISION_MODEL` | `gemini-2.5-flash` | Gemini model name for cloud vision |
 | `BROWSER_PATH` | — | Custom path to browser executable (overrides auto-detection) |
 
 ---
 
-## 📄 License
-ISC License. Built for universal agentic browser automation.
+## 📄 License & Governance
+- **License**: [ISC](LICENSE)
+- **Contributing**: See [CONTRIBUTING.md](CONTRIBUTING.md)
+- **Security**: See [SECURITY.md](SECURITY.md)

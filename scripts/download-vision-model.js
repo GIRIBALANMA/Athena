@@ -22,8 +22,10 @@ console.log(`======================================================`);
 console.log(`Target model: ${model}`);
 console.log(`Destination:  Local filesystem (Ollama model storage)\n`);
 
+const useShell = process.platform === 'win32';
+
 // 1. Check if ollama CLI is present (cross-platform check for Windows, macOS, Linux)
-const checkResult = spawnSync('ollama', ['--version'], { shell: true, encoding: 'utf8' });
+const checkResult = spawnSync('ollama', ['--version'], { shell: useShell, encoding: 'utf8' });
 if (checkResult.status !== 0 && !checkResult.stdout) {
   console.error(`[ERROR] 'ollama' CLI was not found in PATH.`);
   console.error(`Please install Ollama from https://ollama.com and ensure the daemon is running.`);
@@ -34,7 +36,8 @@ console.log(`[1/2] Pulling model '${model}' via Ollama...`);
 console.log(`      (This stores model weights locally on your machine)`);
 
 const pullResult = spawnSync('ollama', ['pull', model], {
-  stdio: 'inherit'
+  stdio: 'inherit',
+  shell: useShell
 });
 
 if (pullResult.status !== 0) {

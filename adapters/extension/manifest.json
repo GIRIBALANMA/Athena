@@ -5,8 +5,7 @@
   "description": "Captures a UI map via a content script (standard DOM APIs, no chrome.debugger) and bridges it to the Athena MCP server. Works on Chrome, Brave, Edge, Opera, Vivaldi, and Firefox 109+.",
   "permissions": [
     "tabs",
-    "scripting",
-    "cookies"
+    "scripting"
   ],
   "host_permissions": [
     "<all_urls>",
