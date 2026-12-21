@@ -97,7 +97,8 @@ Use the JSON snippet printed by `npm run setup`:
   - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
   - Windows: `%APPDATA%\Claude\claude_desktop_config.json`
   - Linux: `~/.config/Claude/claude_desktop_config.json`
-- **Antigravity IDE / Cursor**: Add the `Athena` entry to your MCP servers configuration file.
+- **Antigravity IDE**: See [docs/ANTIGRAVITY_GUIDE.md](docs/ANTIGRAVITY_GUIDE.md) for full Antigravity MCP registration and the `.agents/rules/athena.md` agent rule template.
+- **Cursor / Other MCP Clients**: Add the `Athena` entry to your MCP servers configuration file.
 
 ---
 

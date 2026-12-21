@@ -81,7 +81,7 @@ npm run bridge
 npm run bridge:brave
 ```
 
-See [SETUP.md](SETUP.md) for detailed MCP client configuration, extension loading, upgrading, and uninstall instructions.
+See [SETUP.md](SETUP.md) for general MCP client setup, or [docs/ANTIGRAVITY_GUIDE.md](docs/ANTIGRAVITY_GUIDE.md) for the complete **Antigravity IDE MCP & Agent Rule ("Brain")** setup guide.
 
 ---
 
