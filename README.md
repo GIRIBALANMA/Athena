@@ -90,9 +90,19 @@ Open Antigravity inside your cloned `Athena` folder and paste this prompt to aut
 
 ```text
 Set up Athena MCP and its global Agent Rule for me on this machine:
-1. Run `node scripts/setup.js` and `node scripts/doctor.js` in this repository.
-2. Register the `Athena` MCP server (`command: "node"`, `args: ["<absolute-path-to-Athena>/adapters/bridge/server.js"]`) in my Antigravity MCP config (`~/.gemini/antigravity/mcp_config.json` on Linux/macOS or `%USERPROFILE%\.gemini\antigravity\mcp_config.json` on Windows) without removing existing servers.
+1. Run `node scripts/setup.js` and `node scripts/doctor.js` in this repository to install dependencies and verify the environment.
+2. Open (or create) my Antigravity MCP JSON config file (`~/.gemini/antigravity/mcp_config.json` on Linux/macOS or `%USERPROFILE%\.gemini\antigravity\mcp_config.json` on Windows) and add the `Athena` entry under `"mcpServers"` without removing any existing servers:
+   {
+     "mcpServers": {
+       "Athena": {
+         "command": "node",
+         "args": ["<absolute-path-to-Athena>/adapters/bridge/server.js"]
+       }
+     }
+   }
+   (Use the exact resolved path printed by `node scripts/setup.js`.)
 3. Copy `.agents/rules/athena.md` from this repository to my global Antigravity rules (`~/.gemini/config/rules/athena.md` on Linux/macOS or `%USERPROFILE%\.gemini\config\rules\athena.md` on Windows) so Athena-first, query-first, zero-screenshot browser automation is enforced globally.
+4. Confirm both files were updated and remind me to reload MCP servers in Antigravity.
 ```
 
 ---
