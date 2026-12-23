@@ -85,6 +85,16 @@ npm run bridge:brave
 
 See [SETUP.md](SETUP.md) for general MCP client setup, or [docs/ANTIGRAVITY_GUIDE.md](docs/ANTIGRAVITY_GUIDE.md) for the complete **Antigravity IDE MCP & Agent Rule ("Brain")** setup guide.
 
+### 5. One-Click Antigravity Setup & Global Rule (Copy & Paste)
+Open Antigravity inside your cloned `Athena` folder and paste this prompt to automatically register the MCP server and enforce the global Athena Agent Rule:
+
+```text
+Set up Athena MCP and its global Agent Rule for me on this machine:
+1. Run `node scripts/setup.js` and `node scripts/doctor.js` in this repository.
+2. Register the `Athena` MCP server (`command: "node"`, `args: ["<absolute-path-to-Athena>/adapters/bridge/server.js"]`) in my Antigravity MCP config (`~/.gemini/antigravity/mcp_config.json` on Linux/macOS or `%USERPROFILE%\.gemini\antigravity\mcp_config.json` on Windows) without removing existing servers.
+3. Copy `.agents/rules/athena.md` from this repository to my global Antigravity rules (`~/.gemini/config/rules/athena.md` on Linux/macOS or `%USERPROFILE%\.gemini\config\rules\athena.md` on Windows) so Athena-first, query-first, zero-screenshot browser automation is enforced globally.
+```
+
 ---
 
 ## 🔌 Pluggable Vision System
