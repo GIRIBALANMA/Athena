@@ -60,6 +60,8 @@ npm run doctor
 ```
 `npm run setup` is idempotent: it installs root and MCP bridge dependencies, creates `.env` from `.env.example` without overwriting existing settings, validates configuration, and prints your MCP client config.
 
+> **Windows PowerShell:** If `npm.ps1` is blocked by execution policy, run `node scripts/setup.js` and `node scripts/doctor.js` directly, or use `npm.cmd`.
+
 ### 2. Run the Full Test Suite (No Browser Needed)
 ```bash
 npm test

@@ -20,6 +20,8 @@ Run the idempotent setup command from the repository root:
 npm run setup
 ```
 
+> **Windows PowerShell note:** If PowerShell blocks `npm.ps1` (`PSSecurityException`), run `node scripts/setup.js` and `node scripts/doctor.js` directly, use `npm.cmd run setup`, or allow local scripts once with `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
 This will:
 1. Verify your Node.js version.
 2. Install root and `adapters/bridge` dependencies.

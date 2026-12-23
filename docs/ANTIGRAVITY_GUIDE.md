@@ -13,6 +13,8 @@ npm run setup
 npm run doctor
 ```
 
+> **Windows PowerShell note:** If you see `npm.ps1 cannot be loaded because running scripts is disabled on this system`, run `node scripts/setup.js` and `node scripts/doctor.js` directly (no policy change needed), use `npm.cmd run setup`, or run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once in PowerShell.
+
 `npm run setup` installs all dependencies, creates `.env` from `.env.example`, validates your configuration, and prints a ready-to-paste `mcpServers` JSON block with your exact local path.
 
 ---
@@ -71,3 +73,16 @@ Copy [.agents/rules/athena.md](../.agents/rules/athena.md) to one of two places:
 2. **Query-First**: Defaults to `query_ui` (ranked matches) instead of dumping the full page.
 3. **Single-Pass Execution**: Uses `recapture: false` on clicks/actions and caps verification to one check.
 4. **Zero Screenshots**: Verifies UI state via structured accessibility/DOM data unless you explicitly ask for a screenshot.
+
+---
+
+## Part 5: One-Click Antigravity Prompt (Copy & Paste)
+
+Want Antigravity to set up the MCP server and global rule for you automatically? Open Antigravity inside your cloned `Athena` folder and paste this prompt:
+
+```text
+Set up Athena MCP and its global Agent Rule for me on this machine:
+1. Run `node scripts/setup.js` and `node scripts/doctor.js` in this repository.
+2. Register the `Athena` MCP server (`command: "node"`, `args: ["<absolute-path-to-Athena>/adapters/bridge/server.js"]`) in my Antigravity MCP config (`~/.gemini/antigravity/mcp_config.json` on Linux/macOS or `%USERPROFILE%\.gemini\antigravity\mcp_config.json` on Windows) without removing existing servers.
+3. Copy `.agents/rules/athena.md` from this repository to my global Antigravity rules (`~/.gemini/config/rules/athena.md` on Linux/macOS or `%USERPROFILE%\.gemini\config\rules\athena.md` on Windows) so Athena-first, query-first, zero-screenshot browser automation is enforced globally.
+```
